@@ -548,15 +548,17 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
     <h4><span>2. ТВ-ийн дэлгэц<small>Ресивер → Антенн тохируулах цэсийг нээнэ</small></span><span class="st" id="rdCamSt"></span></h4>
     <div class="camwrap" id="camWrap"><div class="ph" id="camPh">Камер асааж байна…</div><video id="rdVideo" playsinline muted autoplay class="hidden"></video><canvas id="rdOverlay" class="hidden"></canvas></div>
     <div class="rd-step" id="rdStep">–</div>
-    <div class="rd-row"><button class="sbtn gh" id="rdRedo" style="flex:1">↺ Дахин тэмдэглэх</button>
-      <select id="rdColor" class="sbtn gh" style="flex:1;appearance:auto"><option value="warm">Шар зурвас</option><option value="green">Ногоон зурвас</option><option value="bright">Тод зурвас</option></select></div>
+    <div class="rd-row">
+      <select id="rdMode" class="sbtn gh" style="flex:1;appearance:auto"><option value="auto">🔍 Автомат (тоо таних)</option><option value="manual">✋ Гараар хүрээлэх</option></select>
+      <button class="sbtn gh hidden" id="rdRedo" style="flex:1">↺ Дахин хүрээлэх</button>
+    </div>
   </div>
 
   <div class="rd-vals">
     <div class="rd-val"><span>I · холболт</span><b id="rdI">---</b></div>
     <div class="rd-val"><span>Q · дохио</span><b id="rdQ">---</b></div>
   </div>
-  <div class="tip">📌 Утсаа ТВ рүү тогтвортой харуулж тавина (түшлэг, аяга). Зурвасыг <b>эхнээс нь төгсгөл хүртэл бүтэн</b> хүрээлнэ. Камерын бичлэг утаснаас гарахгүй, зөвхөн хоёр тоо дамжина.</div>
+  <div class="tip">📌 Утсаа ТВ рүү харуулаад тогтвортой тавина (түшлэг, аяга). App ресиверийн <b>I, Q тоог өөрөө олж</b> уншина — хүрээлэх шаардлагагүй. ТВ-ийн дэлгэц камерын хүрээг <b>аль болох дүүргэх</b> тусам нарийвчлал сайжирна. Камерын бичлэг утаснаас гарахгүй, зөвхөн хоёр тоо дамжина.</div>
 </div></div>
 
 <!-- settings -->
@@ -1114,30 +1116,53 @@ function stopLink(){
 $("linkBtn").addEventListener("click",startLink);
 $("linkX").addEventListener("click",stopLink);
 
-/* ---- Ресиверийн дэргэдэх утас: камераар I, Q зурвас унших ---- */
-const RD={stream:null,roi:store.get("rdRoi",{i:null,q:null}),pick:null,drag:null,color:store.get("rdColor","warm"),
-          i:null,q:null,peer:null,conn:null,timer:null,cv:document.createElement("canvas")};
+/* ---- Ресиверийн дэргэдэх утас: камераар I, Q унших ----
+   Автомат горим (OCR):
+     1) Камерын кадраас шар, сунасан, дүүрэн тэгш өнцөгт (I зурвас) хайна → зурвас хэвтээ/босоо эсэхээс утасны эргэлтийг (0/90/180/270°) тодорхойлно.
+     2) Кадрыг босгож, I зурвасны зүүн талд байх «I 092 / Q 000» бичгийн хэсгийг таслана.
+     3) Тасалсан хэсгийг томруулж, дасан зохицох босгоор (adaptive threshold) хар-цагаан болгоно.
+     4) Tesseract.js (WASM) зөвхөн «IQ0123456789» тэмдэгтээр уншина → дээд мөр = I, доод мөр = Q.
+     5) Сүүлийн 3 уншилтын медианаар шүүгээд антен дээрх утас руу илгээнэ.
+   Гарын горим: хуучин аргаар зурвасыг хүрээлж, шар пикселийн хувиар хэмжинэ. */
+const RD={stream:null,roi:store.get("rdRoi",{i:null,q:null}),pick:null,drag:null,mode:store.get("rdMode","auto"),
+          i:null,q:null,peer:null,conn:null,timer:null,cv:document.createElement("canvas"),
+          worker:null,ocrBusy:false,running:false,last:null,found:null,hist:{i:[],q:[]},okAt:0,fails:0,
+          cUp:document.createElement("canvas"),cSm:document.createElement("canvas"),cCrop:document.createElement("canvas")};
 function rdSet(id,t,col){$(id).innerHTML=t;$(id).style.color=col||"var(--sub)";}
 function rdStepText(){
+  $("rdRedo").classList.toggle("hidden",RD.mode!=="manual");
+  if(RD.mode==="auto"){RD.pick=null;return;}
   const s=!RD.roi.i?["I зурвасыг хуруугаараа хүрээлнэ үү","Дээд талын (I) зурвасыг эхнээс төгсгөл хүртэл"]:
           !RD.roi.q?["Q зурвасыг хүрээлнэ үү","Доод талын (Q) зурвасыг эхнээс төгсгөл хүртэл"]:
           ["✓ Уншиж байна","Утсаа хөдөлгөхгүй байлгана уу"];
   $("rdStep").innerHTML=s[0]+"<small>"+s[1]+"</small>";
   RD.pick=!RD.roi.i?"i":!RD.roi.q?"q":null;
 }
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("ачаалж чадсангүй: "+src));document.head.appendChild(s);});}
+async function ensureOCR(){
+  if(RD.worker)return RD.worker;
+  $("rdStep").innerHTML="Тоо таних модуль ачаалж байна…<small>Анх удаа ≈6 МБ татна, дараа нь хадгалагдана</small>";
+  if(!window.Tesseract)await loadScript(window.SATVIEW_TESS_URL||"https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js");
+  const w=await Tesseract.createWorker("eng",1,window.SATVIEW_TESS_OPTS||{});
+  await w.setParameters({tessedit_char_whitelist:"IQ0123456789",tessedit_pageseg_mode:"6"});
+  RD.worker=w;return w;
+}
 async function openReader(){
   $("reader").classList.remove("hidden");document.body.style.overflow="hidden";
-  $("rdColor").value=RD.color;rdStepText();
+  $("rdMode").value=RD.mode;rdStepText();
   try{
-    RD.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+    RD.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
     const v=$("rdVideo");v.srcObject=RD.stream;await v.play().catch(()=>{});
     $("camPh").classList.add("hidden");v.classList.remove("hidden");$("rdOverlay").classList.remove("hidden");
     rdSet("rdCamSt","● Камер","var(--ok)");
   }catch(e){ $("camPh").textContent="⚠ Камер нээж чадсангүй: "+(e.name||e.message)+". HTTPS хаягаар нээгээд камерын зөвшөөрөл өгнө үү."; rdSet("rdCamSt","Алдаа","var(--bad)"); }
   try{wakeLock=await navigator.wakeLock.request("screen");}catch(_){}
-  clearInterval(RD.timer);RD.timer=setInterval(rdTick,140);
+  clearInterval(RD.timer);RD.timer=setInterval(rdTick,120);
+  RD.running=true;
+  if(RD.mode==="auto")autoLoop();
 }
 function closeReader(){
+  RD.running=false;
   $("reader").classList.add("hidden");document.body.style.overflow="";
   clearInterval(RD.timer);
   try{RD.stream&&RD.stream.getTracks().forEach(t=>t.stop());}catch(_){}
@@ -1148,9 +1173,9 @@ function closeReader(){
 $("readerBtn").addEventListener("click",openReader);
 $("rdBack").addEventListener("click",closeReader);
 $("rdRedo").addEventListener("click",()=>{RD.roi={i:null,q:null};store.set("rdRoi",RD.roi);RD.i=RD.q=null;rdStepText();});
-$("rdColor").addEventListener("change",e=>{RD.color=e.target.value;store.set("rdColor",RD.color);});
+$("rdMode").addEventListener("change",e=>{RD.mode=e.target.value;store.set("rdMode",RD.mode);RD.i=RD.q=null;RD.found=null;RD.hist={i:[],q:[]};rdStepText();if(RD.mode==="auto"&&RD.running)autoLoop();});
 
-/* ROI зурах: хуруугаар чирж тэгш өнцөгт хүрээлнэ (0..1 нормчилсон координат) */
+/* Гарын горим: хуруугаар чирж тэгш өнцөгт хүрээлнэ (0..1 нормчилсон координат) */
 (function(){
   const ov=$("rdOverlay");
   const pt=e=>{const r=ov.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)};};
@@ -1164,30 +1189,141 @@ $("rdColor").addEventListener("change",e=>{RD.color=e.target.value;store.set("rd
   });
 })();
 
-function isFill(r,g,b){
-  if(RD.color==="green")return g>110&&g>r+30&&g>b+30;
-  if(RD.color==="bright")return Math.max(r,g,b)>185;
-  return r>120&&r>b+50&&g>b+20;   // шар / улбар шар зурвас (DDish ресивер)
-}
-/* Зурвасны дүүргэлт: багана бүрт «өнгөтэй» пикселийн хувь 35%-иас их бол дүүрсэн гэж тоолно */
+const isYellow=(r,g,b)=>r>130&&g>110&&r>b+60&&g>b+40;
+function isFill(r,g,b){return r>120&&r>b+50&&g>b+20;}
 function measureBar(ctx,roi,W,H){
   const x=Math.round(roi.x*W),y=Math.round(roi.y*H),w=Math.max(2,Math.round(roi.w*W)),h=Math.max(1,Math.round(roi.h*H));
   const d=ctx.getImageData(x,y,w,h).data;let cols=0;
   for(let cx=0;cx<w;cx++){let f=0;for(let cy=0;cy<h;cy++){const k=(cy*w+cx)*4;if(isFill(d[k],d[k+1],d[k+2]))f++;}if(f>h*0.35)cols++;}
   return cols/w*100;
 }
+
+/* --- OCR туслах функцууд --- */
+// Кадрыг rot градусаар эргүүлж, scale-аар жижигрүүлж canvas руу зурна
+function drawRot(dst,src,SW,SH,rot,scale){
+  const W=SW*scale,H=SH*scale;dst.width=Math.round(rot%180?H:W);dst.height=Math.round(rot%180?W:H);
+  const x=dst.getContext("2d",{willReadFrequently:true});x.setTransform(1,0,0,1,0,0);
+  if(rot===90){x.translate(dst.width,0);x.rotate(Math.PI/2);} if(rot===270){x.translate(0,dst.height);x.rotate(-Math.PI/2);} if(rot===180){x.translate(dst.width,dst.height);x.rotate(Math.PI);}
+  x.drawImage(src,0,0,W,H);x.setTransform(1,0,0,1,0,0);return x;
+}
+// Шар, сунасан, дүүрэн хэсгүүд (зурвас)
+function findBars(img){
+  const {data:p,width:W,height:H}=img,N=W*H,m=new Uint8Array(N),lab=new Int32Array(N),comps=[],st=[];let n=0;
+  for(let i=0;i<N;i++){const k=i*4;if(isYellow(p[k],p[k+1],p[k+2]))m[i]=1;}
+  for(let i=0;i<N;i++){ if(!m[i]||lab[i])continue; n++;let x0=1e9,y0=1e9,x1=-1,y1=-1,a=0;st.push(i);lab[i]=n;
+    while(st.length){const j=st.pop(),x=j%W,y=(j/W)|0;a++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x>0&&m[j-1]&&!lab[j-1]){lab[j-1]=n;st.push(j-1);} if(x<W-1&&m[j+1]&&!lab[j+1]){lab[j+1]=n;st.push(j+1);}
+      if(y>0&&m[j-W]&&!lab[j-W]){lab[j-W]=n;st.push(j-W);} if(y<H-1&&m[j+W]&&!lab[j+W]){lab[j+W]=n;st.push(j+W);} }
+    const w=x1-x0+1,h=y1-y0+1,fill=a/(w*h),lg=Math.max(w,h),sh=Math.min(w,h);
+    if(a>=12&&fill>0.6&&lg/sh>=2.5&&lg>=W*0.03)comps.push({x0,y0,x1,y1,w,h,a,horiz:w>=h});
+  }
+  return comps.sort((a,b)=>b.a-a.a);
+}
+// Дасан зохицох босго: тод бичиг → цагаан дэвсгэр дээр хар
+function adaptiveBin(img,win,C){
+  const {data:p,width:W,height:H}=img,L=new Float32Array(W*H),I=new Float64Array((W+1)*(H+1)),r=win>>1;
+  for(let i=0;i<W*H;i++)L[i]=p[i*4]*0.3+p[i*4+1]*0.59+p[i*4+2]*0.11;
+  for(let y=0;y<H;y++){let rs=0;for(let x=0;x<W;x++){rs+=L[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+rs;}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const x0=Math.max(0,x-r),x1=Math.min(W,x+r+1),y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);
+    const m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0));
+    const k=(y*W+x)*4,v=(L[y*W+x]>m+C)?0:255;p[k]=p[k+1]=p[k+2]=v;p[k+3]=255;}
+  return img;
+}
+// OCR текст → {i,q}. strict=true бол мөр бүр I/Q-тэй төстэй үсгээр эхлэх ёстой
+function parseIQ(text,strict){
+  const nums=[];
+  for(const s of text.split(/\n/).map(s=>s.replace(/\s+/g,"")).filter(Boolean)){const m=s.match(/(\d{2,3})\D*$/);if(m)nums.push({pre:s.slice(0,m.index),n:+m[1]});}
+  if(nums.length<2)return null;
+  let I=nums.find(o=>/[I1l|]$/.test(o.pre)),Q=nums.find(o=>/[QO0]$/.test(o.pre)&&o!==I);
+  if(!I||!Q){if(strict)return null;I=nums[0];Q=nums[1];}
+  if(I.n>100||Q.n>100)return null;
+  return {i:I.n,q:Q.n};
+}
+// Босгосон кадрын координатыг видеоны 0..1 координат руу буцаах
+function upToVideo(rot,u,v){ if(rot===90)return {x:v,y:1-u}; if(rot===270)return {x:1-v,y:u}; if(rot===180)return {x:1-u,y:1-v}; return {x:u,y:v}; }
+const median3=a=>{const s=a.slice(-3).sort((x,y)=>x-y);return s[(s.length-1)>>1];};
+
+async function ocrOnce(){
+  const v=$("rdVideo"),VW=v.videoWidth,VH=v.videoHeight;if(!VW)return null;
+  const w=await ensureOCR();
+  // 1) эргэлт тодорхойлох (жижиг кадр)
+  const sx=drawRot(RD.cSm,v,VW,VH,0,640/Math.max(VW,VH));
+  const b0=findBars(sx.getImageData(0,0,RD.cSm.width,RD.cSm.height));
+  let rots=b0.length?(b0[0].horiz?[0,180]:[90,270]):(RD.last?[RD.last.rot]:[]);
+  if(RD.last&&rots.includes(RD.last.rot))rots=[RD.last.rot,...rots.filter(r=>r!==RD.last.rot)];
+  for(const rot of rots){
+    const ux=drawRot(RD.cUp,v,VW,VH,rot,1),UW=RD.cUp.width,UH=RD.cUp.height;
+    const s2=Math.min(1,640/UW),sm=drawRot(RD.cSm,RD.cUp,UW,UH,0,s2);
+    const bars=findBars(sm.getImageData(0,0,RD.cSm.width,RD.cSm.height)).filter(b=>b.horiz).slice(0,3);
+    const tries=[];
+    for(const bar of bars){
+      const k=1/s2,rx0=Math.max(0,Math.floor((bar.x0-2)*k)),ry0=Math.max(0,Math.floor((bar.y0-2)*k));
+      const rw=Math.min(UW-rx0,Math.ceil((bar.w+4)*k)),rh=Math.min(UH-ry0,Math.ceil((bar.h+4)*k));
+      const rd=ux.getImageData(rx0,ry0,rw,rh).data;let fx0=1e9,fy0=1e9,fx1=-1,fy1=-1;
+      for(let yy=0;yy<rh;yy++)for(let xx=0;xx<rw;xx++){const q=(yy*rw+xx)*4;if(isYellow(rd[q],rd[q+1],rd[q+2])){if(xx<fx0)fx0=xx;if(xx>fx1)fx1=xx;if(yy<fy0)fy0=yy;if(yy>fy1)fy1=yy;}}
+      if(fx1<0)continue;
+      const bh=Math.max(2,fy1-fy0+1),bx=rx0+fx0,by=ry0+(fy0+fy1)/2;
+      tries.push({x0:Math.max(0,bx-bh*9.5),x1:bx-bh*0.4,y0:Math.max(0,by-bh*1.8),y1:Math.min(UH,by+bh*5.2)});
+    }
+    if(!tries.length&&RD.last&&RD.last.rot===rot&&performance.now()-RD.last.at<4000)tries.push(RD.last.box); // I=0 үед өмнөх байрлал
+    const texts=[];
+    for(const t of tries){
+      const cw=t.x1-t.x0,ch=t.y1-t.y0;if(cw<6||ch<6)continue;
+      const sc=180/ch,c=RD.cCrop;c.width=Math.round(cw*sc);c.height=Math.round(ch*sc);
+      const cx=c.getContext("2d",{willReadFrequently:true});cx.drawImage(RD.cUp,t.x0,t.y0,cw,ch,0,0,c.width,c.height);
+      const id=cx.getImageData(0,0,c.width,c.height);adaptiveBin(id,Math.round(c.height*0.6)|1,28);cx.putImageData(id,0,0);
+      const {data}=await w.recognize(c);
+      if(window.SATVIEW_DEBUG)window.SATVIEW_DEBUG.push({rot,VW,VH,text:data.text,crop:c.toDataURL()});
+      const r=parseIQ(data.text,true);
+      if(r)return {r,rot,box:t,UW,UH};
+      texts.push({text:data.text,t});
+    }
+    for(const o of texts){const r=parseIQ(o.text,false);if(r)return {r,rot,box:o.t,UW,UH};}
+  }
+  return null;
+}
+async function autoLoop(){
+  if(RD.ocrBusy)return;RD.ocrBusy=true;
+  try{
+    while(RD.running&&RD.mode==="auto"){
+      const t0=performance.now();let res=null;
+      try{res=await ocrOnce();}catch(e){console.warn(e);$("rdStep").innerHTML="⚠ Тоо таних модуль ачаалж чадсангүй<small>"+(e.message||e)+"</small>";await new Promise(r=>setTimeout(r,3000));continue;}
+      const now=performance.now();
+      if(res){
+        RD.fails=0;RD.okAt=now;RD.last={rot:res.rot,box:res.box,at:now};
+        const a=upToVideo(res.rot,res.box.x0/res.UW,res.box.y0/res.UH),b=upToVideo(res.rot,res.box.x1/res.UW,res.box.y1/res.UH);
+        RD.found={x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(b.x-a.x),h:Math.abs(b.y-a.y)};
+        RD.hist.i.push(res.r.i);RD.hist.q.push(res.r.q);RD.hist.i=RD.hist.i.slice(-3);RD.hist.q=RD.hist.q.slice(-3);
+        RD.i=median3(RD.hist.i);RD.q=median3(RD.hist.q);
+        $("rdStep").innerHTML=`✓ Таньж байна · I ${pad3(RD.i)} · Q ${pad3(RD.q)}<small>${Math.round(now-t0)} мс · утсаа хөдөлгөхгүй байлгана уу</small>`;
+        if(RD.conn&&RD.conn.open)try{RD.conn.send({t:"iq",i:RD.i,q:RD.q});}catch(_){}
+      }else{
+        RD.fails++;
+        if(now-RD.okAt>1500){RD.found=null;
+          $("rdStep").innerHTML="🔍 I, Q-г хайж байна…<small>Ресиверийн «Антенн тохируулах» цэсийг нээж, ТВ-ийн дэлгэцийг камерт ойртуулна уу</small>";}
+      }
+      $("rdI").textContent=RD.i==null?"---":pad3(RD.i);$("rdQ").textContent=RD.q==null?"---":pad3(RD.q);
+      await new Promise(r=>setTimeout(r,Math.max(40,200-(performance.now()-t0))));
+    }
+  }finally{RD.ocrBusy=false;}
+}
+
 function rdTick(){
   const v=$("rdVideo"),ov=$("rdOverlay");
   if(!RD.stream||!v.videoWidth)return;
-  // overlay
   const r=ov.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
   if(ov.width!==Math.round(r.width*dpr)){ov.width=Math.round(r.width*dpr);ov.height=Math.round(r.height*dpr);}
   const o=ov.getContext("2d");o.clearRect(0,0,ov.width,ov.height);
-  const box=(b,col,lab)=>{ if(!b)return; const pd=4*dpr;o.strokeStyle=col;o.lineWidth=2*dpr;o.setLineDash([6*dpr,4*dpr]);o.strokeRect(b.x*ov.width-pd,b.y*ov.height-pd,b.w*ov.width+2*pd,b.h*ov.height+2*pd);o.setLineDash([]);
-    o.fillStyle=col;o.font=`bold ${14*dpr}px Inter,sans-serif`;o.fillText(lab,b.x*ov.width,b.y*ov.height-6*dpr); };
+  const box=(b,col,lab,solid)=>{ if(!b)return; const pd=4*dpr;o.strokeStyle=col;o.lineWidth=(solid?3:2)*dpr;o.setLineDash(solid?[]:[6*dpr,4*dpr]);
+    o.strokeRect(b.x*ov.width-pd,b.y*ov.height-pd,b.w*ov.width+2*pd,b.h*ov.height+2*pd);o.setLineDash([]);
+    o.fillStyle=col;o.font=`bold ${14*dpr}px Inter,sans-serif`;o.fillText(lab,b.x*ov.width-pd,b.y*ov.height-8*dpr); };
+  if(RD.mode==="auto"){
+    if(RD.found)box(RD.found,"#22c55e",`I ${pad3(RD.i)} · Q ${pad3(RD.q)}`,true);
+    return;
+  }
   box(RD.roi.i,"#22c55e","I");box(RD.roi.q,"#38bdf8","Q");
   if(RD.drag){const d=RD.drag;box({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)},"#f59e0b",RD.pick==="i"?"I":"Q");}
-  // хэмжилт (хурдны тулд 360px өргөнд жижигрүүлнэ)
   if(!RD.roi.i&&!RD.roi.q)return;
   const W=360,H=Math.round(360*v.videoHeight/v.videoWidth),c=RD.cv;
   if(c.width!==W){c.width=W;c.height=H;}
