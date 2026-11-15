@@ -229,6 +229,32 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 .iqrow .bar{margin-top:8px;height:14px}
 .iqhint{font-size:12px;color:var(--sub);margin-top:12px}
 .sheet .tg-row{border-top:1.5px solid var(--line)}
+.linkbox{margin-top:12px;padding-top:12px;border-top:1.5px solid var(--line)}
+.linkbox .sbtn{margin-top:0;font-size:15px;padding:12px}
+.linkinfo{display:flex;align-items:center;gap:12px;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.linkinfo .code{font-size:28px;font-weight:800;letter-spacing:6px;color:var(--navy);font-variant-numeric:tabular-nums}
+.linkinfo .lst{flex:1;font-size:13px;color:var(--sub);line-height:1.35}
+.linkinfo .x{font-size:18px;color:var(--sub);padding:6px}
+.live{display:inline-flex;align-items:center;gap:5px;color:var(--ok)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok2);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cta .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);margin-top:10px}
+.cta .btn.alt:hover{background:rgba(255,255,255,.08)}
+/* reader */
+#reader{position:fixed;inset:0;z-index:110;background:var(--soft);color:var(--ink);overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.camwrap{position:relative;border-radius:20px;overflow:hidden;background:#0b1220;margin-top:10px;touch-action:none}
+.camwrap video{display:block;width:100%;height:auto}
+.camwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.camwrap .ph{color:#93a3d6;text-align:center;padding:60px 20px;font-size:14px}
+.rd-step{margin-top:10px;font-size:15px;font-weight:600;text-align:center;color:var(--navy)}
+.rd-step small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:2px}
+.rd-vals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rd-val{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.rd-val b{display:block;font-size:40px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:2px}
+.rd-val span{font-size:12px;color:var(--sub)}
+.rd-row{display:flex;gap:8px;margin-top:10px}
+.rd-row .sbtn{margin-top:0}
+.codein{flex:1;font-size:26px;font-weight:800;letter-spacing:8px;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:8px;color:var(--navy);background:#fff;min-width:0}
 /* modal / sheets */
 .ov{position:fixed;inset:0;z-index:200;background:rgba(11,26,92,.45);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:600px){.ov{align-items:center}}
@@ -377,6 +403,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
           <p>Утасны мэдрэгч хэвтээ, босоо өнцгийг бодит цагт хэмжиж, хаашаа хөдөлгөхийг заана. Өнцөг таарахад ногоон болно.</p>
           <div style="clear:both"></div>
           <button class="btn big" id="startBtn">📡 Антен тохируулах</button>
+          <button class="btn alt" id="readerBtn" style="width:100%;justify-content:center">📺 Ресиверийн дэргэдэх утас</button>
           <div class="tags"><span>Бодит цаг</span><span>GPS</span><span>Дуут заавар</span></div>
           <div class="note">Хөдөлгөөн/чиглэлийн мэдрэгч болон байршлын зөвшөөрөл асууна. Мэдрэгчгүй төхөөрөмж дээр демо горимоор ажиллана.</div>
         </div>
@@ -407,7 +434,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
       <div><h4>Төслийн тухай</h4><p class="about">Дипломын ажлын прототип: «Хиймэл дагуулын телевизийн антенны чиглүүлэлт, тохируулгыг хялбаршуулах гар утсанд суурилсан програмын хөгжүүлэлт». Бодит үйлчилгээ үзүүлэгчийн сайт биш.</p></div>
       <div></div>
     </div>
-    <div class="ft-b"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4fd6"/><path d="M11 28a12 12 0 0 1 3-15l13 13a12 12 0 0 1-16 2z" fill="#fff"/></svg>©2026 SatView — демо v2</div>
+    <div class="ft-b"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4fd6"/><path d="M11 28a12 12 0 0 1 3-15l13 13a12 12 0 0 1-16 2z" fill="#fff"/></svg>©2026 SatView — демо</div>
   </div></footer>
 </div>
 
@@ -496,8 +523,40 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
         <button class="pm" data-k="quality" data-d="-1">−</button><input class="num3" id="qNum" type="text" inputmode="numeric" maxlength="3"><button class="pm" data-k="quality" data-d="1">+</button></div>
       <div class="bar"><div class="fill" id="qFill"></div><div class="thr" id="qThrMk"></div></div>
     </div>
-    <p class="iqhint">Ресивер → <b>Антенн тохируулах</b> цэсэнд гарах I, Q утгыг оруулна.</p>
+    <p class="iqhint" id="iqHint">Ресивер → <b>Антенн тохируулах</b> цэсэнд гарах I, Q утгыг оруулна.</p>
+    <div class="linkbox">
+      <button class="sbtn gh" id="linkBtn">🔗 Ресиверийн дэргэдэх утастай холбох</button>
+      <div class="linkinfo hidden" id="linkInfo"><div class="code" id="linkCode">····</div><div class="lst" id="linkSt">Холбож байна…</div><button class="x" id="linkX" aria-label="Салгах">✕</button></div>
+    </div>
   </div>
+</div></div>
+
+<!-- =============== READER (2-р утас, ТВ-ийн дэргэд) =============== -->
+<div id="reader" class="hidden"><div class="t-in">
+  <div class="t-top">
+    <button class="ib" id="rdBack" aria-label="Буцах">←</button>
+    <div><div class="ttl">Ресивер унших</div><div class="sat">Энэ утсыг ТВ-ийн өмнө тавина</div></div>
+  </div>
+
+  <div class="card">
+    <h4><span>1. Холбох<small>Антен дээрх утсан дээр гарсан 4 оронтой код</small></span></h4>
+    <div class="rd-row"><input class="codein" id="rdCode" inputmode="numeric" maxlength="4" placeholder="0000"><button class="sbtn" id="rdConnect" style="width:auto;padding:12px 18px">Холбох</button></div>
+    <div id="rdLinkSt" style="font-size:13px;margin-top:8px;font-weight:600"></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h4><span>2. ТВ-ийн дэлгэц<small>Ресивер → Антенн тохируулах цэсийг нээнэ</small></span><span class="st" id="rdCamSt"></span></h4>
+    <div class="camwrap" id="camWrap"><div class="ph" id="camPh">Камер асааж байна…</div><video id="rdVideo" playsinline muted autoplay class="hidden"></video><canvas id="rdOverlay" class="hidden"></canvas></div>
+    <div class="rd-step" id="rdStep">–</div>
+    <div class="rd-row"><button class="sbtn gh" id="rdRedo" style="flex:1">↺ Дахин тэмдэглэх</button>
+      <select id="rdColor" class="sbtn gh" style="flex:1;appearance:auto"><option value="warm">Шар зурвас</option><option value="green">Ногоон зурвас</option><option value="bright">Тод зурвас</option></select></div>
+  </div>
+
+  <div class="rd-vals">
+    <div class="rd-val"><span>I · холболт</span><b id="rdI">---</b></div>
+    <div class="rd-val"><span>Q · дохио</span><b id="rdQ">---</b></div>
+  </div>
+  <div class="tip">📌 Утсаа ТВ рүү тогтвортой харуулж тавина (түшлэг, аяга). Зурвасыг <b>эхнээс нь төгсгөл хүртэл бүтэн</b> хүрээлнэ. Камерын бичлэг утаснаас гарахгүй, зөвхөн хоёр тоо дамжина.</div>
 </div></div>
 
 <!-- settings -->
@@ -907,7 +966,8 @@ function loop(now){
   const lost=now-S.lostAt<3500&&S.lostStep===step;
 
   // --- дохио (I / Q) ---
-  if(S.sim){
+  if(S.remote&&now-S.remoteAt>2500){S.remote=false;linkStatus("⚠ Ресиверийн утаснаас мэдээлэл ирэхгүй байна","warn");setRemoteUI(false);}
+  if(S.sim&&!S.remote){
     const f=Math.exp(-(dAz*dAz)/(2*1.6*1.6)-(dEl*dEl)/(2*1.3*1.3));
     const n=()=>(Math.random()-.5)*2;
     S.strength=clamp(Math.round(f>0.02?55+40*f+n():10+n()*2),0,100);
@@ -928,7 +988,7 @@ function loop(now){
   $("cardSig").className="card sig "+(step===3?(sigOK?"ok":"act"):(sigOK?"ok":""));
   $("stEl").innerHTML=S.elLock?'<span style="color:var(--ok)">✓ Таарсан</span>':elHold?'<span style="color:var(--blue)">Барина уу…</span>':"";
   $("stAz").innerHTML=S.azLock?'<span style="color:var(--ok)">✓ Таарсан</span>':azHold?'<span style="color:var(--blue)">Барина уу…</span>':"";
-  $("stSig").innerHTML=sigOK?'<span style="color:var(--ok)">✓ Хангалттай</span>':hasSig?'<span style="color:#b45309">Сул</span>':'<span style="color:#8a94b0">Оруулаагүй</span>';
+  $("stSig").innerHTML=S.remote?'<span class="live">Шууд</span>':sigOK?'<span style="color:var(--ok)">✓ Хангалттай</span>':hasSig?'<span style="color:#b45309">Сул</span>':'<span style="color:#8a94b0">Оруулаагүй</span>';
   $("elDelta").innerHTML=S.elLock?'<span style="color:var(--ok)">✓ Зогсоо</span>':(dEl>0?`▲ Дээш ${Math.abs(dEl).toFixed(1)}°`:`▼ Доош ${Math.abs(dEl).toFixed(1)}°`);
   $("azDelta").innerHTML=S.azLock?'<span style="color:var(--ok)">✓ Зогсоо</span>':(dAz>0?`Баруун ${Math.abs(dAz).toFixed(1)}° ⟳`:`⟲ Зүүн ${Math.abs(dAz).toFixed(1)}°`);
 
@@ -943,7 +1003,7 @@ function loop(now){
     if(azHold) setBanner("✋","Ингээд барина уу…",`Азимут таарч байна · ${T.az.toFixed(1)}°`,"",(now-S.azT)/HOLD);
     else setBanner(dAz>0?"➡️":"⬅️",dAz>0?`Баруун тийш ${Math.abs(dAz).toFixed(1)}° эргүүл`:`Зүүн тийш ${Math.abs(dAz).toFixed(1)}° эргүүл`,
       lost?"⚠ Азимут алдагдлаа — дахин тааруулна уу":(S.relOnly&&!S.manual&&!S.mac?"⚠ Компас олдсонгүй — чиглэл найдваргүй":`Азимут · аажмаар эргүүл · зорилт ${T.az.toFixed(1)}°`),lost?"warn":"",1-clamp(Math.abs(dAz)/30,0,1));
-  }else if(!hasSig) setBanner("📺","Өнцөг таарлаа!","Одоо ресиверийн I, Q утгыг доор оруулна уу","",0);
+  }else if(!hasSig) setBanner("📺","Өнцөг таарлаа!","Ресиверийн I, Q-г оруулах эсвэл 2-р утсаа холбоно уу","",0);
   else if(!okI) setBanner("🔌","I бага — холболтоо шалга",`I ${pad3(I)} · кабель, LNB-ийн холболтыг шалгана уу`,"warn",I/Math.max(S.iThr,1));
   else if(!okQ) setBanner("📶",`Q-г ${pad3(S.qThr)} хүртэл өсгө`,`Q ${pad3(Q)} · антенаа маш бага багаар хөдөлгөөд хүлээ`,"",Q/Math.max(S.qThr,1));
   else setBanner("✅","Бүрэн тохирлоо!",`I ${pad3(I)} · Q ${pad3(Q)} · боолтоо чангална уу`,"ok",1);
@@ -996,6 +1056,164 @@ $("setSave").addEventListener("click",()=>{
   $("setOv").classList.add("hidden");toast("Хадгаллаа");
 });
 [$("setOv"),$("permOv")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.add("hidden");}));
+
+/* =====================================================================
+   2 утасны холболт (WebRTC, PeerJS). Сервергүй: PeerJS-ийн нийтийн
+   signaling сервер зөвхөн холболтыг танилцуулна, өгөгдөл шууд P2P явна.
+   ===================================================================== */
+const PEER_PREFIX="satview-ddish-";
+function loadPeer(){
+  return new Promise((res,rej)=>{
+    if(window.Peer)return res();
+    const s=document.createElement("script");
+    s.src=window.SATVIEW_PEERJS_URL||"https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+    s.onload=()=>window.Peer?res():rej(new Error("PeerJS"));
+    s.onerror=()=>rej(new Error("PeerJS ачаалж чадсангүй — интернэт холболтоо шалгана уу"));
+    document.head.appendChild(s);
+  });
+}
+
+/* ---- Антен дээрх утас: код үүсгээд хүлээнэ ---- */
+const L={peer:null,conn:null};
+function linkStatus(t,cls){$("linkSt").innerHTML=t;$("linkSt").style.color=cls==="ok"?"var(--ok)":cls==="warn"?"#b45309":"var(--sub)";}
+function setRemoteUI(on){
+  document.querySelectorAll("#cardSig .pm,#cardSig .num3").forEach(el=>el.disabled=on||S.sim);
+  $("iqHint").innerHTML=on?"📡 I, Q-г ресиверийн дэргэдэх утас камераар уншиж байна.":"Ресивер → <b>Антенн тохируулах</b> цэсэнд гарах I, Q утгыг оруулна.";
+}
+async function startLink(){
+  $("linkBtn").classList.add("hidden");$("linkInfo").classList.remove("hidden");
+  linkStatus("Бэлдэж байна…");
+  try{await loadPeer();}catch(e){linkStatus("⚠ "+e.message,"warn");return;}
+  const code=String(Math.floor(1000+Math.random()*9000));
+  $("linkCode").textContent=code;
+  L.peer=new Peer(PEER_PREFIX+code,window.SATVIEW_PEER_OPTS);
+  L.peer.on("open",()=>linkStatus("2-р утсаар SatView → Антен тохируулах → <b>«Ресиверийн дэргэдэх утас»</b> нээгээд энэ кодыг оруулна"));
+  L.peer.on("error",e=>{
+    if(e.type==="unavailable-id"){stopLink();startLink();return;}
+    linkStatus("⚠ Холболтын алдаа: "+(e.type||e.message),"warn");
+  });
+  L.peer.on("connection",c=>{
+    if(L.conn)try{L.conn.close();}catch(_){}
+    L.conn=c;
+    c.on("open",()=>{linkStatus("✓ Холбогдсон — ресиверийн утсыг ТВ рүү харуулна уу","ok");vib(80);});
+    c.on("data",d=>{
+      if(!d||d.t!=="iq")return;
+      if(!S.remote){S.remote=true;setRemoteUI(true);linkStatus('<span class="live">Ресиверээс шууд уншиж байна</span>',"ok");}
+      S.remoteAt=performance.now();
+      S.strength=clamp(Math.round(d.i),0,100);S.quality=clamp(Math.round(d.q),0,100);syncSignalUI();
+    });
+    c.on("close",()=>{S.remote=false;setRemoteUI(false);linkStatus("Холболт салсан — кодоо дахин оруулна уу","warn");});
+  });
+}
+function stopLink(){
+  try{L.conn&&L.conn.close();}catch(_){}
+  try{L.peer&&L.peer.destroy();}catch(_){}
+  L.peer=L.conn=null;S.remote=false;setRemoteUI(false);
+  $("linkInfo").classList.add("hidden");$("linkBtn").classList.remove("hidden");
+}
+$("linkBtn").addEventListener("click",startLink);
+$("linkX").addEventListener("click",stopLink);
+
+/* ---- Ресиверийн дэргэдэх утас: камераар I, Q зурвас унших ---- */
+const RD={stream:null,roi:store.get("rdRoi",{i:null,q:null}),pick:null,drag:null,color:store.get("rdColor","warm"),
+          i:null,q:null,peer:null,conn:null,timer:null,cv:document.createElement("canvas")};
+function rdSet(id,t,col){$(id).innerHTML=t;$(id).style.color=col||"var(--sub)";}
+function rdStepText(){
+  const s=!RD.roi.i?["I зурвасыг хуруугаараа хүрээлнэ үү","Дээд талын (I) зурвасыг эхнээс төгсгөл хүртэл"]:
+          !RD.roi.q?["Q зурвасыг хүрээлнэ үү","Доод талын (Q) зурвасыг эхнээс төгсгөл хүртэл"]:
+          ["✓ Уншиж байна","Утсаа хөдөлгөхгүй байлгана уу"];
+  $("rdStep").innerHTML=s[0]+"<small>"+s[1]+"</small>";
+  RD.pick=!RD.roi.i?"i":!RD.roi.q?"q":null;
+}
+async function openReader(){
+  $("reader").classList.remove("hidden");document.body.style.overflow="hidden";
+  $("rdColor").value=RD.color;rdStepText();
+  try{
+    RD.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+    const v=$("rdVideo");v.srcObject=RD.stream;await v.play().catch(()=>{});
+    $("camPh").classList.add("hidden");v.classList.remove("hidden");$("rdOverlay").classList.remove("hidden");
+    rdSet("rdCamSt","● Камер","var(--ok)");
+  }catch(e){ $("camPh").textContent="⚠ Камер нээж чадсангүй: "+(e.name||e.message)+". HTTPS хаягаар нээгээд камерын зөвшөөрөл өгнө үү."; rdSet("rdCamSt","Алдаа","var(--bad)"); }
+  try{wakeLock=await navigator.wakeLock.request("screen");}catch(_){}
+  clearInterval(RD.timer);RD.timer=setInterval(rdTick,140);
+}
+function closeReader(){
+  $("reader").classList.add("hidden");document.body.style.overflow="";
+  clearInterval(RD.timer);
+  try{RD.stream&&RD.stream.getTracks().forEach(t=>t.stop());}catch(_){}
+  RD.stream=null;
+  try{RD.conn&&RD.conn.close();}catch(_){} try{RD.peer&&RD.peer.destroy();}catch(_){}
+  RD.peer=RD.conn=null;rdSet("rdLinkSt","");
+}
+$("readerBtn").addEventListener("click",openReader);
+$("rdBack").addEventListener("click",closeReader);
+$("rdRedo").addEventListener("click",()=>{RD.roi={i:null,q:null};store.set("rdRoi",RD.roi);RD.i=RD.q=null;rdStepText();});
+$("rdColor").addEventListener("change",e=>{RD.color=e.target.value;store.set("rdColor",RD.color);});
+
+/* ROI зурах: хуруугаар чирж тэгш өнцөгт хүрээлнэ (0..1 нормчилсон координат) */
+(function(){
+  const ov=$("rdOverlay");
+  const pt=e=>{const r=ov.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)};};
+  ov.addEventListener("pointerdown",e=>{ if(!RD.pick)return; ov.setPointerCapture(e.pointerId); const p=pt(e); RD.drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y}; e.preventDefault(); });
+  ov.addEventListener("pointermove",e=>{ if(!RD.drag)return; const p=pt(e); RD.drag.x1=p.x;RD.drag.y1=p.y; });
+  ov.addEventListener("pointerup",()=>{
+    const d=RD.drag;RD.drag=null; if(!d||!RD.pick)return;
+    const r={x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)};
+    if(r.w<0.05||r.h<0.01){toast("Зурвасыг бүтэн хүрээлэхээр чирнэ үү");return;}
+    RD.roi[RD.pick]=r;store.set("rdRoi",RD.roi);vib(40);rdStepText();
+  });
+})();
+
+function isFill(r,g,b){
+  if(RD.color==="green")return g>110&&g>r+30&&g>b+30;
+  if(RD.color==="bright")return Math.max(r,g,b)>185;
+  return r>120&&r>b+50&&g>b+20;   // шар / улбар шар зурвас (DDish ресивер)
+}
+/* Зурвасны дүүргэлт: багана бүрт «өнгөтэй» пикселийн хувь 35%-иас их бол дүүрсэн гэж тоолно */
+function measureBar(ctx,roi,W,H){
+  const x=Math.round(roi.x*W),y=Math.round(roi.y*H),w=Math.max(2,Math.round(roi.w*W)),h=Math.max(1,Math.round(roi.h*H));
+  const d=ctx.getImageData(x,y,w,h).data;let cols=0;
+  for(let cx=0;cx<w;cx++){let f=0;for(let cy=0;cy<h;cy++){const k=(cy*w+cx)*4;if(isFill(d[k],d[k+1],d[k+2]))f++;}if(f>h*0.35)cols++;}
+  return cols/w*100;
+}
+function rdTick(){
+  const v=$("rdVideo"),ov=$("rdOverlay");
+  if(!RD.stream||!v.videoWidth)return;
+  // overlay
+  const r=ov.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(ov.width!==Math.round(r.width*dpr)){ov.width=Math.round(r.width*dpr);ov.height=Math.round(r.height*dpr);}
+  const o=ov.getContext("2d");o.clearRect(0,0,ov.width,ov.height);
+  const box=(b,col,lab)=>{ if(!b)return; const pd=4*dpr;o.strokeStyle=col;o.lineWidth=2*dpr;o.setLineDash([6*dpr,4*dpr]);o.strokeRect(b.x*ov.width-pd,b.y*ov.height-pd,b.w*ov.width+2*pd,b.h*ov.height+2*pd);o.setLineDash([]);
+    o.fillStyle=col;o.font=`bold ${14*dpr}px Inter,sans-serif`;o.fillText(lab,b.x*ov.width,b.y*ov.height-6*dpr); };
+  box(RD.roi.i,"#22c55e","I");box(RD.roi.q,"#38bdf8","Q");
+  if(RD.drag){const d=RD.drag;box({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)},"#f59e0b",RD.pick==="i"?"I":"Q");}
+  // хэмжилт (хурдны тулд 360px өргөнд жижигрүүлнэ)
+  if(!RD.roi.i&&!RD.roi.q)return;
+  const W=360,H=Math.round(360*v.videoHeight/v.videoWidth),c=RD.cv;
+  if(c.width!==W){c.width=W;c.height=H;}
+  const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(v,0,0,W,H);
+  const sm=(old,val)=>old==null?val:old*0.55+val*0.45;
+  if(RD.roi.i)RD.i=sm(RD.i,measureBar(ctx,RD.roi.i,W,H));
+  if(RD.roi.q)RD.q=sm(RD.q,measureBar(ctx,RD.roi.q,W,H));
+  $("rdI").textContent=RD.i==null?"---":pad3(RD.i);$("rdQ").textContent=RD.q==null?"---":pad3(RD.q);
+  if(RD.conn&&RD.conn.open&&RD.i!=null&&RD.q!=null)try{RD.conn.send({t:"iq",i:Math.round(RD.i),q:Math.round(RD.q)});}catch(_){}
+}
+
+/* Ресиверийн утас → антен дээрх утас руу холбогдох */
+$("rdConnect").addEventListener("click",async()=>{
+  const code=$("rdCode").value.replace(/\D/g,"");
+  if(code.length!==4){toast("4 оронтой код оруулна уу");return;}
+  rdSet("rdLinkSt","Холбож байна…");
+  try{await loadPeer();}catch(e){rdSet("rdLinkSt","⚠ "+e.message,"var(--bad)");return;}
+  try{RD.conn&&RD.conn.close();}catch(_){} try{RD.peer&&RD.peer.destroy();}catch(_){}
+  RD.peer=new Peer(window.SATVIEW_PEER_OPTS);
+  RD.peer.on("open",()=>{
+    RD.conn=RD.peer.connect(PEER_PREFIX+code,{reliable:false});
+    RD.conn.on("open",()=>{rdSet("rdLinkSt",'<span class="live">Холбогдсон</span>');vib(80);$("rdCode").blur();});
+    RD.conn.on("close",()=>rdSet("rdLinkSt","Салсан","#b45309"));
+  });
+  RD.peer.on("error",e=>rdSet("rdLinkSt",e.type==="peer-unavailable"?"⚠ Код буруу эсвэл антен дээрх утас бэлэн биш":"⚠ "+(e.type||e.message),"var(--bad)"));
+});
 })();
 </script>
 </body>
