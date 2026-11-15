@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="mn" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#f1f6fe">
+<title>SatView — Антен тохируулах (демо)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd6;--blue2:#3a6bf5;--navy:#0b1a5c;--navy2:#1c33b8;
+  --soft:#f1f6fe;--soft2:#e8effd;--line:#dbe5fb;--line2:#c9d7f7;
+  --ink:#101a3a;--sub:#5d6886;--teal:#2fae8a;
+  --ok:#16a34a;--ok2:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+  --r:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit}
+a{color:inherit}
+.hidden{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+
+/* ---------- header ---------- */
+.util{background:#fff;padding-top:env(safe-area-inset-top)}
+.util .wrap{display:flex;gap:28px;height:42px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#2a3354}
+.util .demo{margin-left:auto;font-size:11px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:6px;padding:3px 8px;letter-spacing:.6px}
+.hdr{background:var(--soft);position:sticky;top:0;z-index:20;border-bottom:1px solid #e6edfb}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.6px;color:var(--ink);text-decoration:none;flex:0 0 auto}
+.logo b{color:var(--blue)}
+.nav{display:flex;gap:30px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;padding:6px 0;color:var(--ink)}
+.nav a.on,.nav a:hover{color:var(--blue)}
+@media(max-width:900px){
+  .util .wrap>a{display:none}
+  .hdr .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:10px;gap:8px}
+  .nav{margin:0;width:100%;gap:18px}.nav a{font-size:14.5px}
+  .logo{font-size:22px}
+}
+
+/* ---------- common blocks ---------- */
+.banner-img{border-radius:40px;overflow:hidden;position:relative;height:250px;margin-top:40px;
+  background:radial-gradient(120% 140% at 80% 120%,#d9a86a 0%,#c98f52 22%,rgba(201,143,82,0) 46%),linear-gradient(180deg,#bfd4f2 0%,#e9d9bf 58%,#c99a62 100%)}
+.banner-img svg{position:absolute;inset:0;width:100%;height:100%}
+.banner-img .cap{position:absolute;left:44px;bottom:36px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.banner-img .cap h1{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.8px}
+.banner-img .cap p{font-size:16px;opacity:.95;margin-top:6px;font-weight:500}
+@media(max-width:640px){.banner-img{height:190px;border-radius:26px;margin-top:20px}.banner-img .cap{left:22px;bottom:22px}}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:44px 0 36px}
+.pill{font-size:22px;font-weight:700;padding:22px 10px;border-radius:999px;border:1.5px solid transparent;text-align:center;color:var(--ink);transition:.2s}
+.pill span{color:var(--blue)}
+.pill.on{border-color:var(--blue);box-shadow:0 12px 28px rgba(31,79,214,.14)}
+@media(max-width:700px){.pills{gap:6px;margin:26px 0 22px}.pill{font-size:14px;padding:13px 6px}}
+.sec-title{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.sec-title span{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:.15s}
+.btn.out{border:1.5px solid rgba(255,255,255,.85);color:#fff}
+.btn.out:hover{background:rgba(255,255,255,.1)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(31,79,214,.25)}
+.btn.pri:hover{background:#1a44bd}
+.btn.big{padding:17px 26px;font-size:17px}
+
+/* ---------- home ---------- */
+.home-grid{display:grid;grid-template-columns:1fr 400px;gap:36px;margin-top:40px}
+@media(max-width:1000px){.home-grid{grid-template-columns:1fr}}
+.hero{border-radius:22px;overflow:hidden;position:relative;min-height:420px;color:#fff;padding:52px 48px;
+  background:radial-gradient(90% 120% at 100% 0%,#3a6bf5 0%,rgba(58,107,245,0) 55%),linear-gradient(135deg,#1534a8 0%,#1f4fd6 60%,#2b5be8 100%)}
+.hero h2{font-size:clamp(30px,4.2vw,50px);font-weight:800;letter-spacing:-1.2px;line-height:1.05;max-width:560px}
+.hero p{font-size:18px;opacity:.92;margin:18px 0 30px;max-width:520px;line-height:1.5}
+.hero .feats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.hero .feats div{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3;opacity:.95}
+.hero .feats svg{flex:0 0 auto}
+.hero .art{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:min(34%,300px);opacity:.98}
+.hero>*:not(.art){max-width:480px;position:relative}
+.hero h2{font-size:clamp(30px,3.6vw,46px)}
+.hero .feats{gap:22px}
+@media(max-width:760px){.hero{padding:30px 24px;min-height:0}.hero .art{position:static;transform:none;width:70%;display:block;margin:10px auto -10px}.hero .feats{gap:18px;margin-top:26px}}
+.side{display:flex;flex-direction:column;gap:22px}
+.hello{border-radius:6px;padding:28px 30px;color:#fff;background:linear-gradient(135deg,#0b1a5c 0%,#1a2fa8 70%,#2346d6 100%)}
+.hello .h{font-size:20px;border-left:4px solid #fff;padding-left:12px;font-weight:500}
+.hello b{display:block;font-size:18px;margin-top:22px}
+.hello p{opacity:.88;margin-top:4px;line-height:1.5}
+.hello .btn{margin-top:22px;float:right}
+.hello:after{content:"";display:block;clear:both}
+.svc{border-radius:6px;padding:26px 30px;box-shadow:0 10px 40px rgba(16,26,58,.06);background:#fff}
+.svc .h{font-size:20px;font-weight:600;border-left:4px solid var(--blue);padding-left:12px}
+.svc .g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.svc a{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--line2);border-radius:8px;padding:24px 8px;text-decoration:none;font-size:16px;font-weight:500;transition:.15s}
+.svc a:hover{border-color:var(--blue)}
+.svc a.hl{border-color:var(--blue);background:#f6f9ff;color:var(--blue);font-weight:600}
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:900px){.pk-grid{grid-template-columns:1fr}}
+.pk{border:1.5px solid var(--line2);border-radius:26px;padding:34px 34px 30px;background:#fff}
+.pk h3{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.pk .pr{color:var(--teal);font-size:21px;font-weight:600;margin-top:16px;line-height:1.6;padding-bottom:22px;border-bottom:1.5px solid var(--line)}
+.pk ul{list-style:none;margin-top:20px;display:grid;gap:16px}
+.pk li{display:flex;gap:14px}
+.pk li i{flex:0 0 24px;height:24px;border:1.8px solid var(--ink);border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.pk li b{display:block;font-weight:600;color:var(--navy)}
+.pk li span{color:var(--sub);font-size:15px}
+
+/* ---------- antenna ---------- */
+.ap-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start;padding-bottom:70px}
+@media(max-width:960px){.ap-grid{grid-template-columns:1fr;gap:28px}}
+.navy-title{border-radius:40px;padding:30px 36px;color:#fff;font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.6px;text-align:center;
+  background:linear-gradient(110deg,#050d3a 0%,#0b1a6e 45%,#1f4fd6 100%)}
+.numl{list-style:none;margin-top:22px;display:grid;gap:6px}
+.numl li{display:flex;gap:16px;padding:14px 18px;border-radius:12px;line-height:1.45;color:var(--sub);font-size:16px;cursor:default}
+.numl li .n{flex:0 0 32px;height:32px;border-radius:8px;background:#f2f4f8;color:#6b7280;display:grid;place-items:center;font-size:13px;font-weight:700}
+.numl li b{display:block;color:var(--ink);font-weight:600}
+.numl li.on{background:#eef3fe}
+.numl li.on .n{background:var(--blue);color:#fff}
+.cta{border-radius:34px;padding:38px 36px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(70% 60% at 90% 100%,rgba(58,107,245,.75) 0%,rgba(58,107,245,0) 70%),linear-gradient(160deg,#030a2e 0%,#0b1a5c 60%,#13258a 100%);box-shadow:0 30px 60px rgba(11,26,92,.25)}
+.cta h3{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.cta p{color:#c7d3ff;margin:14px 0 26px;line-height:1.55;max-width:460px}
+.cta .phone{float:right;margin:-6px -6px 10px 20px}
+.cta .btn{background:#fff;color:var(--blue);width:100%;justify-content:center;font-weight:700}
+.cta .btn:hover{background:#eef3fe}
+.cta .note{font-size:13px;color:#93a3d6;margin-top:16px;line-height:1.5}
+.cta .tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.cta .tags span{border:1.5px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600}
+.calc{border:1.5px solid var(--line2);border-radius:26px;padding:30px;background:#fff;max-width:720px}
+.calc select{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line2);margin:14px 0 18px;background:#fff;font-size:16px;color:var(--ink)}
+.calc .row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1.5px solid var(--line);font-size:16px}
+.calc .row b{color:var(--teal);font-size:24px;font-weight:700}
+.faq{max-width:820px;display:grid;gap:12px;padding-bottom:70px}
+.faq details{border:1.5px solid var(--line2);border-radius:16px;padding:18px 22px;background:#fff}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary:after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--sub);margin-top:10px;line-height:1.6}
+
+/* ---------- footer ---------- */
+footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(safe-area-inset-bottom))}
+.ft{display:grid;grid-template-columns:260px 1fr auto;gap:40px}
+@media(max-width:800px){.ft{grid-template-columns:1fr}}
+.ft h4{font-size:20px;font-weight:700;margin-bottom:18px}
+.ft a,.ft div.l{display:block;color:#3a4566;text-decoration:none;font-size:16px;margin-bottom:14px}
+.ft .about{color:var(--sub);line-height:1.6;max-width:460px}
+.ft-b{border-top:1px solid #d6e1f8;margin-top:24px;padding-top:22px;display:flex;align-items:center;gap:12px;color:#4b5675;font-size:15px}
+
+/* ---------- TOOL (light, brand) ---------- */
+#tool{position:fixed;inset:0;z-index:100;background:var(--soft);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.t-in{max-width:620px;margin:auto;padding:12px 14px 30px}
+.t-top{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+.t-top .ttl{font-weight:800;font-size:17px;letter-spacing:-.2px}.t-top .sat{font-size:12px;color:var(--sub);font-weight:500}
+.ib{width:42px;height:42px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--blue)}
+.t-top .sp{flex:1}
+.banner{border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;color:#fff;transition:background .3s;
+  background:radial-gradient(70% 90% at 100% 100%,rgba(58,107,245,.7) 0%,rgba(58,107,245,0) 70%),linear-gradient(135deg,#050d3a 0%,#0b1a5c 55%,#13258a 100%)}
+.banner .arw{font-size:32px;line-height:1;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:0 0 46px}
+.banner .big{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.banner .sm{font-size:13px;color:#c7d3ff;margin-top:3px}
+.banner.ok{background:linear-gradient(135deg,#065f2c 0%,#15803d 60%,#22c55e 100%)}
+.banner.ok .sm{color:#dcfce7}
+.chips{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--sub)}
+.chip.ok{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}.chip.bad{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:380px){.gg{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;transition:border-color .25s,box-shadow .25s;box-shadow:0 8px 28px rgba(16,26,58,.05)}
+.card.ok{border-color:var(--ok2);box-shadow:0 0 0 4px rgba(34,197,94,.14)}
+.card.near{border-color:var(--warn)}
+.card h4{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.4px;text-transform:uppercase;display:flex;justify-content:space-between;gap:6px}
+.card h4 .st{text-transform:none;letter-spacing:0;white-space:nowrap}
+.card svg{width:100%;height:auto;display:block}
+.vals{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.vals .cur{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px;color:var(--navy)}
+.vals .tg{font-size:12px;color:var(--sub);text-align:right}.vals .tg b{color:var(--teal);font-size:15px}
+.dev{position:relative;height:16px;border-radius:8px;background:#eef3fd;border:1px solid var(--line);margin-top:8px;overflow:hidden}
+.dev .zone{position:absolute;top:0;bottom:0;background:rgba(34,197,94,.22);border-left:1px solid var(--ok2);border-right:1px solid var(--ok2)}
+.dev .mk{position:absolute;top:1px;bottom:1px;width:6px;margin-left:-3px;border-radius:3px;background:var(--navy);transition:left .08s linear}
+.dev .c{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ok2)}
+.dl{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:3px}
+.delta{font-size:15px;font-weight:800;margin-top:6px;text-align:center;color:var(--navy)}
+.sig{margin-top:12px}
+.meter{margin-top:10px}
+.meter .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.meter .lab b{color:var(--navy);font-size:18px;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:18px;border-radius:9px;background:#eef3fd;border:1px solid var(--line);margin-top:5px;overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .15s,background .2s}
+.bar .thr{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--navy);opacity:.7}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ctrl input[type=range]{flex:1;accent-color:var(--blue)}
+.ctrl input[type=number]{width:64px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-align:center}
+.pm{width:40px;height:40px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:20px;font-weight:700;color:var(--blue)}
+.tg-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1.5px solid var(--line);font-size:14px;font-weight:500}
+.tg-row small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.sw{position:relative;width:46px;height:26px;border-radius:13px;background:#cbd5e1;transition:background .2s;flex:0 0 46px}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--blue)}.sw.on:after{left:23px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,44px);gap:6px;justify-content:center;margin-top:10px}
+.pad button{background:#fff;border:1.5px solid var(--line);border-radius:12px;font-size:18px;color:var(--blue)}
+.pad .lbl{font-size:10px;color:var(--sub);display:grid;place-items:center;text-align:center}
+.tip{font-size:13px;color:var(--sub);line-height:1.55;margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px dashed var(--line2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:300;box-shadow:0 10px 30px rgba(11,26,92,.35);max-width:90vw;text-align:center}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.stp{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 6px;line-height:1.15;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:600;color:#8a94b0;transition:.2s}
+.stp i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#eef2f9;font-size:12px;font-weight:700;flex:0 0 22px}
+.stp.act{border-color:var(--blue);color:var(--blue);box-shadow:0 6px 16px rgba(31,79,214,.14)}.stp.act i{background:var(--blue);color:#fff}
+.stp.done{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}.stp.done i{background:var(--ok2);color:#fff}
+.banner{position:relative;overflow:hidden;min-height:92px}
+.banner .hold{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.14)}
+.banner .hold div{height:100%;width:0;background:#4ade80;transition:width .12s linear}
+.banner.warn{background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#f59e0b 100%)}
+.card.act{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,79,214,.12)}
+.card.dim{opacity:.45}
+.card h4 small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:#8a94b0;font-size:11px;margin-top:1px}
+.gg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gg .card{min-width:0}
+.card h4{align-items:flex-start}
+.vals .cur{font-size:clamp(22px,7vw,28px)}
+.gg{margin-top:12px}
+.iqrow{margin-top:14px}
+.iqtop{display:flex;align-items:center;gap:8px}
+.iqb{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex:0 0 38px}
+.iql{flex:1;line-height:1.25;min-width:0}.iql b{display:block;font-size:14px}.iql span{font-size:12px;color:var(--sub)}
+.num3{width:72px;font-size:24px;font-weight:800;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:5px 2px;color:var(--navy);font-variant-numeric:tabular-nums;background:#fff;letter-spacing:1px}
+.num3:disabled{background:#f8fafc}
+.iqtop .pm{width:36px;height:36px;flex:0 0 36px}
+.iqrow .bar{margin-top:8px;height:14px}
+.iqhint{font-size:12px;color:var(--sub);margin-top:12px}
+.sheet .tg-row{border-top:1.5px solid var(--line)}
+/* modal / sheets */
+.ov{position:fixed;inset:0;z-index:200;background:rgba(11,26,92,.45);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:600px){.ov{align-items:center}}
+.sheet{width:100%;max-width:480px;background:#fff;color:var(--ink);border-radius:26px 26px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
+@media(min-width:600px){.sheet{border-radius:26px}}
+.sheet h3{font-size:21px;font-weight:800;letter-spacing:-.3px}.sheet .sub{color:var(--sub);font-size:14px;margin-top:4px;line-height:1.5}
+.perm{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--soft);border:1.5px solid var(--line);margin-top:10px}
+.perm .pi{font-size:22px;width:36px;text-align:center}.perm .pt{flex:1}.perm .pt b{display:block;font-size:15px}.perm .pt span{font-size:12px;color:var(--sub)}
+.perm .ps{font-size:13px;font-weight:700;color:var(--sub);text-align:right}
+.perm .ps.ok{color:var(--ok)}.perm .ps.bad{color:var(--bad)}.perm .ps.warn{color:#b45309}
+.sbtn{width:100%;margin-top:16px;padding:15px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
+.sbtn.gh{background:#fff;color:var(--ink);border:1.5px solid var(--line);margin-top:8px}
+.fld{margin-top:12px}.fld label{font-size:13px;color:var(--sub);display:block;margin-bottom:5px}
+.fld input,.fld select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1.5px solid var(--line)}.kv span{color:var(--sub)}
+.success{position:fixed;inset:0;z-index:250;background:rgba(240,253,244,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#14532d}
+.success .ring{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;display:grid;place-items:center;font-size:64px;animation:pop .5s ease;box-shadow:0 20px 50px rgba(22,163,74,.35)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.success h2{font-size:28px;font-weight:800;margin-top:24px;letter-spacing:-.5px}.success p{margin-top:8px;color:#166534;line-height:1.5}
+.success .sbtn{max-width:320px;background:var(--ok)}
+.success .sbtn.gh{background:#fff;color:#14532d;border-color:#86efac}
+</style>
+</head>
+<body>
+
+<!-- =============== DEMO SITE =============== -->
+<div id="site">
+  <div class="util"><div class="wrap"><a>Бидний тухай</a><a>Нээлттэй ажлын байр</a><span class="demo">ДИПЛОМЫН ДЕМО</span></div></div>
+  <header class="hdr"><div class="wrap">
+    <a class="logo" href="#home">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4fd6"/><path d="M11 28a12 12 0 0 1 3-15l13 13a12 12 0 0 1-16 2z" fill="#fff"/><path d="M19 21l7-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="12" r="2.8" fill="#9ec0ff"/></svg>
+      <span>Sat<b>View</b></span>
+    </a>
+    <nav class="nav">
+      <a href="#home" data-r="home" data-scroll="packages">Багц</a>
+      <a href="#home" data-r="home" data-scroll="services">Үйлчилгээ</a>
+      <a href="#antenna" data-r="antenna">Антен тохируулах</a>
+      <a href="#home" data-r="home" data-scroll="foot">Тусламж</a>
+    </nav>
+  </div></header>
+
+  <!-- HOME -->
+  <main id="page-home">
+    <div class="wrap">
+      <div class="home-grid">
+        <div class="hero">
+          <svg class="art" viewBox="0 0 320 260" aria-hidden="true">
+            <defs><linearGradient id="dgl" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d9ff"/></linearGradient></defs>
+            <g fill="#fff" opacity=".55"><circle cx="40" cy="30" r="1.6"/><circle cx="290" cy="80" r="1.3"/><circle cx="230" cy="18" r="1.1"/><circle cx="120" cy="60" r="1"/></g>
+            <g transform="translate(250 50) rotate(-20)"><rect x="-11" y="-7" width="22" height="14" rx="3" fill="#fff"/><rect x="-40" y="-5" width="24" height="10" rx="2" fill="#9ec0ff"/><rect x="16" y="-5" width="24" height="10" rx="2" fill="#9ec0ff"/></g>
+            <path d="M238 62 L140 150" stroke="#9ec0ff" stroke-width="2.2" stroke-dasharray="6 7"/>
+            <ellipse cx="118" cy="162" rx="58" ry="70" transform="rotate(-35 118 162)" fill="url(#dgl)"/>
+            <path d="M118 162 L168 126" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/><circle cx="171" cy="124" r="7" fill="#fff"/>
+            <rect x="111" y="162" width="12" height="74" rx="3" fill="#e2e8f0"/><rect x="80" y="232" width="74" height="9" rx="4" fill="#c7d3ff"/>
+            <g transform="translate(18 150)"><rect width="42" height="74" rx="9" fill="#0b1a5c" stroke="#fff" stroke-width="2.5"/><rect x="5" y="9" width="32" height="52" rx="4" fill="#22c55e"/><path d="M14 35l5 5 10-11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+          <h2>Антенаа ганцаараа, утсаараа тохируул</h2>
+          <p>Утасны мэдрэгч хэвтээ, босоо өнцгийг бодит цагт хэмжиж, хаашаа хөдөлгөхийг заана. Хоёр хүн шаардлагагүй.</p>
+          <a class="btn out" href="#antenna">Дэлгэрэнгүй <span aria-hidden="true">→</span></a>
+          <div class="feats">
+            <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Бодит<br>цагийн хэмжилт</div>
+            <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>GPS-ээр<br>өнцөг тооцно</div>
+            <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 18h2M8 18V14M12 18V10M16 18V7M20 18V4"/></svg>Дохионы<br>чанар харуулна</div>
+          </div>
+        </div>
+        <div class="side" id="services">
+          <div class="hello">
+            <div class="h">Сайн байна уу 👋</div>
+            <b>Антен тохируулах шинэ хэрэгсэл</b>
+            <p>Утсаа антенд нааж, ногоон болтол хөдөлгөөд л боллоо.</p>
+            <a class="btn out" href="#antenna">Эхлэх <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="svc">
+            <div class="h">Түргэн үйлчилгээ</div>
+            <div class="g">
+              <a class="hl" href="#antenna"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 19a9 9 0 0 1 2-10l8 8a9 9 0 0 1-10 2z"/><path d="M11 13l5-5M18 4a4 4 0 0 1 2 2"/></svg>Антен</a>
+              <a><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f4fd6" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Сунгах</a>
+              <a><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f4fd6" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 18v2M16 18v2"/></svg>Ресивер</a>
+              <a><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f4fd6" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg>Тусламж</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="packages" style="padding-top:20px">
+        <div class="pills" data-pills="pk">
+          <button class="pill on"><span>Үндсэн</span> багц</button>
+          <button class="pill"><span>Нэмэлт</span> багц</button>
+          <button class="pill"><span>Хөдөө</span> багц</button>
+        </div>
+        <div class="pk-grid">
+          <div class="pk"><h3>Энгийн</h3><div class="pr">60+ суваг<br>Демо багц</div><ul>
+            <li><i>✓</i><div><b>Үндэсний сувгууд</b><span>Мэдээ | Олон нийтийн ТВ</span></div></li>
+            <li><i>✓</i><div><b>Хүүхдийн сувгууд</b><span>Хүүхэд | Боловсрол</span></div></li></ul></div>
+          <div class="pk"><h3>Стандарт</h3><div class="pr">110+ суваг<br>Демо багц</div><ul>
+            <li><i>✓</i><div><b>Бүх үндэсний сувгууд</b><span>Мэдээ | Энтертайнмент</span></div></li>
+            <li><i>✓</i><div><b>Спорт, кино</b><span>HD сувгууд</span></div></li></ul></div>
+          <div class="pk"><h3>Премиум</h3><div class="pr">160+ суваг<br>Демо багц</div><ul>
+            <li><i>✓</i><div><b>Бүх суваг</b><span>Кино | Спорт | Хүүхэд</span></div></li>
+            <li><i>✓</i><div><b>4K контент</b><span>Олон дэлгэц</span></div></li></ul></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ANTENNA -->
+  <main id="page-antenna" class="hidden">
+    <div class="wrap">
+      <div class="banner-img">
+        <svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 150 C180 110 300 140 460 118 C620 96 760 132 900 110 C1020 92 1120 104 1200 96 L1200 250 L0 250Z" fill="#d7b07c" opacity=".7"/>
+          <path d="M0 190 C200 150 380 186 560 160 C760 132 900 176 1200 150 L1200 250 L0 250Z" fill="#c68f55"/>
+          <path d="M0 225 C260 196 520 230 760 206 C960 188 1100 210 1200 200 L1200 250 L0 250Z" fill="#8f5f30" opacity=".85"/>
+          <g transform="translate(930 128)">
+            <ellipse cx="0" cy="0" rx="26" ry="32" transform="rotate(-35)" fill="#f8fafc"/>
+            <path d="M0 0 L22 -16" stroke="#e2e8f0" stroke-width="3"/><circle cx="23" cy="-17" r="3.5" fill="#fff"/>
+            <rect x="-3" y="0" width="6" height="36" fill="#e2e8f0"/>
+          </g>
+          <g transform="translate(1080 40) rotate(-20)"><rect x="-8" y="-5" width="16" height="10" rx="2" fill="#fff"/><rect x="-28" y="-4" width="17" height="8" fill="#9ec0ff"/><rect x="11" y="-4" width="17" height="8" fill="#9ec0ff"/></g>
+          <path d="M1070 48 L955 112" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" opacity=".9"/>
+        </svg>
+        <div class="cap"><h1>Антен тохируулах</h1><p>Koreasat 5A · 113.0°E</p></div>
+      </div>
+
+      <div class="pills" data-pills="ap">
+        <button class="pill on" data-tab="tab-phone"><span>Утсаар</span> тохируулах</button>
+        <button class="pill" data-tab="tab-calc"><span>Өнцгийн</span> тооцоолуур</button>
+        <button class="pill" data-tab="tab-faq"><span>Түгээмэл</span> асуулт</button>
+      </div>
+
+      <section id="tab-phone" class="ap-grid">
+        <div>
+          <div class="navy-title">Хоёр хүн хэрэггүй</div>
+          <ol class="numl" id="stepList">
+            <li class="on"><span class="n">✓</span><div><b>Утсаа антенд тэгш байрлуул</b>Дэлгэц өөр лүүгээ, арын камер хиймэл дагуул руу харсан байна.</div></li>
+            <li><span class="n">02</span><div><b>Босоо өнцгөө тааруул</b>Хэмжүүр ногоон болтол антенаа дээш доош хөдөлгө.</div></li>
+            <li><span class="n">03</span><div><b>Хэвтээ өнцгөө тааруул</b>Сумны дагуу баруун, зүүн тийш аажмаар эргүүл.</div></li>
+            <li><span class="n">04</span><div><b>Дохиогоор нарийн тааруул</b>Ресиверийн дохионы хүч ≈90+, чанар 40+ болтол бага багаар хөдөлгө.</div></li>
+            <li><span class="n">05</span><div><b>Боолтоо чангал</b>Ногоон «Бүрэн тохирлоо» гарвал антенаа бэхэлнэ.</div></li>
+          </ol>
+        </div>
+        <div class="cta">
+          <svg class="phone" width="86" height="120" viewBox="0 0 86 120" aria-hidden="true"><rect x="6" y="4" width="74" height="112" rx="16" fill="none" stroke="#9ec0ff" stroke-width="3"/><circle cx="43" cy="56" r="20" fill="none" stroke="#22c55e" stroke-width="3.5"/><path d="M43 30v-6M43 88v-6M17 56h-6M75 56h-6" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/><circle cx="43" cy="56" r="4" fill="#22c55e"/></svg>
+          <h3>Утсаараа тохируулах</h3>
+          <p>Утасны мэдрэгч хэвтээ, босоо өнцгийг бодит цагт хэмжиж, хаашаа хөдөлгөхийг заана. Өнцөг таарахад ногоон болно.</p>
+          <div style="clear:both"></div>
+          <button class="btn big" id="startBtn">📡 Антен тохируулах</button>
+          <div class="tags"><span>Бодит цаг</span><span>GPS</span><span>Дуут заавар</span></div>
+          <div class="note">Хөдөлгөөн/чиглэлийн мэдрэгч болон байршлын зөвшөөрөл асууна. Мэдрэгчгүй төхөөрөмж дээр демо горимоор ажиллана.</div>
+        </div>
+      </section>
+
+      <section id="tab-calc" class="hidden" style="padding-bottom:70px">
+        <div class="calc">
+          <div class="sec-title" style="font-size:24px"><span>Таны байршлын</span> өнцөг</div>
+          <select id="calcCity"></select>
+          <div class="row"><span>Хэвтээ өнцөг (азимут, жинхэнэ хойд)</span><b id="cAz">–</b></div>
+          <div class="row"><span>Босоо өнцөг (өргөлт)</span><b id="cEl">–</b></div>
+          <div class="row"><span>LNB эргүүлэлт (skew)</span><b id="cSk">–</b></div>
+        </div>
+      </section>
+
+      <section id="tab-faq" class="hidden faq">
+        <details open><summary>Яагаад нэг хүн тохируулж чадна вэ?</summary><p>Утас антенны өнцгийг өөрөө хэмжиж, дэлгэц дээр болон дуут дохиогоор заадаг тул ресиверийн дэргэд хүн суух шаардлагагүй.</p></details>
+        <details><summary>Компас буруу заагаад байна</summary><p>Утсаа «8» хэлбэрээр хэдэн удаа хөдөлгөж калибровк хийнэ үү. Төмөр эд зүйл, компьютер, соронзноос холдуулна. Эхлээд утсаа хэвтээ барьж чиглэлээ тогтоогоод дараа нь антенд байрлуулна.</p></details>
+        <details><summary>Офсет антен гэж юу вэ?</summary><p>Ихэнх гэрийн антен офсет төрлийнх бөгөөд тавагны нүүр цацрагийн чиглэлээс ойролцоогоор 20–26° хазайсан байдаг. Тохиргооноос «Офсет өнцөг»-ийг оруулна.</p></details>
+        <details><summary>Дохионы чанар хэд байх ёстой вэ?</summary><p>Ихэвчлэн дохионы хүч 90 орчим, чанар 40-өөс дээш болоход зураг гардаг. Босгыг тохиргооноос өөрчилж болно.</p></details>
+      </section>
+    </div>
+  </main>
+
+  <footer id="foot"><div class="wrap">
+    <div class="ft">
+      <div><h4>Тусламж</h4><a href="#antenna">Антен тохируулах</a><div class="l">Түгээмэл асуулт</div><div class="l">Видео заавар</div></div>
+      <div><h4>Төслийн тухай</h4><p class="about">Дипломын ажлын прототип: «Хиймэл дагуулын телевизийн антенны чиглүүлэлт, тохируулгыг хялбаршуулах гар утсанд суурилсан програмын хөгжүүлэлт». Бодит үйлчилгээ үзүүлэгчийн сайт биш.</p></div>
+      <div></div>
+    </div>
+    <div class="ft-b"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4fd6"/><path d="M11 28a12 12 0 0 1 3-15l13 13a12 12 0 0 1-16 2z" fill="#fff"/></svg>©2026 SatView — демо</div>
+  </div></footer>
+</div>
+
+<!-- =============== PERMISSIONS =============== -->
+<div class="ov hidden" id="permOv"><div class="sheet">
+  <h3>Зөвшөөрөл олгох</h3>
+  <p class="sub">Антенны өнцгийг хэмжихийн тулд дараах зөвшөөрлүүд хэрэгтэй.</p>
+  <div class="perm"><div class="pi">🧭</div><div class="pt"><b>Хөдөлгөөн ба компас</b><span>Хэвтээ/босоо өнцгийг хэмжинэ</span></div><div class="ps" id="pOri">Хүлээгдэж байна</div></div>
+  <div class="perm"><div class="pi">📍</div><div class="pt"><b>Байршил (GPS)</b><span>Хиймэл дагуул руу чиглэх өнцгийг тооцно</span></div><div class="ps" id="pLoc">Хүлээгдэж байна</div></div>
+  <div class="perm"><div class="pi">💡</div><div class="pt"><b>Дэлгэц асаалттай байлгах</b><span>Тохируулж байхад дэлгэц унтрахгүй</span></div><div class="ps" id="pWake">Хүлээгдэж байна</div></div>
+  <div class="fld hidden" id="cityFld"><label>Байршил авч чадсангүй — хот/аймгаа сонгоно уу</label><select id="permCity"></select></div>
+  <button class="sbtn" id="permGo">Зөвшөөрөх</button>
+  <button class="sbtn gh" id="permCancel">Болих</button>
+</div></div>
+
+<!-- =============== TOOL =============== -->
+<div id="tool" class="hidden"><div class="t-in">
+  <div class="t-top">
+    <button class="ib" id="tBack" aria-label="Буцах">←</button>
+    <div><div class="ttl">Антен тохируулах</div><div class="sat" id="tSat">Koreasat 5A · 113.0°E</div></div>
+    <div class="sp"></div>
+    <button class="ib" id="tSound" aria-label="Дуу">🔊</button>
+    <button class="ib" id="tSet" aria-label="Тохиргоо">⚙️</button>
+  </div>
+
+  <div class="steps">
+    <div class="stp" id="stp1"><i>1</i><span>Босоо өнцөг</span></div>
+    <div class="stp" id="stp2"><i>2</i><span>Азимут</span></div>
+    <div class="stp" id="stp3"><i>3</i><span>Дохио</span></div>
+  </div>
+
+  <div class="banner" id="banner">
+    <div class="arw" id="bArw">⏳</div>
+    <div><div class="big" id="bBig">Мэдрэгч уншиж байна…</div><div class="sm" id="bSm">Утсаа антенны ар талд тэгш байрлуулна уу</div></div>
+    <div class="hold"><div id="bHold"></div></div>
+  </div>
+
+  <div class="gg">
+    <div class="card" id="cardEl">
+      <h4><span>Босоо өнцөг<small>Elevation</small></span><span class="st" id="stEl"></span></h4>
+      <svg viewBox="0 0 200 150" id="elSvg">
+        <g id="elTicks"></g>
+        <path id="elTgtArc" fill="none" stroke="#22c55e" stroke-width="10" opacity=".6"/>
+        <line id="elNeedle" x1="20" y1="135" x2="180" y2="135" stroke="#0b1a5c" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="20" cy="135" r="7" fill="#0b1a5c"/><circle cx="20" cy="135" r="2.5" fill="#fff"/>
+      </svg>
+      <div class="vals"><div class="cur" id="elCur">–</div><div class="tg">зорилт<br><b id="elTgt">–</b></div></div>
+      <div class="dev"><div class="zone" id="elZone"></div><div class="c"></div><div class="mk" id="elMk"></div></div>
+      <div class="delta" id="elDelta">–</div>
+    </div>
+    <div class="card" id="cardAz">
+      <h4><span>Азимут<small>Хэвтээ өнцөг</small></span><span class="st" id="stAz"></span></h4>
+      <svg viewBox="0 0 200 150">
+        <g transform="translate(100 78)">
+          <circle r="66" fill="#f5f8ff" stroke="#dbe5fb" stroke-width="2"/>
+          <g id="azDial"></g>
+          <path d="M0 -76 L-7 -88 L7 -88 Z" fill="#0b1a5c"/>
+          <line x1="0" y1="-70" x2="0" y2="-50" stroke="#0b1a5c" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="vals"><div class="cur" id="azCur">–</div><div class="tg">зорилт<br><b id="azTgt">–</b></div></div>
+      <div class="dev"><div class="zone" id="azZone"></div><div class="c"></div><div class="mk" id="azMk"></div></div>
+      <div class="delta" id="azDelta">–</div>
+    </div>
+  </div>
+
+  <div class="pad hidden" id="pad">
+    <div></div><button data-m="el" data-d="0.5">▲</button><div></div>
+    <button data-m="az" data-d="-0.5">◀</button><div class="lbl">0.5°</div><button data-m="az" data-d="0.5">▶</button>
+    <div></div><button data-m="el" data-d="-0.5">▼</button><div></div>
+  </div>
+  <div class="hidden" id="macBox" style="display:flex;gap:8px;margin-top:10px">
+    <button class="sbtn gh" id="macZero" style="margin-top:0;width:auto;flex:1;padding:11px;font-size:14px">↺ Эхлэх чиглэл болгох</button>
+    <button class="sbtn gh" id="macRecal" style="margin-top:0;width:auto;flex:0 0 auto;padding:11px 14px;font-size:14px">⚖️ Тэглэх</button>
+  </div>
+
+  <div class="card sig" id="cardSig">
+    <h4><span>Ресиверийн заалт<small>I / Q</small></span><span class="st" id="stSig"></span></h4>
+    <div class="iqrow">
+      <div class="iqtop"><div class="iqb">I</div><div class="iql"><b>Холболт</b><span>кабель, LNB</span></div>
+        <button class="pm" data-k="strength" data-d="-1">−</button><input class="num3" id="sNum" type="text" inputmode="numeric" maxlength="3"><button class="pm" data-k="strength" data-d="1">+</button></div>
+      <div class="bar"><div class="fill" id="sFill"></div><div class="thr" id="iThrMk"></div></div>
+    </div>
+    <div class="iqrow">
+      <div class="iqtop"><div class="iqb">Q</div><div class="iql"><b>Дохио</b><span>хиймэл дагуулаас</span></div>
+        <button class="pm" data-k="quality" data-d="-1">−</button><input class="num3" id="qNum" type="text" inputmode="numeric" maxlength="3"><button class="pm" data-k="quality" data-d="1">+</button></div>
+      <div class="bar"><div class="fill" id="qFill"></div><div class="thr" id="qThrMk"></div></div>
+    </div>
+    <p class="iqhint">Ресивер → <b>Антенн тохируулах</b> цэсэнд гарах I, Q утгыг оруулна.</p>
+  </div>
+</div></div>
+
+<!-- settings -->
+<div class="ov hidden" id="setOv"><div class="sheet">
+  <h3>Тохиргоо</h3>
+  <div class="kv"><span>Байршил</span><b id="sLoc">–</b></div>
+  <div class="two"><div class="fld"><label>Өргөрөг</label><input type="number" step="0.0001" id="iLat"></div><div class="fld"><label>Уртраг</label><input type="number" step="0.0001" id="iLon"></div></div>
+  <div class="fld"><label>Эсвэл хот/аймаг сонгох</label><select id="setCity"></select></div>
+  <button class="sbtn gh" id="reGps">📍 GPS-ээр дахин авах</button>
+  <div class="fld"><label>Хиймэл дагуул</label><select id="iSat">
+    <option value="113.0">Koreasat 5 / 5A — 113.0°E</option>
+    <option value="105.5">AsiaSat 7 — 105.5°E</option>
+    <option value="122.2">AsiaSat 9 — 122.2°E</option>
+    <option value="90.0">Yamal 401 — 90.0°E</option>
+    <option value="custom">Бусад (уртраг оруулах)</option>
+  </select></div>
+  <div class="fld hidden" id="satCustomF"><label>Хиймэл дагуулын уртраг (°E)</label><input type="number" step="0.1" id="iSatLon"></div>
+  <div class="two">
+    <div class="fld"><label>Соронзон хазайлт (°, зүүн +)</label><input type="number" step="0.1" id="iDecl"></div>
+    <div class="fld"><label>Офсет өнцөг (°)</label><input type="number" step="0.5" id="iOff"></div>
+  </div>
+  <div class="two">
+    <div class="fld"><label>Азимутын алдаа (±°)</label><input type="number" step="0.5" id="iTolAz"></div>
+    <div class="fld"><label>Босоо өнцгийн алдаа (±°)</label><input type="number" step="0.5" id="iTolEl"></div>
+  </div>
+  <div class="two">
+    <div class="fld"><label>Q босго — үүнээс дээш бол «ногоон»</label><input type="number" id="iQThr"></div>
+    <div class="fld"><label>I доод хэмжээ (холболт)</label><input type="number" id="iIThr"></div>
+  </div>
+  <h3 style="font-size:16px;margin-top:20px">🧪 Демо ба туршилт</h3>
+  <div class="tg-row"><div>Дохиог өнцгөөс загварчлах<small>Ресивергүйгээр I, Q-г дуурайна</small></div><button class="sw" id="swSim" aria-label="Демо дохио"></button></div>
+  <div class="tg-row"><div>Мэдрэгчгүй демо<small>Сум товчоор антенаа хөдөлгөнө</small></div><button class="sw" id="swMan" aria-label="Мэдрэгчгүй демо"></button></div>
+  <div class="tg-row"><div>💻 MacBook мэдрэгч (IMU)<small id="macSt">mac_imu_bridge.py ажиллуулсны дараа асаана</small></div><button class="sw" id="swMac" aria-label="MacBook мэдрэгч"></button></div>
+  <p class="sub" style="font-size:12px;margin-top:10px">Офсет антенд утсаа тавган дээр наасан бол офсет өнцгийг (ихэвчлэн 20–26°) оруулна.</p>
+  <h3 style="font-size:16px;margin-top:18px">💻 MacBook мэдрэгч</h3>
+  <div class="two">
+    <div class="fld"><label>Эхлэх чиглэл (°)</label><input type="number" step="1" id="iMacStart"></div>
+    <div class="fld"><label>Босоо өнцгийн эх үүсвэр</label><select id="iMacEl">
+      <option value="lid">Дэлгэцний нээлт (таг − 90°)</option>
+      <option value="y+">Суурийн хазайлт Y (+)</option><option value="y-">Суурийн хазайлт Y (−)</option>
+      <option value="x+">Суурийн хазайлт X (+)</option><option value="x-">Суурийн хазайлт X (−)</option>
+    </select></div>
+  </div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="iMacFlip"> Хэвтээ эргэлтийн чиглэлийг урвуулах</label>
+  <button class="sbtn" id="setSave">Хадгалах</button>
+</div></div>
+
+<div class="success hidden" id="succ">
+  <div class="ring">✓</div>
+  <h2>Антен бүрэн тохирлоо!</h2>
+  <p id="succTxt">Өнцөг таарч, дохионы чанар хангалттай байна.<br>Боолтуудаа чангалаад ресиверээ шалгана уу.</p>
+  <button class="sbtn" id="succOk">Дуусгах</button>
+  <button class="sbtn gh" id="succCont" style="max-width:320px">Үргэлжлүүлэн тааруулах</button>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const D=Math.PI/180;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- data ---------- */
+const CITIES=[["Улаанбаатар",47.918,106.917],["Дундговь — Мандалговь",45.763,106.270],["Говьсүмбэр — Чойр",46.360,108.360],["Төв — Зуунмод",47.707,106.953],["Дархан-Уул — Дархан",49.486,105.923],["Орхон — Эрдэнэт",49.033,104.083],["Сэлэнгэ — Сүхбаатар",50.232,106.208],["Булган — Булган",48.812,103.534],["Хэнтий — Чингис",47.321,110.656],["Дорнод — Чойбалсан",48.068,114.528],["Сүхбаатар — Баруун-Урт",46.681,113.279],["Дорноговь — Сайншанд",44.892,110.140],["Өмнөговь — Даланзадгад",43.570,104.425],["Өвөрхангай — Арвайхээр",46.263,102.775],["Архангай — Цэцэрлэг",47.475,101.454],["Баянхонгор — Баянхонгор",46.194,100.718],["Хөвсгөл — Мөрөн",49.638,100.162],["Завхан — Улиастай",47.741,96.845],["Говь-Алтай — Алтай",46.372,96.258],["Увс — Улаангом",49.981,92.067],["Ховд — Ховд",48.006,91.642],["Баян-Өлгий — Өлгий",48.968,89.962]];
+
+const store={get(k,d){try{const v=localStorage.getItem("sv_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("sv_"+k,JSON.stringify(v))}catch(e){}}};
+
+const S={
+  lat:store.get("lat",null),lon:store.get("lon",null),locSrc:store.get("locSrc",""),
+  satLon:store.get("satLon",113.0),satName:store.get("satName","Koreasat 5A"),
+  decl:store.get("decl",0),offset:store.get("offset",0),
+  tolAz:store.get("tolAz",2),tolEl:store.get("tolEl",1.5),qThr:store.get("qThr",40),iThr:store.get("iThr",30),elLock:false,azLock:false,elT:0,azT:0,maxStep:1,lostAt:0,
+  sound:store.get("sound",true),
+  sim:false,manual:false,simAz:150,simEl:20,
+  mac:false,macWs:null,macData:null,macYaw0:null,macStart:store.get("macStart",180),macEl:store.get("macEl","lid"),macFlip:store.get("macFlip",false),
+  strength:0,quality:0,
+  vec:null,lastEvt:0,hasAbs:false,iosCompass:false,running:false,
+  okAz:false,okEl:false,okSig:false,successShown:false,dismissedAt:0
+};
+
+/* ---------- geometry ---------- */
+// Хиймэл дагуул руу чиглэх өнцөг (ECEF -> ENU, бөмбөрцөг загвар)
+function lookAngles(lat,lon,satLon){
+  const RE=6378.137,RS=42164.0;
+  const f=lat*D,l=lon*D,ls=satLon*D;
+  const ox=RE*Math.cos(f)*Math.cos(l),oy=RE*Math.cos(f)*Math.sin(l),oz=RE*Math.sin(f);
+  const dx=RS*Math.cos(ls)-ox,dy=RS*Math.sin(ls)-oy,dz=-oz;
+  const E=-Math.sin(l)*dx+Math.cos(l)*dy;
+  const N=-Math.sin(f)*Math.cos(l)*dx-Math.sin(f)*Math.sin(l)*dy+Math.cos(f)*dz;
+  const U=Math.cos(f)*Math.cos(l)*dx+Math.cos(f)*Math.sin(l)*dy+Math.sin(f)*dz;
+  let az=Math.atan2(E,N)/D; if(az<0)az+=360;
+  const el=Math.atan2(U,Math.hypot(E,N))/D;
+  const skew=Math.atan2(Math.sin((satLon-lon)*D),Math.tan(f))/D;
+  return {az,el,skew};
+}
+// Утасны арын камерын чиглэл (W3C DeviceOrientation: R = Rz(α)·Rx(β)·Ry(γ), вектор = R·(0,0,−1))
+function backVec(a,b,g){
+  const ca=Math.cos(a*D),sa=Math.sin(a*D),cb=Math.cos(b*D),sb=Math.sin(b*D),cg=Math.cos(g*D),sg=Math.sin(g*D);
+  return [-ca*sg-sa*sb*cg, -sa*sg+ca*sb*cg, -cb*cg]; // [East, North, Up]
+}
+const norm360=a=>((a%360)+360)%360;
+const dAng=(t,c)=>((t-c+540)%360)-180;
+
+/* ---------- routing (demo site) ---------- */
+function route(){
+  const h=(location.hash||"#home").slice(1);
+  const ant=h==="antenna";
+  $("page-home").classList.toggle("hidden",ant);
+  $("page-antenna").classList.toggle("hidden",!ant);
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(ant?"antenna":"home")&&!a.dataset.scroll));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+document.querySelectorAll("[data-scroll]").forEach(a=>a.addEventListener("click",e=>{
+  const id=a.dataset.scroll;
+  if((location.hash||"#home")!=="#home"){location.hash="home";}
+  e.preventDefault();
+  setTimeout(()=>{const el=$(id); if(el) el.scrollIntoView({behavior:"smooth"});},60);
+}));
+route();
+
+/* ---------- pill tabs ---------- */
+document.querySelectorAll("[data-pills]").forEach(g=>g.querySelectorAll(".pill").forEach(p=>p.addEventListener("click",()=>{
+  g.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on",x===p));
+  if(p.dataset.tab)["tab-phone","tab-calc","tab-faq"].forEach(id=>$(id).classList.toggle("hidden",id!==p.dataset.tab));
+})));
+document.querySelectorAll("#stepList li").forEach(li=>li.addEventListener("click",()=>{
+  document.querySelectorAll("#stepList li").forEach((x,k)=>{const on=x===li;x.classList.toggle("on",on);x.querySelector(".n").textContent=on?"✓":String(k+1).padStart(2,"0");});
+}));
+
+/* ---------- city selects + calculator ---------- */
+function fillCities(sel,withPlaceholder){
+  sel.innerHTML=(withPlaceholder?'<option value="">— сонгох —</option>':"")+CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+}
+fillCities($("calcCity"));fillCities($("permCity"),true);fillCities($("setCity"),true);
+function calc(){
+  const c=CITIES[+$("calcCity").value];const r=lookAngles(c[1],c[2],113.0);
+  $("cAz").textContent=r.az.toFixed(1)+"°";$("cEl").textContent=r.el.toFixed(1)+"°";$("cSk").textContent=(r.skew>0?"+":"")+r.skew.toFixed(1)+"°";
+}
+$("calcCity").addEventListener("change",calc);calc();
+
+/* ---------- toast ---------- */
+let tT;function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(tT);tT=setTimeout(()=>t.classList.add("hidden"),ms||2600);}
+
+/* ---------- permissions ---------- */
+function setPS(id,txt,cls){const e=$(id);e.textContent=txt;e.className="ps "+(cls||"");}
+$("startBtn").addEventListener("click",()=>{
+  $("permOv").classList.remove("hidden");
+  setPS("pOri","Хүлээгдэж байна");setPS("pLoc",S.lat!=null?"Өмнөх: хадгалсан":"Хүлээгдэж байна",S.lat!=null?"warn":"");setPS("pWake","Хүлээгдэж байна");
+  $("cityFld").classList.add("hidden");$("permGo").textContent="Зөвшөөрөх";$("permGo").dataset.stage="ask";
+});
+$("permCancel").addEventListener("click",()=>$("permOv").classList.add("hidden"));
+$("permCity").addEventListener("change",e=>{if(e.target.value!==""){const c=CITIES[+e.target.value];setLoc(c[1],c[2],c[0]);setPS("pLoc","✓ "+c[0],"ok");}});
+
+let audioCtx=null,wakeLock=null;
+$("permGo").addEventListener("click",async()=>{
+  const btn=$("permGo");
+  if(btn.dataset.stage==="go"){ $("permOv").classList.add("hidden"); openTool(); return; }
+  // iOS: requestPermission() нь товшилтын дараах ХАМГИЙН ЭХНИЙ await байх ёстой
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+  try{
+    if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+      const r=await DeviceOrientationEvent.requestPermission();
+      setPS("pOri",r==="granted"?"✓ Зөвшөөрсөн":"✗ Татгалзсан",r==="granted"?"ok":"bad");
+    }else if("DeviceOrientationEvent" in window){ setPS("pOri","✓ Бэлэн","ok"); }
+    else setPS("pOri","Дэмжихгүй — демо","warn");
+  }catch(e){setPS("pOri","Алдаа — демо горим","warn");}
+  attachSensors();
+  try{ if(audioCtx&&audioCtx.state==="suspended")await audioCtx.resume(); }catch(e){}
+  // 3) Wake lock
+  try{ if("wakeLock" in navigator){wakeLock=await navigator.wakeLock.request("screen");setPS("pWake","✓ Идэвхтэй","ok");} else setPS("pWake","Дэмжихгүй","warn"); }catch(e){setPS("pWake","Боломжгүй","warn");}
+  // 4) Location
+  setPS("pLoc","Авч байна…","warn");
+  const got=await getGPS();
+  if(got) setPS("pLoc","✓ GPS ±"+Math.round(got.acc)+" м","ok");
+  else if(S.lat!=null) setPS("pLoc","Хадгалсныг ашиглана","warn");
+  else{ setPS("pLoc","✗ Авч чадсангүй","bad"); $("cityFld").classList.remove("hidden"); }
+  btn.textContent="Эхлүүлэх →";btn.dataset.stage="go";
+});
+
+function getGPS(){
+  return new Promise(res=>{
+    if(!("geolocation" in navigator)) return res(null);
+    navigator.geolocation.getCurrentPosition(p=>{setLoc(p.coords.latitude,p.coords.longitude,"GPS");res({acc:p.coords.accuracy});},()=>res(null),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  });
+}
+function setLoc(lat,lon,src){S.lat=lat;S.lon=lon;S.locSrc=src;store.set("lat",lat);store.set("lon",lon);store.set("locSrc",src);}
+
+/* ---------- sensors ---------- */
+let sensorsOn=false;
+function attachSensors(){
+  if(sensorsOn)return;sensorsOn=true;
+  window.addEventListener("deviceorientationabsolute",e=>{S.hasAbs=true;onOri(e,true);},true);
+  window.addEventListener("deviceorientation",e=>onOri(e,false),true);
+}
+function onOri(e,isAbs){
+  if(S.manual||S.mac)return;
+  let v;
+  if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading)&&e.alpha!=null){
+    // iOS: alpha нь эхлэх цэгээс хамаарсан (relative), webkitCompassHeading нь утас ХЭВТЭЭ үед л найдвартай.
+    // Иймээс утас хэвтээ үед alpha-гийн засварыг (correction) сурч аваад, хазайсан үед түүнийг ашиглана.
+    S.iosCompass=true;S.iosAcc=e.webkitCompassAccuracy;
+    const b=e.beta||0,g=e.gamma||0;
+    if(Math.abs(b)<60&&Math.abs(g)<35){
+      const c=norm360((360-e.webkitCompassHeading)-e.alpha);
+      S.iosCorr=S.iosCorr==null?c:norm360(S.iosCorr+0.08*dAng(c,S.iosCorr));
+    }
+    if(S.iosCorr!=null) v=backVec(e.alpha+S.iosCorr,b,g);
+    else{
+      const el=Math.asin(clamp(-Math.cos(b*D)*Math.cos(g*D),-1,1)),hh=e.webkitCompassHeading*D;
+      v=[Math.cos(el)*Math.sin(hh),Math.cos(el)*Math.cos(hh),Math.sin(el)];
+    }
+  }else{
+    if(e.alpha==null)return;
+    if(!isAbs&&S.hasAbs)return;          // Android: absolute event-ийг давуу
+    if(!isAbs&&!e.absolute)S.relOnly=true; else S.relOnly=false;
+    v=backVec(e.alpha,e.beta||0,e.gamma||0);
+  }
+  // вектор-түвшний бага давтамжийн шүүлтүүр (0/360 үсрэлтгүй)
+  const k=0.18;
+  if(!S.vec)S.vec=v.slice(); else for(let i=0;i<3;i++)S.vec[i]+=k*(v[i]-S.vec[i]);
+  S.lastEvt=performance.now();
+}
+
+/* ---------- tool open/close ---------- */
+function openTool(){
+  $("tool").classList.remove("hidden");document.body.style.overflow="hidden";
+  S.running=true;S.successShown=false;S.startAt=performance.now();S.elLock=S.azLock=false;S.elT=S.azT=0;S.maxStep=1;S.lostAt=0;
+  buildGauges();syncSignalUI();updateSoundBtn();
+  requestAnimationFrame(loop);
+  setTimeout(()=>{ if(!S.manual&&!S.mac&&performance.now()-S.lastEvt>2500){ setManual(true); toast("Мэдрэгч олдсонгүй — демо горимд шилжлээ",3500);} },2800);
+}
+$("tBack").addEventListener("click",()=>{
+  $("tool").classList.add("hidden");document.body.style.overflow="";S.running=false;
+  try{wakeLock&&wakeLock.release();}catch(e){} wakeLock=null;
+});
+document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState==="visible"&&S.running&&"wakeLock" in navigator){try{wakeLock=await navigator.wakeLock.request("screen");}catch(e){}} });
+
+/* ---------- gauges ---------- */
+function polar(cx,cy,r,deg){return [cx+r*Math.cos(deg*D),cy-r*Math.sin(deg*D)];}
+function buildGauges(){
+  // Elevation quarter arc: center (20,135) r 150, 0..90°
+  let t="";
+  for(let a=0;a<=90;a+=5){
+    const big=a%15===0;const [x1,y1]=polar(20,135,150,a),[x2,y2]=polar(20,135,big?136:143,a);
+    t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${big?"#7b8ab0":"#c5d2ef"}" stroke-width="${big?2:1}"/>`;
+    if(big){const [lx,ly]=polar(20,135,124,a);t+=`<text x="${lx}" y="${ly+4}" font-size="10" font-weight="600" fill="#5d6886" text-anchor="middle">${a}°</text>`;}
+  }
+  t+=`<path d="M170 135 A150 150 0 0 0 20 -15" fill="none" stroke="#dbe5fb" stroke-width="2"/>`;
+  $("elTicks").innerHTML=t;
+  // Azimuth dial
+  let d="";
+  for(let a=0;a<360;a+=5){
+    const big=a%30===0;const r1=66,r2=big?54:60;const s=Math.sin(a*D),c=Math.cos(a*D);
+    d+=`<line x1="${r1*s}" y1="${-r1*c}" x2="${r2*s}" y2="${-r2*c}" stroke="${big?"#7b8ab0":"#cdd8f3"}" stroke-width="${big?2:1}"/>`;
+  }
+  [["Х",0,"#ef4444"],["З",90,"#5d6886"],["Ө",180,"#5d6886"],["Б",270,"#5d6886"]].forEach(([l,a,col])=>{const s=Math.sin(a*D),c=Math.cos(a*D);d+=`<text x="${44*s}" y="${-44*c+5}" font-size="14" font-weight="800" fill="${col}" text-anchor="middle" transform="rotate(${a} ${44*s} ${-44*c})">${l}</text>`;});
+  d+=`<g id="azTgtG"><path d="M0 -66 L-9 -80 L9 -80 Z" fill="#1f4fd6"/><path id="azTgtArc" fill="none" stroke="#22c55e" stroke-width="8" opacity=".6"/></g>`;
+  $("azDial").innerHTML=d;
+}
+function arcPath(cx,cy,r,a1,a2){ // math angles, ccw
+  const [x1,y1]=polar(cx,cy,r,a1),[x2,y2]=polar(cx,cy,r,a2);
+  return `M${x1} ${y1} A${r} ${r} 0 0 0 ${x2} ${y2}`;
+}
+
+/* ---------- signal ---------- */
+function setSig(k,v){S[k]=clamp(Math.round(v),0,100);syncSignalUI();}
+const pad3=v=>String(Math.round(v)).padStart(3,"0");
+function syncSignalUI(){
+  [["sNum","strength"],["qNum","quality"]].forEach(([id,k])=>{ if(document.activeElement!==$(id)) $(id).value=pad3(S[k]); });
+}
+[["sNum","strength"],["qNum","quality"]].forEach(([id,k])=>{
+  $(id).addEventListener("focus",e=>e.target.select());
+  $(id).addEventListener("change",e=>{const v=parseInt(e.target.value,10);setSig(k,isNaN(v)?0:v);});
+  $(id).addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
+});
+document.querySelectorAll("#cardSig .pm").forEach(b=>b.addEventListener("click",()=>setSig(b.dataset.k,S[b.dataset.k]+ +b.dataset.d)));
+function setSim(on){S.sim=on;$("swSim").classList.toggle("on",on);document.querySelectorAll("#cardSig .pm,#cardSig .num3").forEach(el=>el.disabled=on);}
+$("swSim").addEventListener("click",()=>setSim(!S.sim));
+function setManual(on){
+  if(on&&S.mac)setMac(false);
+  S.manual=on;$("swMan").classList.toggle("on",on);$("pad").classList.toggle("hidden",!on);
+  if(on){ if(S.vec){S.simAz=norm360(Math.atan2(S.vec[0],S.vec[1])/D+S.decl);S.simEl=Math.asin(clamp(S.vec[2],-1,1))/D+S.offset;}
+          else if(tgt()){const t=tgt();S.simAz=norm360(t.az-25);S.simEl=t.el-12;}
+          if(!S.sim)setSim(true); }
+}
+$("swMan").addEventListener("click",()=>setManual(!S.manual));
+
+/* ---------- MacBook IMU (WebSocket bridge) ---------- */
+const MAC_URL="ws://127.0.0.1:8765";
+function macStatus(t,col){$("macSt").textContent=t;$("macSt").style.color=col||"var(--muted)";}
+function setMac(on){
+  S.mac=on;$("swMac").classList.toggle("on",on);$("macBox").classList.toggle("hidden",!on);
+  if(on){ if(S.manual)setManual(false); S.vec=null; connectMac(); }
+  else{ try{S.macWs&&S.macWs.close();}catch(e){} S.macWs=null;S.macData=null;macStatus("mac_imu_bridge.py ажиллуулсны дараа асаана"); }
+}
+function connectMac(){
+  if(!S.mac)return;
+  macStatus("Холбогдож байна…","var(--warn)");
+  let ws;
+  try{ ws=new WebSocket(MAC_URL); }catch(e){ macStatus("WebSocket нээж чадсангүй","var(--bad)"); return; }
+  S.macWs=ws;
+  ws.onopen=()=>macStatus("✓ Холбогдсон — хөдөлгөөнгүй байлгаж байна…","var(--ok)");
+  ws.onmessage=ev=>{
+    let d;try{d=JSON.parse(ev.data);}catch(e){return;}
+    if(d.type==="status"){macStatus(d.msg,d.ok?"var(--ok)":"var(--warn)");return;}
+    if(d.type!=="imu")return;
+    S.macData=d;S.lastEvt=performance.now();
+    if(S.macYaw0==null)S.macYaw0=d.yaw;
+  };
+  ws.onclose=()=>{ if(S.mac&&S.macWs===ws){ macStatus("Bridge олдсонгүй — терминалд ажиллаж байгаа эсэхийг шалгана уу. Дахин оролдож байна…","var(--bad)"); setTimeout(connectMac,2000);} };
+  ws.onerror=()=>{};
+}
+$("swMac").addEventListener("click",()=>setMac(!S.mac));
+$("macZero").addEventListener("click",()=>{ if(S.macData){S.macYaw0=S.macData.yaw;toast(`Одоогийн чиглэл = ${S.macStart}°`);} });
+$("macRecal").addEventListener("click",()=>{ try{S.macWs&&S.macWs.send(JSON.stringify({cmd:"recal"}));toast("Компьютерээ 2 сек хөдөлгөөнгүй байлгана уу");}catch(e){} });
+function macAngles(){
+  const d=S.macData;if(!d)return null;
+  const az=norm360(S.macStart+(S.macFlip?-1:1)*(d.yaw-(S.macYaw0??d.yaw)));
+  let el;
+  if(S.macEl==="lid"&&typeof d.lid==="number")el=d.lid-90;
+  else{
+    const a=[d.ax,d.ay,d.az],i=S.macEl[0]==="x"?0:1,sg=S.macEl[1]==="-"?-1:1;
+    const o=[0,1,2].filter(k=>k!==i);
+    el=sg*Math.atan2(a[i],Math.hypot(a[o[0]],a[o[1]]))/D;
+  }
+  return {az,el};
+}
+document.querySelectorAll("#pad button").forEach(b=>b.addEventListener("click",()=>nudge(b.dataset.m,+b.dataset.d)));
+function nudge(m,d){ if(m==="az")S.simAz=norm360(S.simAz+d); else S.simEl=clamp(S.simEl+d,-10,90); }
+document.addEventListener("keydown",e=>{
+  if(!S.running||!S.manual)return;
+  const st=e.shiftKey?2:0.5;
+  if(e.key==="ArrowLeft"){nudge("az",-st);e.preventDefault();}
+  if(e.key==="ArrowRight"){nudge("az",st);e.preventDefault();}
+  if(e.key==="ArrowUp"){nudge("el",st);e.preventDefault();}
+  if(e.key==="ArrowDown"){nudge("el",-st);e.preventDefault();}
+});
+
+/* ---------- sound ---------- */
+function updateSoundBtn(){$("tSound").textContent=S.sound?"🔊":"🔇";}
+$("tSound").addEventListener("click",()=>{S.sound=!S.sound;store.set("sound",S.sound);updateSoundBtn();
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();}catch(e){}});
+let nextBeep=0;
+function beep(freq,dur){
+  if(!audioCtx||!S.sound)return;
+  try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.18,audioCtx.currentTime+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur+0.02);}catch(e){}
+}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
+
+/* ---------- main loop ---------- */
+function tgt(){ if(S.lat==null)return null; return lookAngles(S.lat,S.lon,S.satLon); }
+let lastUI=0;
+function loop(now){
+  if(!S.running)return;
+  requestAnimationFrame(loop);
+  if(now-lastUI<40)return; lastUI=now;
+  const T=tgt();
+  let curAz=null,curEl=null;
+  if(S.manual){curAz=S.simAz;curEl=S.simEl;}
+  else if(S.mac){const m=macAngles(); if(m){curAz=m.az;curEl=m.el;}}
+  else if(S.vec){
+    const v=S.vec,h=Math.hypot(v[0],v[1],v[2])||1;
+    curAz=norm360(Math.atan2(v[0],v[1])/D+S.decl);
+    curEl=Math.asin(clamp(v[2]/h,-1,1))/D+S.offset;
+  }
+  $("tSat").textContent=`${S.satName} · ${S.satLon.toFixed(1)}°E`;
+  if(!T){ setSteps(0,false); setBanner("📍","Байршил тодорхойгүй","⚙️ Тохиргооноос хот/аймгаа сонгоно уу","",0); return; }
+  $("azTgt").textContent=T.az.toFixed(1)+"°";$("elTgt").textContent=T.el.toFixed(1)+"°";
+  $("azTgtG").setAttribute("transform",`rotate(${T.az})`);
+  const tA=S.tolAz;
+  $("azTgtArc").setAttribute("d",`M${-70*Math.sin(tA*D)} ${-70*Math.cos(tA*D)} A70 70 0 0 1 ${70*Math.sin(tA*D)} ${-70*Math.cos(tA*D)}`);
+  $("elTgtArc").setAttribute("d",arcPath(20,135,153,clamp(T.el-S.tolEl,0,90),clamp(T.el+S.tolEl,0,90)));
+
+  if(S.iosCompass&&S.iosCorr==null&&!S.manual&&!S.mac){ setSteps(1,false); setBanner("📱","Утсаа хэвтээ барина уу","Компасыг тогтоож байна, дараа нь антенд байрлуулна","",0); return; }
+  if(curAz==null){ setSteps(1,false); setBanner("⏳","Мэдрэгч уншиж байна…","Утсаа антенны ар талд тэгш байрлуулна уу","",0); return; }
+
+  const dAz=dAng(T.az,curAz),dEl=T.el-curEl;
+  $("azDial").setAttribute("transform",`rotate(${-curAz})`);
+  $("azCur").textContent=curAz.toFixed(1)+"°";
+  const ne=clamp(curEl,-5,92);const [nx,ny]=polar(20,135,140,ne);
+  $("elNeedle").setAttribute("x2",nx);$("elNeedle").setAttribute("y2",ny);
+  $("elCur").textContent=curEl.toFixed(1)+"°";
+  const R=10,pos=d=>(50+clamp(d,-R,R)/R*50)+"%";
+  $("azMk").style.left=pos(-dAz);$("elMk").style.left=pos(-dEl);
+  const zw=t=>{const w=clamp(t/R*50,0.5,50);return [`${50-w}%`,`${2*w}%`];};
+  let [l,w]=zw(S.tolAz);$("azZone").style.left=l;$("azZone").style.width=w;
+  [l,w]=zw(S.tolEl);$("elZone").style.left=l;$("elZone").style.width=w;
+
+  /* ---- Ухаалаг түгжээ ----
+     Зөвшөөрөх алдаан дотор HOLD мс тогтвортой байвал «түгжинэ».
+     Түгжигдсэний дараа 2× алдаанаас хэтэрвэл л тайлагдана (hysteresis) — гар чичрэхэд үсрэхгүй. */
+  const HOLD=800;
+  const inEl=Math.abs(dEl)<=S.tolEl, inAz=Math.abs(dAz)<=S.tolAz;
+  const wasEl=S.elLock,wasAz=S.azLock;
+  S.elLock=S.elLock?Math.abs(dEl)<=S.tolEl*2:dwell("el",inEl,now,HOLD);
+  S.azLock=S.azLock?Math.abs(dAz)<=S.tolAz*2:dwell("az",inAz,now,HOLD);
+  if(!S.elLock&&!inEl)S.elT=0; if(!S.azLock&&!inAz)S.azT=0;
+  if(S.elLock&&!wasEl)vib(80); if(S.azLock&&!wasAz)vib(80);
+  const step=!S.elLock?1:!S.azLock?2:3;
+  if(step<S.maxStep){S.lostAt=now;S.lostStep=step;}
+  S.maxStep=step;
+  const lost=now-S.lostAt<3500&&S.lostStep===step;
+
+  // --- дохио (I / Q) ---
+  if(S.sim){
+    const f=Math.exp(-(dAz*dAz)/(2*1.6*1.6)-(dEl*dEl)/(2*1.3*1.3));
+    const n=()=>(Math.random()-.5)*2;
+    S.strength=clamp(Math.round(f>0.02?55+40*f+n():10+n()*2),0,100);
+    S.quality=clamp(Math.round(f>0.05?72*f+n()*1.5:0),0,100);
+    syncSignalUI();
+  }
+  const I=S.strength,Q=S.quality;
+  const hasSig=S.sim||I>0||Q>0, okI=I>=S.iThr, okQ=Q>=S.qThr, sigOK=okI&&okQ;
+  $("sFill").style.width=I+"%";$("sFill").style.background=okI?"var(--ok2)":I>=S.iThr*.5?"var(--warn)":"var(--bad)";
+  $("qFill").style.width=Q+"%";$("qFill").style.background=okQ?"var(--ok2)":Q>=S.qThr*.5?"var(--warn)":"var(--bad)";
+  $("iThrMk").style.left=S.iThr+"%";$("qThrMk").style.left=S.qThr+"%";
+  if(sigOK&&!S.okSig)vib([60,40,60]); S.okSig=sigOK;
+
+  // --- картууд ---
+  const elHold=!S.elLock&&inEl, azHold=!S.azLock&&inAz;
+  $("cardEl").className="card "+(S.elLock?"ok":step===1?"act":"");
+  $("cardAz").className="card "+(S.azLock&&S.elLock?"ok":step===2?"act":step===1?"dim":"");
+  $("cardSig").className="card sig "+(step===3?(sigOK?"ok":"act"):(sigOK?"ok":""));
+  $("stEl").innerHTML=S.elLock?'<span style="color:var(--ok)">✓ Таарсан</span>':elHold?'<span style="color:var(--blue)">Барина уу…</span>':"";
+  $("stAz").innerHTML=S.azLock?'<span style="color:var(--ok)">✓ Таарсан</span>':azHold?'<span style="color:var(--blue)">Барина уу…</span>':"";
+  $("stSig").innerHTML=sigOK?'<span style="color:var(--ok)">✓ Хангалттай</span>':hasSig?'<span style="color:#b45309">Сул</span>':'<span style="color:#8a94b0">Оруулаагүй</span>';
+  $("elDelta").innerHTML=S.elLock?'<span style="color:var(--ok)">✓ Зогсоо</span>':(dEl>0?`▲ Дээш ${Math.abs(dEl).toFixed(1)}°`:`▼ Доош ${Math.abs(dEl).toFixed(1)}°`);
+  $("azDelta").innerHTML=S.azLock?'<span style="color:var(--ok)">✓ Зогсоо</span>':(dAz>0?`Баруун ${Math.abs(dAz).toFixed(1)}° ⟳`:`⟲ Зүүн ${Math.abs(dAz).toFixed(1)}°`);
+
+  // --- дээд заавар: зөвхөн одоогийн алхам ---
+  const done=step===3&&sigOK;
+  setSteps(step,done);
+  if(step===1){
+    if(elHold) setBanner("✋","Ингээд барина уу…",`Босоо өнцөг таарч байна · ${T.el.toFixed(1)}°`,"",(now-S.elT)/HOLD);
+    else setBanner(dEl>0?"⬆️":"⬇️",dEl>0?`Дээш ${Math.abs(dEl).toFixed(1)}° өргө`:`Доош ${Math.abs(dEl).toFixed(1)}° буулга`,
+      lost?"⚠ Босоо өнцөг алдагдлаа — дахин тааруулна уу":`Босоо өнцөг (Elevation) · зорилт ${T.el.toFixed(1)}°`,lost?"warn":"",1-clamp(Math.abs(dEl)/20,0,1));
+  }else if(step===2){
+    if(azHold) setBanner("✋","Ингээд барина уу…",`Азимут таарч байна · ${T.az.toFixed(1)}°`,"",(now-S.azT)/HOLD);
+    else setBanner(dAz>0?"➡️":"⬅️",dAz>0?`Баруун тийш ${Math.abs(dAz).toFixed(1)}° эргүүл`:`Зүүн тийш ${Math.abs(dAz).toFixed(1)}° эргүүл`,
+      lost?"⚠ Азимут алдагдлаа — дахин тааруулна уу":(S.relOnly&&!S.manual&&!S.mac?"⚠ Компас олдсонгүй — чиглэл найдваргүй":`Азимут · аажмаар эргүүл · зорилт ${T.az.toFixed(1)}°`),lost?"warn":"",1-clamp(Math.abs(dAz)/30,0,1));
+  }else if(!hasSig) setBanner("📺","Өнцөг таарлаа!","Одоо ресиверийн I, Q утгыг доор оруулна уу","",0);
+  else if(!okI) setBanner("🔌","I бага — холболтоо шалга",`I ${pad3(I)} · кабель, LNB-ийн холболтыг шалгана уу`,"warn",I/Math.max(S.iThr,1));
+  else if(!okQ) setBanner("📶",`Q-г ${pad3(S.qThr)} хүртэл өсгө`,`Q ${pad3(Q)} · антенаа маш бага багаар хөдөлгөөд хүлээ`,"",Q/Math.max(S.qThr,1));
+  else setBanner("✅","Бүрэн тохирлоо!",`I ${pad3(I)} · Q ${pad3(Q)} · боолтоо чангална уу`,"ok",1);
+
+  // --- дуут заавар: одоогийн алхмын ойролцоогоор ---
+  const m=step===1?Math.exp(-(dEl*dEl)/(2*5*5)):step===2?Math.exp(-(dAz*dAz)/(2*8*8)):(hasSig?clamp(Q/Math.max(S.qThr,1),0,1):0.5);
+  if(audioCtx&&S.sound&&now>nextBeep){
+    if(done){beep(1100,0.08);nextBeep=now+180;}
+    else{beep(320+m*700,0.06);nextBeep=now+(900-m*720);}
+  }
+  if(done&&!S.successShown&&now-S.dismissedAt>8000){
+    S.successShown=true;$("succ").classList.remove("hidden");vib([100,60,100,60,200]);
+    beep(880,.12);setTimeout(()=>beep(1175,.12),140);setTimeout(()=>beep(1568,.2),280);
+  }
+  if(!done)S.successShown=false;
+}
+function dwell(k,inside,now,H){ if(!inside){S[k+"T"]=0;return false;} if(!S[k+"T"])S[k+"T"]=now; return now-S[k+"T"]>=H; }
+function setSteps(step,done){
+  [1,2,3].forEach(i=>{const e=$("stp"+i);e.className="stp "+((i<step||(done&&i===3))?"done":i===step?"act":"");e.querySelector("i").textContent=(i<step||(done&&i===3))?"✓":i;});
+}
+function setBanner(arw,big,sm,cls,prog){$("bArw").textContent=arw;$("bBig").textContent=big;$("bSm").textContent=sm;$("banner").className="banner"+(cls?" "+cls:"");$("bHold").style.width=(clamp(prog||0,0,1)*100)+"%";}
+$("succOk").addEventListener("click",()=>{$("succ").classList.add("hidden");$("tBack").click();toast("Амжилттай! Сайхан үзээрэй 📺");});
+$("succCont").addEventListener("click",()=>{$("succ").classList.add("hidden");S.dismissedAt=performance.now();});
+
+/* ---------- settings ---------- */
+const satSel=$("iSat");
+function openSet(){
+  $("sLoc").textContent=S.lat!=null?`${S.locSrc||""}`:"Тодорхойгүй";
+  $("iLat").value=S.lat!=null?S.lat.toFixed(4):"";$("iLon").value=S.lon!=null?S.lon.toFixed(4):"";
+  const known=[...satSel.options].some(o=>o.value===String(S.satLon.toFixed(1)));
+  satSel.value=known?S.satLon.toFixed(1):"custom";$("satCustomF").classList.toggle("hidden",known);$("iSatLon").value=S.satLon;
+  $("iDecl").value=S.decl;$("iOff").value=S.offset;$("iTolAz").value=S.tolAz;$("iTolEl").value=S.tolEl;$("iQThr").value=S.qThr;$("iIThr").value=S.iThr;
+  $("iMacStart").value=S.macStart;$("iMacEl").value=S.macEl;$("iMacFlip").checked=S.macFlip;
+  $("setCity").value="";$("setOv").classList.remove("hidden");
+}
+$("tSet").addEventListener("click",openSet);
+satSel.addEventListener("change",()=>$("satCustomF").classList.toggle("hidden",satSel.value!=="custom"));
+$("setCity").addEventListener("change",e=>{if(e.target.value!==""){const c=CITIES[+e.target.value];$("iLat").value=c[1];$("iLon").value=c[2];$("sLoc").textContent=c[0];$("sLoc").dataset.src=c[0];}});
+$("reGps").addEventListener("click",async()=>{toast("GPS авч байна…");const g=await getGPS();if(g){$("iLat").value=S.lat.toFixed(4);$("iLon").value=S.lon.toFixed(4);$("sLoc").textContent="GPS";toast("✓ Байршил шинэчлэгдлээ");}else toast("GPS авч чадсангүй");});
+$("setSave").addEventListener("click",()=>{
+  const lat=parseFloat($("iLat").value),lon=parseFloat($("iLon").value);
+  if(!isNaN(lat)&&!isNaN(lon)&&(lat!==S.lat||lon!==S.lon)) setLoc(lat,lon,$("sLoc").dataset.src||(S.locSrc==="GPS"&&$("sLoc").textContent==="GPS"?"GPS":"гараар"));
+  $("sLoc").dataset.src="";
+  if(satSel.value==="custom"){const v=parseFloat($("iSatLon").value);if(!isNaN(v)){S.satLon=v;S.satName="Хиймэл дагуул";}}
+  else{S.satLon=parseFloat(satSel.value);S.satName=satSel.options[satSel.selectedIndex].text.split(" — ")[0];}
+  const num=(id,d)=>{const v=parseFloat($(id).value);return isNaN(v)?d:v;};
+  S.decl=num("iDecl",0);S.offset=num("iOff",0);S.tolAz=Math.max(0.2,num("iTolAz",2));S.tolEl=Math.max(0.2,num("iTolEl",1.5));S.qThr=clamp(num("iQThr",40),1,100);S.iThr=clamp(num("iIThr",30),0,100);
+  S.macStart=norm360(num("iMacStart",180));S.macEl=$("iMacEl").value;S.macFlip=$("iMacFlip").checked;
+  ["satLon","satName","decl","offset","tolAz","tolEl","qThr","iThr","macStart","macEl","macFlip"].forEach(k=>store.set(k,S[k]));
+  $("setOv").classList.add("hidden");toast("Хадгаллаа");
+});
+[$("setOv"),$("permOv")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.add("hidden");}));
+})();
+</script>
+</body>
+</html>
