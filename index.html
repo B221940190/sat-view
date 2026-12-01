@@ -144,7 +144,7 @@ a{color:inherit}
   .lc-card{padding:18px;border-radius:22px}
   .lc-coord{flex-direction:column;align-items:stretch;gap:8px}.lc-coord span{font-size:17px;text-align:center}
   .lc-coord .cb{display:grid;grid-template-columns:1fr 1fr}.lc-coord .cb>*{text-align:center;padding:9px}
-  .lc-rcard{gap:12px;padding:14px}.lc-rcard svg{flex:0 0 76px;width:76px;height:76px}.lc-rcard .v{font-size:34px}
+  .lc-rcard{flex-direction:column;align-items:stretch;gap:4px;padding:14px 16px 16px}.lc-rcard .g3d{flex:none;width:min(260px,100%);margin:0 auto}.lc-rcard .v{font-size:38px}
   .lc-map{height:300px}.lc-res-head h3{font-size:21px}
 }
 .lc-card{background:#fff;border:1.5px solid var(--line2);border-radius:26px;padding:24px;box-shadow:0 10px 40px rgba(16,26,58,.05)}
@@ -200,9 +200,13 @@ a{color:inherit}
 .lc-res-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .lc-res-head h3{font-size:24px;font-weight:800;letter-spacing:-.4px}
 .lc-rcard{display:flex;gap:18px;align-items:center;padding:18px 20px;border-radius:22px;background:#fff;border:1.5px solid var(--line2);margin-top:14px}
-.lc-rcard svg{flex:0 0 104px;width:104px;height:104px}
+.lc-rcard .g3d{flex:0 0 220px;width:220px}.lc-rcard .lc-tx{flex:1;min-width:0}
+.g3d svg{display:block;width:100%;height:auto}
+.lc-rcard .t{display:flex;align-items:center;gap:6px}.lc-rcard .t svg{flex:0 0 18px}
+.lc-tip{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:#fff8e8;color:#8a5a06;font-size:13px;line-height:1.45}
+.lc-tip svg{flex:0 0 16px;margin-top:1px}
 .lc-rcard .k{font-size:12.5px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.5px}
-.lc-rcard .v{font-size:40px;font-weight:800;color:var(--navy);letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.lc-rcard .v{font-size:44px;font-weight:800;color:var(--navy);letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
 .lc-rcard .t{font-weight:700;color:var(--ink);font-size:16px;margin-top:2px}
 .lc-rcard .hh{font-size:13px;color:var(--sub);margin-top:5px;line-height:1.5}
 .lc-res.empty .lc-rcard{opacity:.5}
@@ -256,35 +260,26 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 .chips{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
 .chip{font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--sub)}
 .chip.ok{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}.chip.bad{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
-.gg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:380px){.gg{grid-template-columns:1fr}}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;transition:border-color .25s,box-shadow .25s;box-shadow:0 8px 28px rgba(16,26,58,.05)}
 .card.ok{border-color:var(--ok2);box-shadow:0 0 0 4px rgba(34,197,94,.14)}
 .card.near{border-color:var(--warn)}
 .card h4{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.4px;text-transform:uppercase;display:flex;justify-content:space-between;gap:6px}
 .card h4 .st{text-transform:none;letter-spacing:0;white-space:nowrap}
 .card svg:not(.ico){width:100%;height:auto;display:block}
-.vals{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
-.vals .cur{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px;color:var(--navy)}
-.vals .tg{font-size:12px;color:var(--sub);text-align:right}.vals .tg b{color:var(--teal);font-size:15px}
-.dev{position:relative;height:16px;border-radius:8px;background:#eef3fd;border:1px solid var(--line);margin-top:8px;overflow:hidden}
-.dev .zone{position:absolute;top:0;bottom:0;background:rgba(34,197,94,.22);border-left:1px solid var(--ok2);border-right:1px solid var(--ok2)}
-.dev .mk{position:absolute;top:1px;bottom:1px;width:6px;margin-left:-3px;border-radius:3px;background:var(--navy);transition:left .08s linear}
-.dev .c{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ok2)}
-.dl{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:3px}
-.delta{font-size:15px;font-weight:800;margin-top:6px;text-align:center;color:var(--navy)}
-.dev-l{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#8a94b0;margin-top:3px;letter-spacing:.2px}
-.gsv{margin-top:4px}
-.gg .card h4{display:block}
-.gg .card h4>span:first-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gg .card h4 .st{display:block;font-size:11.5px;margin-top:1px}.gg .card h4 .st:empty{display:none}
-.gg .card h4:has(.st:not(:empty)) small{display:none}
-.g-leg{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12px;color:var(--sub);font-weight:600;padding:2px 4px}
-.g-leg span{display:inline-flex;align-items:center;gap:6px}
-.lg-ant{width:16px;height:4px;border-radius:2px;background:#0b1a5c;display:inline-block}
-.lg-ok{width:14px;height:10px;border-radius:3px;background:rgba(34,197,94,.22);border:1px solid #22c55e;display:inline-block}
-.gsv .ant{color:#0b1a5c;transition:color .2s}.gsv .ant.in{color:#16a34a}
-.gsv .wdg{fill:rgba(34,197,94,.16);stroke:#22c55e;stroke-width:.8;transition:fill .2s}.gsv .wdg.in{fill:rgba(34,197,94,.32)}
+/* Г загвар: толгой (нэр + том тоо + чип) ба 3D хэмжүүр */
+.gc{padding:12px 14px 8px;min-width:0}
+.ghd{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.gk{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--sub);text-transform:uppercase}
+.gv{font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1.05;margin-top:2px;color:var(--navy);font-variant-numeric:tabular-nums;transition:color .2s}
+.gc.ok .gv{color:#15803d}
+.gchip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#eef3fd;color:var(--blue);font-size:15.5px;font-weight:800;white-space:nowrap;margin-bottom:4px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.gchip.ok{background:#e7f7ee;color:#15803d}.gchip.warn{background:#fff4e5;color:#b45309}.gchip.idle{background:#f2f4f8;color:#8a94b0}
+.gchip svg{flex:0 0 16px}
+.gc .g3d{width:min(100%,300px);margin:2px auto 0}
+.gnote{font-size:12px;font-weight:600;color:#b45309;text-align:center;margin:0 0 4px}
+.gsig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;margin-top:12px;border-radius:16px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:16px;font-weight:700;transition:background .2s,color .2s}
+.gsig.on{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(31,79,214,.25)}
 .sig{margin-top:12px}
 .meter{margin-top:10px}
 .meter .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
@@ -307,13 +302,6 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 .tip{font-size:13px;color:var(--sub);line-height:1.55;margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px dashed var(--line2)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:300;box-shadow:0 10px 30px rgba(11,26,92,.35);max-width:90vw;text-align:center}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.stp{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 6px;line-height:1.15;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:600;color:#8a94b0;transition:.2s}
-.stp i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#eef2f9;font-size:12px;font-weight:700;flex:0 0 22px}
-.stp.act{border-color:var(--blue);color:var(--blue);box-shadow:0 6px 16px rgba(31,79,214,.14)}.stp.act i{background:var(--blue);color:#fff}
-.stp{white-space:nowrap}
-@media(max-width:520px){.stp .xs{display:none}}
-.stp.done{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}.stp.done i{background:var(--ok2);color:#fff}
 .banner{position:relative;overflow:hidden;min-height:92px}
 .banner .hold{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.14)}
 .banner .hold div{height:100%;width:0;background:#4ade80;transition:width .12s linear}
@@ -321,10 +309,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 .card.act{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,79,214,.12)}
 .card.dim{opacity:.45}
 .card h4 small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:#8a94b0;font-size:11px;margin-top:1px}
-.gg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gg .card{min-width:0}
 .card h4{align-items:flex-start}
-.vals .cur{font-size:clamp(22px,7vw,28px)}
-.gg{margin-top:12px}
 .iqrow{margin-top:14px}
 .iqtop{display:flex;align-items:center;gap:8px}
 .iqb{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex:0 0 38px}
@@ -623,7 +608,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
               <div id="lcFound" class="hidden">
                 <div class="lc-place"><div class="pin"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#1f4fd6"/><circle cx="12" cy="10" r="2.8" fill="#fff"/></svg></div><div><h3 id="lcTitle">–</h3><div class="sub" id="lcSub">–</div></div></div>
                 <div class="lc-coord"><span id="lcCoord">–</span><div class="cb"><button id="lcCopy">Хуулах</button><a id="lcGmap" href="#" target="_blank" rel="noopener">Google Maps ↗</a></div></div>
-                <div class="lc-actions"><button data-act="locate">↻ Дахин тодорхойлох</button><button data-act="edit">✎ Өөр газар</button></div>
+                <div class="lc-actions"><button data-act="locate">↻ Дахин тодорхойлох</button><button data-act="edit"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg> Өөр газар</button></div>
                 <div class="lc-edit hidden" id="lcEdit"><div class="lc-links" style="justify-content:flex-start;margin-top:0"><button class="lc-link" data-act="coord"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Координат оруулах</button><button class="lc-link" data-act="pick"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/></svg>Газрын зургаас сонгох</button></div><select id="calcCity2" class="lc-select"></select></div>
               </div>
               <div class="lc-cform hidden" id="lcCoordForm">
@@ -640,10 +625,10 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 
           <div class="lc-res empty" id="lcRes">
             <div class="lc-res-head"><h3>Антенны нарийвчилсан тохиргоо</h3></div>
-            <div class="lc-rcard"><svg viewBox="0 0 100 100" id="svgAz"></svg><div><div class="k">Хэвтээ өнцөг</div><div class="v" id="rAz">–</div><div class="t" id="rAzT">Байршлаа тодорхойлно уу</div><div class="hh">Жинхэнэ хойдоос цагийн зүүний дагуу хэмжинэ. <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 18h5.6M10.2 21h3.6M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg> Өдрийн 13 цагийн орчим нар бараг урд зүгт байдаг.</div></div></div>
-            <div class="lc-rcard"><svg viewBox="0 0 120 100" id="svgEl"></svg><div><div class="k">Босоо өнцөг</div><div class="v" id="rEl">–</div><div class="t" id="rElT">Тэнгэрийн хаяанаас дээш</div><div class="hh">Гэрийн (офсет) антенд тавагны нүүр энэ өнцгөөс ≈20–26° бага буюу бараг босоо харагдана.</div></div></div>
-            <div class="lc-rcard"><svg viewBox="0 0 100 100" id="svgSk"></svg><div><div class="k">LNB эргүүлэлт</div><div class="v" id="rSk">–</div><div class="t" id="rSkT">–</div><div class="hh">Антены ард зогсож хиймэл дагуул руу харж байхад. Нарийн тохируулгыг Q-ээр хийнэ.</div></div></div>
-            <details class="lc-more hidden" id="lcMore"><summary>ℹ️ Нэмэлт мэдээлэл</summary><div id="lcDist"></div></details>
+            <div class="lc-rcard"><div class="g3d" id="dAz"></div><div class="lc-tx"><div class="k">Хэвтээ өнцөг</div><div class="v" id="rAz">–</div><div class="t" id="rAzT">Байршлаа тодорхойлно уу</div><div class="hh">Жинхэнэ хойдоос цагийн зүүний дагуу хэмжинэ.</div><div class="lc-tip"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg><span>Өдрийн 13 цагийн орчим нар бараг урд зүгт байдаг.</span></div></div></div>
+            <div class="lc-rcard"><div class="g3d" id="dEl"></div><div class="lc-tx"><div class="k">Босоо өнцөг</div><div class="v" id="rEl">–</div><div class="t" id="rElT">Тэнгэрийн хаяанаас дээш</div><div class="hh">Гэрийн (офсет) антенд тавагны нүүр энэ өнцгөөс ≈20–26° бага буюу бараг босоо харагдана.</div></div></div>
+            <div class="lc-rcard"><div class="g3d" id="dSk"></div><div class="lc-tx"><div class="k">LNB эргүүлэлт</div><div class="v" id="rSk">–</div><div class="t" id="rSkT">–</div><div class="hh">Антены ард зогсож хиймэл дагуул руу харж байхад. Нарийн тохируулгыг Q-ээр хийнэ.</div></div></div>
+            <details class="lc-more hidden" id="lcMore"><summary><span class="ib-row"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>Нэмэлт мэдээлэл</span></summary><div id="lcDist"></div></details>
             <button class="btn pri big icb" id="lcGo"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 17.4a7.4 7.4 0 0 1 1.8-9.3l8 8a7.4 7.4 0 0 1-9.8 1.3z"/><path d="M12.4 13.1l4.3-4.3"/><circle cx="17.9" cy="7.6" r="1.7"/><path d="M5 21h7"/></svg><span>Энэ байршлаар антен тохируулах</span></button>
             <div class="lc-hint" id="lcHint">Энэ байршил «Утсаар тохируулах» хэсэгт автоматаар ашиглагдана.</div>
           </div>
@@ -691,12 +676,6 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
     <button class="ib" id="tSet" aria-label="Тохиргоо"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
 
-  <div class="steps">
-    <div class="stp" id="stp1"><i>1</i><span>Босоо<span class="xs"> өнцөг</span></span></div>
-    <div class="stp" id="stp2"><i>2</i><span>Хэвтээ<span class="xs"> өнцөг</span></span></div>
-    <div class="stp" id="stp3"><i>3</i><span>Дохио</span></div>
-  </div>
-
   <div class="banner" id="banner">
     <div class="arw" id="bArw"></div>
     <div><div class="big" id="bBig">Мэдрэгч уншиж байна…</div><div class="sm" id="bSm">Утсаа антенны ар талд тэгш байрлуулна уу</div></div>
@@ -704,28 +683,17 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
   </div>
 
   <div class="gg">
-    <div class="card" id="cardEl">
-      <h4><span>Босоо өнцөг<small>Elevation</small></span><span class="st" id="stEl"></span></h4>
-      <svg viewBox="0 0 158 150" id="elSvg" class="gsv" aria-hidden="true"></svg>
-      <div class="vals"><div class="cur" id="elCur">–</div><div class="tg">зорилт<br><b id="elTgt">–</b></div></div>
-      <div class="dev"><div class="zone" id="elZone"></div><div class="c"></div><div class="mk" id="elMk"></div></div>
-      <div class="dev-l"><span>▼ Доор</span><span>Дээр ▲</span></div>
-      <div class="delta" id="elDelta">–</div>
+    <div class="card gc" id="cardEl">
+      <div class="ghd"><div><div class="gk">Босоо өнцөг</div><div class="gv" id="elCur">–</div></div><span class="gchip idle" id="elChip">–</span></div>
+      <div class="g3d" id="elDial"></div>
     </div>
-    <div class="card" id="cardAz">
-      <h4><span>Хэвтээ өнцөг<small>Azimuth</small></span><span class="st" id="stAz"></span></h4>
-      <svg viewBox="21 0 158 150" id="azSvg" class="gsv" aria-hidden="true"></svg>
-      <div class="vals"><div class="cur" id="azCur">–</div><div class="tg">зорилт<br><b id="azTgt">–</b></div></div>
-      <div class="dev"><div class="zone" id="azZone"></div><div class="c"></div><div class="mk" id="azMk"></div></div>
-      <div class="dev-l"><span>◀ Зүүн</span><span>Баруун ▶</span></div>
-      <div class="delta" id="azDelta">–</div>
-    </div>
-    <div class="g-leg">
-      <span><i class="lg-ant"></i>Антен — одоогийн чиглэл</span>
-      <span><svg width="22" height="12" viewBox="-12 -6 24 12" aria-hidden="true"><rect x="-4" y="-3.2" width="8" height="6.4" rx="1.2" fill="#0b1a5c"/><rect x="-11.5" y="-2.6" width="6.5" height="5.2" fill="#9ec0ff"/><rect x="5" y="-2.6" width="6.5" height="5.2" fill="#9ec0ff"/></svg>Хиймэл дагуул — зорилт</span>
-      <span><i class="lg-ok"></i>Тохирох муж</span>
+    <div class="card gc" id="cardAz">
+      <div class="ghd"><div><div class="gk">Хэвтээ өнцөг</div><div class="gv" id="azCur">–</div></div><span class="gchip idle" id="azChip">–</span></div>
+      <div class="g3d" id="azDial"></div>
+      <p class="gnote hidden" id="azNote">Компас олдсонгүй — хэвтээ чиглэл найдваргүй</p>
     </div>
   </div>
+  <button class="gsig" id="goSig"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-3M10 19v-6M15 19v-9M20 19V6"/></svg>Дохио шалгах</button>
 
   <div class="pad hidden" id="pad">
     <div></div><button data-m="el" data-d="0.5">▲</button><div></div>
@@ -889,7 +857,7 @@ const S={
   lat:store.get("lat",null),lon:store.get("lon",null),locSrc:store.get("locSrc",""),
   satLon:store.get("satLon",113.0),satName:store.get("satName","Koreasat 5A"),
   decl:store.get("decl",0),offset:store.get("offset",0),
-  tolAz:store.get("tolAz",2),tolEl:store.get("tolEl",1.5),qThr:store.get("qThr",40),iThr:store.get("iThr",30),elLock:false,azLock:false,elT:0,azT:0,maxStep:1,lostAt:0,
+  tolAz:store.get("tolAz",2),tolEl:store.get("tolEl",1.5),qThr:store.get("qThr",40),iThr:store.get("iThr",30),elLock:false,azLock:false,elT:0,azT:0,lostEl:0,lostAz:0,
   sound:store.get("sound",true),
   sim:false,manual:false,simAz:150,simEl:20,
   mac:false,macWs:null,macData:null,macYaw0:null,macStart:store.get("macStart",180),macEl:store.get("macEl","lid"),macFlip:store.get("macFlip",false),
@@ -1203,49 +1171,274 @@ function updateMap(fly){
   drawDir();
 }
 
-/* --- Жижиг дүрслэлүүд --- */
-function svgAz(az){
-  // Дээрээс харсан хэмжих багаж: хойд (0°)-оос цагийн зүүний дагуу нум, антен харах цацраг
-  const C=50,R=38,pt=(a,r)=>[C+r*Math.sin(a*D),C-r*Math.cos(a*D)];
-  let t="";
-  for(let a=0;a<360;a+=10){const card=a%90===0,maj=a%30===0,[x1,y1]=pt(a,R),[x2,y2]=pt(a,card?R-6:maj?R-4.5:R-2.5);
-    t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${card?"#0b1a5c":maj?"#8fa2cf":"#c3cfea"}" stroke-width="${card?1.8:maj?1.3:1}"/>`;}
-  const lab=[["Х",0,"#d93636"],["З",90,"#5d6886"],["Ө",180,"#5d6886"],["Б",270,"#5d6886"]].map(([l,a,c])=>{const [x,y]=pt(a,R+7.5);
-    return `<text x="${x}" y="${y+3.3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${c}">${l}</text>`;}).join("");
-  let body="";
-  if(az!=null){
-    const ar=14,[ax,ay]=pt(az,ar),large=az>180?1:0,[ex,ey]=pt(az,R-13);
-    body=`<path d="M${C} ${C-ar} A${ar} ${ar} 0 ${large} 1 ${ax} ${ay}" fill="none" stroke="#2fae8a" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="${C}" y1="${C}" x2="${ex}" y2="${ey}" stroke="#1f4fd6" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/>
-    <g transform="translate(${ex} ${ey}) rotate(${az-90}) scale(.85)"><rect x="-4" y="-3.2" width="8" height="6.4" rx="1.2" fill="#0b1a5c"/><rect x="-3" y="-10.5" width="6" height="6" fill="#9ec0ff"/><rect x="-3" y="4.5" width="6" height="6" fill="#9ec0ff"/></g>`;
+/* ---------- 3D хэмжүүрүүд (Г загвар): босоо өнцөг, хэвтээ өнцөг (луужин), LNB эргүүлэлт ----------
+   Нэг хэмжүүр бүр 266×266 SVG. host-д зурж, update(cur, tgt, tol) функц буцаана.
+   Gradient-ийн id давхцахгүйн тулд k (жишээ нь "ae") угтвар ашиглана. */
+const G3=(function(){
+  const RD=Math.PI/180,f=n=>(+n).toFixed(1),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const wrap=v=>((v%360)+360)%360, nrm=v=>{const y=wrap(v);return y>180?y-360:y;};
+  const colFor=(d,tol,span)=>d<=tol?"#16a34a":"hsl("+(30+112*cl(1-d/span,0,1)).toFixed(0)+",78%,42%)";
+  const refs=host=>{const m={};host.querySelectorAll("[data-r]").forEach(e=>m[e.getAttribute("data-r")]=e);return m;};
+  const set=(e,a)=>{for(const n in a)e.setAttribute(n,a[n]);};
+  const TXT='font-family="Inter,system-ui,sans-serif" text-anchor="middle" dominant-baseline="central"';
+
+  function satDefs(k){return `
+    <linearGradient id="${k}sP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14286e"/><stop offset=".45" stop-color="#2f56c6"/><stop offset=".55" stop-color="#5b82e6"/><stop offset="1" stop-color="#18307e"/></linearGradient>
+    <linearGradient id="${k}sG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde9a8"/><stop offset=".5" stop-color="#e0ae48"/><stop offset="1" stop-color="#b8841f"/></linearGradient>
+    <linearGradient id="${k}sGT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#f0c96a"/></linearGradient>
+    <linearGradient id="${k}sGS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8841f"/><stop offset="1" stop-color="#8a5f12"/></linearGradient>
+    <radialGradient id="${k}sD" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d1e3"/></radialGradient>
+    <radialGradient id="${k}sW" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;}
+  function satBody(k){
+    let cells="";
+    [[-29,-11.5],[11.5,29]].forEach(([x0,x1])=>{const st=(x1-x0)/4;for(let i=1;i<4;i++)cells+=`M${f(x0+st*i)} -4.6V4.6`;cells+=`M${x0} 0H${x1}`;});
+    return `<ellipse cx="0" cy="1" rx="34" ry="13" fill="url(#${k}sW)"/>
+      <path d="M-11.5 -.6H-6.2M6.2 -.6H11.5" stroke="#c5cee0" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-29 -5.4 L-11.5 -4.6 L-11.5 4.6 L-29 5.4Z" fill="url(#${k}sP)" stroke="#d3dcef" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M29 -5.4 L11.5 -4.6 L11.5 4.6 L29 5.4Z" fill="url(#${k}sP)" stroke="#d3dcef" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="${cells}" stroke="#a9c1f5" stroke-opacity=".55" stroke-width=".45"/>
+      <path d="M-6.2 -5.6 L-3.6 -8.2 L8.8 -8.2 L6.2 -5.6Z" fill="url(#${k}sGT)" stroke="#9a6d18" stroke-width=".45"/>
+      <path d="M6.2 -5.6 L8.8 -8.2 L8.8 3.2 L6.2 5.8Z" fill="url(#${k}sGS)" stroke="#9a6d18" stroke-width=".45"/>
+      <rect x="-6.2" y="-5.6" width="12.4" height="11.4" rx=".8" fill="url(#${k}sG)" stroke="#9a6d18" stroke-width=".55"/>
+      <path d="M-6.2 -2Q-2 -1.2 6.2 -2.2M-6.2 2.3Q0 3.1 6.2 2M-2.2 -5.6Q-1.6 0 -2.6 5.8M2.4 -5.6Q3 0 2 5.8" fill="none" stroke="#9a6d18" stroke-opacity=".35" stroke-width=".4"/>
+      <ellipse cx="-7.4" cy=".4" rx="1.7" ry="4.2" fill="url(#${k}sD)" stroke="#9aa7c7" stroke-width=".45"/>
+      <path d="M1 -8.2V-11.6" stroke="#9aa7c7" stroke-width=".7"/><path d="M-.6 -11.4L1 -14L2.6 -11.4Z" fill="#e6eaf3" stroke="#9aa7c7" stroke-width=".4"/>
+      <path d="M-1.8 5.8V7.4M1.8 5.8V7.4" stroke="#9aa7c7" stroke-width=".6"/>
+      <path d="M-6.8 7.2Q0 12.6 6.8 7.2Z" fill="url(#${k}sD)" stroke="#9aa7c7" stroke-width=".6"/>
+      <path d="M-5 7.6L0 12.4L5 7.6" fill="none" stroke="#9aa7c7" stroke-width=".35"/><circle cx="0" cy="12.6" r=".9" fill="#5b6b9f"/>`;}
+  const ticks=(from,to,pt,R)=>{let mi="",md="",mj="";
+    for(let a=from;a<=to;a+=2){const big=a%30===0,m=a%10===0,p=pt(a,R),q=pt(a,R-(big?16:m?12:9)),s=`M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}`;if(big)mj+=s;else if(m)md+=s;else mi+=s;}
+    return `<path d="${mi}" fill="none" stroke="#c3cce0" stroke-width="1"/><path d="${md}" fill="none" stroke="#9aa7c7" stroke-width="1.3"/><path d="${mj}" fill="none" stroke="#5d6a92" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>`;};
+
+  /* ===== Босоо өнцөг: хажуугаас харсан таваг ===== */
+  function el(host,k){
+    const CX=133,CY=133,DR=102,HX=98,HY=158,R=118,RN=134,RS=150,K=1.5,HB=10,BASE=HY+63;
+    const pt=(a,r)=>[HX+r*Math.cos(a*RD),HY-r*Math.sin(a*RD)];
+    const hw=Math.sqrt(DR*DR-(HY-CY)*(HY-CY)),a0=pt(0,R),a90=pt(90,R);
+    let nums="";[0,30,60,90].forEach(a=>{const p=pt(a,RN);nums+=`<text x="${f(p[0])}" y="${f(p[1])}" ${TXT} font-size="12.6" font-weight="700" fill="#6b7694">${a}</text>`;});
+    host.innerHTML=`<svg viewBox="0 0 266 266" role="img" aria-label="Босоо өнцөг: тавгийг хажуунаас харсан нь">
+    <defs>
+      <linearGradient id="${k}F" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a99c2"/><stop offset=".6" stop-color="#e9eefb"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <linearGradient id="${k}B" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c3a74"/><stop offset="1" stop-color="#5a68a0"/></linearGradient>
+      <linearGradient id="${k}L" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e0ee"/></linearGradient>
+      <linearGradient id="${k}P" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b7799"/><stop offset=".45" stop-color="#e6eaf3"/><stop offset="1" stop-color="#7a86a8"/></linearGradient>
+      <linearGradient id="${k}Gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#e2e8f2"/></linearGradient>
+      <radialGradient id="${k}H" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9aa7c7"/></radialGradient>
+      ${satDefs(k)}
+      <filter id="${k}Bl" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    </defs>
+    <circle cx="${CX}" cy="${CY}" r="${DR}" fill="#f7f9ff"/>
+    <path d="M${f(CX-hw)} ${HY}A${DR} ${DR} 0 0 0 ${f(CX+hw)} ${HY}Z" fill="url(#${k}Gr)"/>
+    <circle cx="${CX}" cy="${CY}" r="${DR}" fill="none" stroke="#eef2fa" stroke-width="3"/>
+    <path d="M${f(CX-hw)} ${HY}H${f(CX+hw)}" stroke="#d7deea" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M${HX} ${HY}V${HY-R}" stroke="#e3e9f5" stroke-width="1"/>
+    <path d="M${f(a0[0])} ${f(a0[1])}A${R} ${R} 0 0 0 ${f(a90[0])} ${f(a90[1])}" fill="none" stroke="#eef2fa" stroke-width="3"/>
+    <path data-r="wdg" fill="#dcfce7"/>
+    ${ticks(0,90,pt,R)}${nums}
+    <line data-r="tl" x1="${HX}" y1="${HY}" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 4"/>
+    <path data-r="arc" fill="none" stroke-width="7" stroke-linecap="round"/>
+    <g data-r="sat">${satBody(k)}</g>
+    <line data-r="bl" x1="${HX}" y1="${HY}" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+    <ellipse data-r="sh" cx="${HX}" cy="${BASE}" ry="4.5" fill="#0b1a5c" opacity=".2" filter="url(#${k}Bl)"/>
+    <rect x="${HX-1.65}" y="${HY}" width="3.3" height="${BASE-HY}" rx="1.3" fill="url(#${k}P)" stroke="#6b7799" stroke-width=".4"/>
+    <ellipse cx="${HX}" cy="${BASE}" rx="8" ry="2.2" fill="#8d9abb"/>
+    <rect x="${HX-3.5}" y="${BASE-5}" width="7" height="5" rx="1.2" fill="#9aa7c7" stroke="#6b7799" stroke-width=".4"/>
+    <g data-r="dish">
+      <rect x="-16" y="-6.5" width="12" height="13" rx="2.5" fill="#3e4a7e" stroke="#2c3a74" stroke-width=".9"/>
+      <path d="M-1 -31Q-25 0 -1 31Q-11 0 -1 -31Z" fill="url(#${k}B)" stroke="#2c3a74" stroke-width=".9" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="0" rx="7.4" ry="31.6" fill="none" stroke="#34406a" stroke-width="1.3"/>
+      <ellipse cx="0" cy="0" rx="7" ry="31" fill="url(#${k}F)" stroke="#fff" stroke-width="1.4"/>
+      <ellipse cx=".6" cy="0" rx="4.8" ry="27.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+      <path d="M-2.5 30.6Q7 37.5 29.6 19.8" fill="none" stroke="#6f7ca0" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M-2 30Q7.2 36.6 29.2 19.3" fill="none" stroke="#eef2f8" stroke-width=".45" stroke-linecap="round" stroke-opacity=".9"/>
+      <g transform="translate(33 21) rotate(20) scale(.9) translate(-33 -16)">
+        <ellipse cx="29" cy="16" rx="1.7" ry="3.2" fill="#c9d1e3" stroke="#5d6a92" stroke-width=".7"/>
+        <rect x="29.5" y="12" width="9" height="8" rx="2" fill="url(#${k}L)" stroke="#5d6a92" stroke-width="1"/>
+        <circle data-r="led" cx="35.6" cy="14.6" r="1.3"/>
+      </g>
+    </g>
+    <circle data-r="face" r="3.3" fill="url(#${k}H)" stroke="#0b1a5c" stroke-width="1.3"/>
+    <circle cx="${HX}" cy="${HY}" r="2" fill="#c3cce0" stroke="#5d6a92" stroke-width=".8"/>
+    <circle data-r="glow" r="8" fill="#22c55e"/>
+    <line data-r="l1" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <line data-r="l2" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <circle data-r="mk" r="6.5" stroke="#fff" stroke-width="2.5"/>
+  </svg>`;
+    const r=refs(host);
+    return function(cur,tE,tol){
+      tol=tol||1.5;
+      const has=cur!=null&&isFinite(cur), hasT=tE!=null&&isFinite(tE);
+      const e=has?cl(cur,0,90):0, d=has&&hasT?Math.abs(e-tE):99, ok=has&&hasT&&d<=tol;
+      const col=has&&hasT?colFor(d,tol,25):"#0b1a5c";
+      const ce=Math.cos(e*RD),se=Math.sin(e*RD);
+      const place=(x,y)=>[HX+K*((x+HB)*ce+y*se),HY+K*(-(x+HB)*se+y*ce)];
+      const lnb=place(33,21),face=place(0,0);
+      set(r.dish,{transform:`translate(${HX} ${HY}) rotate(${f(-e)}) scale(${K}) translate(${HB} 0)`});
+      set(r.face,{cx:f(face[0]),cy:f(face[1])});
+      set(r.led,{fill:ok?"#22c55e":"#f59e0b"});
+      set(r.sh,{rx:f(20+26*Math.abs(Math.cos(e*RD)))});
+      if(hasT){
+        const w=Math.max(tol,1.5),wl=pt(tE-w,R),wh=pt(tE+w,R),t=pt(tE,RS-10),s=pt(tE,RS);
+        set(r.wdg,{d:`M${HX} ${HY}L${f(wl[0])} ${f(wl[1])}A${R} ${R} 0 0 0 ${f(wh[0])} ${f(wh[1])}Z`,opacity:1});
+        set(r.tl,{x2:f(t[0]),y2:f(t[1]),opacity:ok?0:1});
+        set(r.sat,{transform:`translate(${f(s[0])} ${f(s[1])}) rotate(${f(90-tE)}) scale(.62)`,opacity:1});
+        set(r.l1,{x1:f(t[0]),y1:f(t[1]),x2:f(face[0]),y2:f(face[1]),opacity:ok?1:0});
+      }else{[r.wdg,r.tl,r.sat,r.l1].forEach(x=>set(x,{opacity:0}));}
+      set(r.l2,{x1:f(face[0]),y1:f(face[1]),x2:f(lnb[0]),y2:f(lnb[1]),opacity:ok?1:0});
+      set(r.glow,{cx:f(lnb[0]),cy:f(lnb[1]),opacity:ok?.25:0});
+      if(has){
+        const c2=pt(e,R-4);
+        set(r.bl,{x2:f(c2[0]),y2:f(c2[1]),stroke:col,opacity:ok?0:1});
+        set(r.mk,{cx:f(c2[0]),cy:f(c2[1]),fill:col,opacity:1});
+        if(hasT&&!ok){const a1=Math.min(e,tE),a2=Math.max(e,tE),p=pt(a1,R-4),q=pt(a2,R-4);
+          set(r.arc,{d:`M${f(p[0])} ${f(p[1])}A${R-4} ${R-4} 0 0 0 ${f(q[0])} ${f(q[1])}`,stroke:col,opacity:.9});}
+        else set(r.arc,{opacity:0});
+      }else{[r.bl,r.mk,r.arc].forEach(x=>set(x,{opacity:0}));}
+    };
   }
-  return `<circle cx="${C}" cy="${C}" r="${R}" fill="#f7f9fe" stroke="#a9bbe4" stroke-width="1.6"/>
-  <line x1="${C}" y1="${C}" x2="${C}" y2="${C-R+6}" stroke="#c3cfea" stroke-width="1.3" stroke-dasharray="3 3"/>${t}${lab}${body}
-  <circle cx="${C}" cy="${C}" r="4.5" fill="#0b1a5c"/>`;
-}
-function svgEl(el){
-  const O=[18,84],R=92,e=el==null?30:clamp(el,0,90),ex=O[0]+R*Math.cos(e*D),ey=O[1]-R*Math.sin(e*D),ar=34,ax=O[0]+ar*Math.cos(e*D),ay=O[1]-ar*Math.sin(e*D);
-  return `<line x1="6" y1="84" x2="116" y2="84" stroke="#c9d7f7" stroke-width="3" stroke-linecap="round"/>
-  <path d="M${O[0]+ar} ${O[1]} A${ar} ${ar} 0 0 0 ${ax} ${ay}" fill="none" stroke="#2fae8a" stroke-width="3"/>
-  ${el==null?"":`<line x1="${O[0]}" y1="${O[1]}" x2="${ex}" y2="${ey}" stroke="#1f4fd6" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
-  <g transform="translate(${ex} ${ey}) rotate(${-e})"><rect x="-5" y="-4" width="10" height="8" rx="1.5" fill="#0b1a5c"/><rect x="-15" y="-2.5" width="8" height="5" fill="#9ec0ff"/><rect x="7" y="-2.5" width="8" height="5" fill="#9ec0ff"/></g>
-  <text x="${O[0]+44}" y="${O[1]-8}" font-size="12" font-weight="800" fill="#2fae8a">${e.toFixed(0)}°</text>`}
-  <circle cx="${O[0]}" cy="${O[1]}" r="6" fill="#0b1a5c"/>`;
-}
-function svgSk(sk){
-  // Антены ард талаас харсан LNB: тод хүрээ, ±90° хуваарь, эргүүлэх чиглэлийн нум
-  const s=sk==null?0:sk,C=50,R=33,pt=(a,r)=>[C+r*Math.sin(a*D),C-r*Math.cos(a*D)];
-  let t="";
-  for(let a=-90;a<=90;a+=15){const maj=a%45===0;[0,180].forEach(o=>{const [x1,y1]=pt(a+o,R+2),[x2,y2]=pt(a+o,R+(a===0?8:maj?6.5:4.5));
-    t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a===0?"#0b1a5c":maj?"#8fa2cf":"#c3cfea"}" stroke-width="${a===0?1.8:1.2}"/>`;});}
-  const vis=Math.abs(s)<0.3?0:Math.sign(s)*Math.max(Math.abs(s),14),ar=R+12;
-  let arc="";
-  if(vis){const [x0,y0]=pt(0,ar),[x1,y1]=pt(-vis,ar);
-    arc=`<path d="M${x0} ${y0} A${ar} ${ar} 0 0 ${vis>0?0:1} ${x1} ${y1}" fill="none" stroke="#2fae8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="3.2" fill="#2fae8a"/>`;}
-  return `<circle cx="${C}" cy="${C}" r="${R}" fill="#f7f9fe" stroke="#8fa2cf" stroke-width="2.4"/>
-  <circle cx="${C}" cy="${C}" r="${R-7}" fill="none" stroke="#dbe5fb" stroke-width="1"/>
-  <line x1="${C}" y1="${C-R+2}" x2="${C}" y2="${C+R-2}" stroke="#b9c8ea" stroke-width="1.3" stroke-dasharray="3 3"/>${t}
-  <g transform="rotate(${-s} ${C} ${C})"><rect x="${C-6}" y="${C-23}" width="12" height="46" rx="4" fill="#0b1a5c"/><circle cx="${C}" cy="${C+17}" r="3" fill="#9ec0ff"/></g>${arc}`;
+
+  /* ===== Хэвтээ өнцөг: луужин дээр дээрээс харсан таваг ===== */
+  function az(host,k){
+    const C=133,RO=90,RN=108,RL=62,Rp=RO-4;
+    const pt=(a,r)=>[C+r*Math.sin(a*RD),C-r*Math.cos(a*RD)];
+    let mi="",md="",mj="";
+    for(let a=0;a<360;a+=2){const big=a%30===0,m=a%10===0,p=pt(a,RO),q=pt(a,RO-(big?15:m?11:9)),s=`M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}`;if(big)mj+=s;else if(m)md+=s;else mi+=s;}
+    let txt="";
+    for(let a=0;a<360;a+=30){const p=pt(a,RN);txt+=`<text x="${f(p[0])}" y="${f(p[1])}" ${TXT} font-size="12.6" font-weight="700" fill="#6b7694">${a}</text>`;}
+    [[0,"Х","#c2564f"],[90,"З","#34406a"],[180,"У","#34406a"],[270,"Б","#34406a"]].forEach(([a,t,c])=>{const p=pt(a,RL);txt+=`<text x="${f(p[0])}" y="${f(p[1])}" ${TXT} font-size="15" font-weight="800" fill="${c}" opacity=".85">${t}</text>`;});
+    host.innerHTML=`<svg viewBox="0 0 266 266" role="img" aria-label="Хэвтээ өнцөг: луужин дээр тавгийг дээрээс харсан нь">
+    <defs>
+      <radialGradient id="${k}F" cx="50%" cy="64%" r="68%"><stop offset="0" stop-color="#f7f9ff"/><stop offset=".55" stop-color="#cdd7ef"/><stop offset="1" stop-color="#7d8db6"/></radialGradient>
+      <linearGradient id="${k}B" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a68a0"/><stop offset="1" stop-color="#2c3a74"/></linearGradient>
+      <linearGradient id="${k}L" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e0ee"/></linearGradient>
+      ${satDefs(k)}
+      <filter id="${k}Bl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <circle cx="${C}" cy="${C}" r="${RO+4}" fill="#f7f9ff"/>
+    <circle cx="${C}" cy="${C}" r="40" fill="none" stroke="#e8edf7" stroke-width="1"/>
+    <path d="M${C} ${C-RO+16}V${C+RO-16}M${C-RO+16} ${C}H${C+RO-16}" stroke="#e3e9f5" stroke-width="1"/>
+    <path data-r="sec" fill="none" stroke="#86efac" stroke-width="12"/>
+    <path d="${mi}" fill="none" stroke="#c3cce0" stroke-width="1"/><path d="${md}" fill="none" stroke="#9aa7c7" stroke-width="1.3"/><path d="${mj}" fill="none" stroke="#5d6a92" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+    <path data-r="arc" fill="none" stroke-width="7" stroke-linecap="round"/>
+    <line data-r="tl" x1="${C}" y1="${C}" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 4"/>
+    <line data-r="bl" x1="${C}" y1="${C}" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+    ${txt}
+    <g data-r="sat">${satBody(k)}</g>
+    <g data-r="shd" filter="url(#${k}Bl)" opacity=".28"><ellipse cx="0" cy="3" rx="46" ry="28" fill="#0b1a5c"/><rect x="-1.5" y="-62" width="3" height="40" rx="1.5" fill="#0b1a5c"/></g>
+    <g data-r="dish">
+      <ellipse cx="0" cy="7" rx="45" ry="25" fill="url(#${k}B)"/>
+      <rect x="-9" y="20" width="18" height="11" rx="3" fill="#3e4a7e"/>
+      <ellipse cx="0" cy="0" rx="44" ry="24" fill="url(#${k}F)" stroke="#fff" stroke-width="2"/>
+      <ellipse cx="0" cy="2" rx="36" ry="18" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <g transform="scale(1 .62) rotate(180) translate(-24 -6)">
+        <ellipse cx="6.5" cy="6" rx="4.6" ry="7" transform="rotate(38 6.5 6)" fill="#1d4ed8"/>
+        <circle cx="2.2" cy=".6" r="1.9" fill="#e0312b"/>
+        <text x="13" y="9.6" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing=".3" fill="#2b2b2e">DDISH</text>
+      </g>
+      <path d="M0 -24L0 -56" fill="none" stroke="#6f7ca0" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-.5 -24.5L-.5 -55.5" fill="none" stroke="#eef2f8" stroke-width=".55" stroke-linecap="round" stroke-opacity=".9"/>
+      <g transform="translate(0 -61.5) scale(.9) translate(0 61.5)">
+        <ellipse cx="0" cy="-57" rx="3.2" ry="1.7" fill="#c9d1e3" stroke="#5d6a92" stroke-width=".7"/>
+        <rect x="-4" y="-66" width="8" height="9" rx="2" fill="url(#${k}L)" stroke="#5d6a92" stroke-width="1"/>
+        <circle data-r="led" cx="0" cy="-62.5" r="1.3"/>
+      </g>
+    </g>
+    <circle data-r="mk" r="6.5" stroke="#fff" stroke-width="2.5"/>
+  </svg>`;
+    const r=refs(host);
+    const arcCW=(a1,a2,rr)=>{const p=pt(a1,rr),q=pt(a2,rr);return `M${f(p[0])} ${f(p[1])}A${rr} ${rr} 0 0 1 ${f(q[0])} ${f(q[1])}`;};
+    return function(cur,tA,tol){
+      tol=tol||2;
+      const has=cur!=null&&isFinite(cur), hasT=tA!=null&&isFinite(tA);
+      const a=has?wrap(cur):(hasT?wrap(tA):180), dA=has&&hasT?nrm(a-tA):0, d=Math.abs(dA), ok=has&&hasT&&d<=tol;
+      const col=has&&hasT?colFor(d,tol,40):"#0b1a5c";
+      set(r.dish,{transform:`translate(${C} ${C}) rotate(${f(a)}) scale(.9)`});
+      set(r.shd,{transform:`translate(${C+6} ${C+9}) rotate(${f(a)}) scale(.9)`});
+      set(r.led,{fill:ok?"#22c55e":"#f59e0b"});
+      if(hasT){
+        const w=Math.max(tol,3),t=pt(tA,RO+24),s=pt(tA,RO+34);
+        set(r.sec,{d:arcCW(tA-w,tA+w,Rp),opacity:1});
+        set(r.tl,{x2:f(t[0]),y2:f(t[1]),opacity:1});
+        set(r.sat,{transform:`translate(${f(s[0])} ${f(s[1])}) rotate(${f(tA)}) scale(.62)`,opacity:1});
+      }else{[r.sec,r.tl,r.sat].forEach(x=>set(x,{opacity:0}));}
+      if(has){
+        const c2=pt(a,Rp);
+        set(r.bl,{x2:f(c2[0]),y2:f(c2[1]),stroke:col,opacity:1});
+        set(r.mk,{cx:f(c2[0]),cy:f(c2[1]),fill:col,opacity:1});
+        if(hasT&&!ok){const a1=dA<0?a:tA,a2=dA<0?tA:a;set(r.arc,{d:arcCW(a1,a2,Rp),stroke:col,opacity:.9});}
+        else set(r.arc,{opacity:0});
+      }else{[r.bl,r.mk,r.arc].forEach(x=>set(x,{opacity:0}));}
+    };
+  }
+
+  /* ===== LNB эргүүлэлт: антены ардаас харсан LNB ===== */
+  function skew(host,k){
+    const C=133,DR=102,R=90,RN=108,Rs=R-4,Ra=58;
+    const pt=(a,r)=>[C+r*Math.sin(a*RD),C-r*Math.cos(a*RD)];
+    let mi="",md="",mj="";
+    for(let a=-90;a<=90;a+=2){const big=a%30===0,m=a%10===0,p=pt(a,R),q=pt(a,R-(big?16:m?12:9)),s=`M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}`;if(big)mj+=s;else if(m)md+=s;else mi+=s;}
+    let txt="";
+    for(let a=-90;a<=90;a+=30){const p=pt(a,RN);txt+=`<text x="${f(p[0])}" y="${f(p[1])}" ${TXT} font-size="12.6" font-weight="700" fill="#6b7694">${Math.abs(a)}</text>`;}
+    const t0=pt(-90,R),t1=pt(90,R);
+    host.innerHTML=`<svg viewBox="0 0 266 266" role="img" aria-label="LNB-г ардаас харсан нь: хэдэн градус эргүүлэхийг заана">
+    <defs>
+      <radialGradient id="${k}E" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef2f8"/><stop offset="1" stop-color="#cdd5e6"/></radialGradient>
+      <linearGradient id="${k}N" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa7c7"/><stop offset=".5" stop-color="#eef2f8"/><stop offset="1" stop-color="#8d9abb"/></linearGradient>
+      <filter id="${k}Bl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <circle cx="${C}" cy="${C}" r="${DR}" fill="#f7f9ff"/>
+    <circle cx="${C}" cy="${C}" r="${DR}" fill="none" stroke="#eef2fa" stroke-width="3"/>
+    <path d="M${f(t0[0])} ${f(t0[1])}A${R} ${R} 0 0 1 ${f(t1[0])} ${f(t1[1])}" fill="none" stroke="#eef2fa" stroke-width="3"/>
+    <path d="M${C} ${C}V${C-R+16}" stroke="#d7deea" stroke-width="1" stroke-dasharray="3 4"/>
+    <path data-r="sec" fill="none" stroke="#86efac" stroke-width="12"/>
+    <path d="${mi}" fill="none" stroke="#c3cce0" stroke-width="1"/><path d="${md}" fill="none" stroke="#9aa7c7" stroke-width="1.3"/><path d="${mj}" fill="none" stroke="#5d6a92" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+    ${txt}
+    <text x="16" y="18" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#8a94b0">↺ зүүний эсрэг</text>
+    <text x="250" y="18" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#8a94b0">зүүний дагуу ↻</text>
+    <path data-r="arw" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+    <polygon data-r="head" fill="#16a34a"/>
+    <ellipse cx="${C+5}" cy="${C+8}" rx="44" ry="40" fill="#0b1a5c" opacity=".16" filter="url(#${k}Bl)"/>
+    <rect x="${C-52}" y="${C-7}" width="104" height="14" rx="4" fill="#3e4a7e" stroke="#2c3a74" stroke-width=".9"/>
+    <circle cx="${C-45}" cy="${C}" r="2.6" fill="#c3cce0" stroke="#2c3a74" stroke-width=".6"/><circle cx="${C+45}" cy="${C}" r="2.6" fill="#c3cce0" stroke="#2c3a74" stroke-width=".6"/>
+    <circle cx="${C}" cy="${C}" r="38" fill="none" stroke="#3e4a7e" stroke-width="6"/>
+    <g data-r="lnb">
+      <line x1="0" y1="-36" x2="0" y2="-74" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="33" fill="url(#${k}E)" stroke="#8d9abb" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#c3cce0" stroke-width="1"/>
+      <path d="M-4 -33L0 -27L4 -33Z" fill="#16a34a"/>
+      <polygon points="-7,26 7,26 9,33 7,40 -7,40 -9,33" fill="url(#${k}N)" stroke="#6b7799" stroke-width=".7"/>
+      <rect x="-4" y="40" width="8" height="14" rx="1.5" fill="url(#${k}N)" stroke="#6b7799" stroke-width=".7"/>
+      <path d="M-4 44H4M-4 47.5H4M-4 51H4" stroke="#6b7799" stroke-width=".5"/>
+      <circle cx="0" cy="0" r="4" fill="#dbe3f2" stroke="#8d9abb" stroke-width=".8"/>
+    </g>
+    <circle data-r="mk" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+  </svg>`;
+    const r=refs(host);
+    const arcCW=(a1,a2,rr)=>{const p=pt(a1,rr),q=pt(a2,rr);return `M${f(p[0])} ${f(p[1])}A${rr} ${rr} 0 0 1 ${f(q[0])} ${f(q[1])}`;};
+    /* kk: сөрөг = цагийн зүүний эсрэг (антены ард зогсож хиймэл дагуул руу харахад) */
+    return function(kk){
+      const has=kk!=null&&isFinite(kk), v=has?cl(kk,-90,90):0;
+      set(r.lnb,{transform:`translate(${C} ${C}) rotate(${f(v)})`});
+      const m=pt(v,Rs);set(r.mk,{cx:f(m[0]),cy:f(m[1]),opacity:has?1:0});
+      if(has&&Math.abs(v)>=0.2)set(r.sec,{d:arcCW(Math.min(0,v),Math.max(0,v),Rs),opacity:1});else set(r.sec,{opacity:0});
+      if(has&&Math.abs(v)>=8){
+        set(r.arw,{d:arcCW(Math.min(0,v),Math.max(0,v),Ra),opacity:1});
+        const tip=pt(v,Ra),dir=v<0?-1:1,tx=Math.cos(v*RD)*dir,ty=Math.sin(v*RD)*dir,nx=Math.sin(v*RD),ny=-Math.cos(v*RD);
+        set(r.head,{points:[tip[0]+tx*7,tip[1]+ty*7,tip[0]-tx*2+nx*4.5,tip[1]-ty*2+ny*4.5,tip[0]-tx*2-nx*4.5,tip[1]-ty*2-ny*4.5].map(f).join(","),opacity:1});
+      }else{set(r.arw,{opacity:0});set(r.head,{opacity:0});}
+    };
+  }
+  return {el,az,skew};
+})();
+
+/* --- Тооцоолуурын 3 хэмжүүр (хэвтээ, босоо, LNB) --- */
+const CD={};
+const ICO_CCW='<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L3 10"/></svg>';
+const ICO_CW='<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M3 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L3 10"/></g></svg>';
+function calcDials(T){
+  if(!CD.az){CD.az=G3.az($("dAz"),"ca");CD.el=G3.el($("dEl"),"ce");CD.sk=G3.skew($("dSk"),"cs");}
+  if(T){CD.az(T.az,T.az,S.tolAz);CD.el(T.el,T.el,S.tolEl);CD.sk(-T.skew);} // skew>0 = цагийн зүүний эсрэг → хэмжүүрт сөрөг
+  else{CD.az(null,null);CD.el(null,null);CD.sk(null);}
 }
 function azWords(az){
   const names={0:"хойд",90:"зүүн",180:"урд",270:"баруун"},c=(Math.round(az/90)*90)%360,d=dAng(az,c);
@@ -1280,12 +1473,12 @@ function renderLoc(){
   }
   // үр дүн
   const T=has?tgt():null;$("lcRes").classList.toggle("empty",!T);
-  $("svgAz").innerHTML=svgAz(T?T.az:null);$("svgEl").innerHTML=svgEl(T?T.el:null);$("svgSk").innerHTML=svgSk(T?T.skew:null);
+  calcDials(T);
   if(T){
     $("rAz").textContent=T.az.toFixed(1)+"°";$("rAzT").textContent=azWords(T.az);
     $("rEl").textContent=T.el.toFixed(1)+"°";$("rElT").textContent=T.el<5?"Хэт нам — саад тотгор шалгана уу":"Тэнгэрийн хаяанаас дээш";
     $("rSk").textContent=Math.abs(T.skew).toFixed(1)+"°";
-    $("rSkT").textContent=Math.abs(T.skew)<0.5?"Эргүүлэх шаардлагагүй":(T.skew>0?"↺ Цагийн зүүний эсрэг":"↻ Цагийн зүүний дагуу");
+    $("rSkT").innerHTML=Math.abs(T.skew)<0.5?"Эргүүлэх шаардлагагүй":(T.skew>0?ICO_CCW+"Цагийн зүүний эсрэг":ICO_CW+"Цагийн зүүний дагуу");
     $("lcMore").classList.remove("hidden");
     $("lcDist").innerHTML=`<div><span>Хиймэл дагуул хүртэлх зай</span><b>${Math.round(T.range).toLocaleString("en-US").replace(/,/g," ")} км</b></div>
       <div><span>Дохио ирэх хугацаа</span><b>${Math.round(T.range/299.792)} мс</b></div>
@@ -1293,7 +1486,7 @@ function renderLoc(){
       <div><span>Байршлын нарийвчлал</span><b>${S.locSrc==="GPS"&&S.locAcc?"GPS ±"+Math.round(S.locAcc)+" м":S.locSrc==="map"?"Газрын зургаас":S.locSrc==="manual"||S.locSrc==="гараар"?"Гараар оруулсан":"Аймгийн төв"}</b></div>`;
     $("lcGo").innerHTML=ICO_DISH+"<span>Энэ байршлаар антен тохируулах</span>";$("lcHint").textContent="Энэ байршил «Утсаар тохируулах» хэсэгт автоматаар ашиглагдана.";
   }else{
-    ["rAz","rEl","rSk"].forEach(id=>$(id).textContent="–");$("rAzT").textContent="Байршлаа тодорхойлно уу";$("rSkT").textContent="–";
+    ["rAz","rEl","rSk"].forEach(id=>$(id).textContent="–");$("rAzT").textContent="Байршлаа тодорхойлно уу";$("rSkT").textContent="–";$("rElT").textContent="Тэнгэрийн хаяанаас дээш";
     $("lcMore").classList.add("hidden");$("lcGo").innerHTML=ICO_PIN+"<span>Эхлээд байршлаа тодорхойлох</span>";$("lcHint").textContent="";
   }
   // бусад хэсэг
@@ -1341,7 +1534,7 @@ function onOri(e,isAbs){
 /* ---------- tool open/close ---------- */
 function openTool(){
   $("tool").classList.remove("hidden");document.body.style.overflow="hidden";
-  S.running=true;S.successShown=false;S.startAt=performance.now();S.elLock=S.azLock=false;S.elT=S.azT=0;S.maxStep=1;S.lostAt=0;
+  S.running=true;S.successShown=false;S.startAt=performance.now();S.elLock=S.azLock=false;S.elT=S.azT=0;S.lostEl=S.lostAz=0;
   buildGauges();syncSignalUI();updateSoundBtn();
   requestAnimationFrame(loop);
   setTimeout(()=>{ if(!S.manual&&!S.mac&&performance.now()-S.lastEvt>2500){ setManual(true); toast("Мэдрэгч олдсонгүй — демо горимд шилжлээ",3500);} },2800);
@@ -1352,89 +1545,25 @@ $("tBack").addEventListener("click",()=>{
 });
 document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState==="visible"&&S.running&&"wakeLock" in navigator){try{wakeLock=await navigator.wakeLock.request("screen");}catch(e){}} });
 
-/* ---------- gauges ---------- */
-function polar(cx,cy,r,deg){return [cx+r*Math.cos(deg*D),cy-r*Math.sin(deg*D)];}
-/* Тооцоолуурын хэв маягтай хэмжүүрүүд:
-   • Босоо өнцөг — хажуугаас харсан: тэнгэрийн хаяа, 0–90° хуваарь, хиймэл дагуул (зорилт), антен (одоогийн).
-   • Хэвтээ өнцөг — дээрээс харсан, хойд зүг дээшээ: хиймэл дагуулын чиглэл (зорилт), антены зүү (одоогийн). */
-const EG={O:[30,120],R:96}, AG={C:[100,76],R:56};
-const SAT_GLYPH=`<rect x="-4" y="-3.2" width="8" height="6.4" rx="1.2" fill="#0b1a5c"/><rect x="-11.5" y="-2.6" width="6.5" height="5.2" fill="#9ec0ff" stroke="#6f95e6" stroke-width=".5"/><rect x="5" y="-2.6" width="6.5" height="5.2" fill="#9ec0ff" stroke="#6f95e6" stroke-width=".5"/>`;
-function elPt(a,r){return [EG.O[0]+r*Math.cos(a*D),EG.O[1]-r*Math.sin(a*D)];}
-function azPt(a,r){return [AG.C[0]+r*Math.sin(a*D),AG.C[1]-r*Math.cos(a*D)];}
+/* ---------- хэмжүүрүүд (Г загвар) ----------
+   Хоёр өнцөг зэрэг ажиллана, дараалсан түгжээ байхгүй.
+   Босоо — тавгийг хажуугаас, хэвтээ — луужин дээр дээрээс харсан 3D дүрс. */
+const GA={};
 function buildGauges(){
-  const [ox,oy]=EG.O,R=EG.R;
-  let t="";
-  for(let a=0;a<=90;a+=5){const maj=a%15===0,lab=a%30===0,[x1,y1]=elPt(a,R),[x2,y2]=elPt(a,R+(lab?8:maj?6:3.5));
-    t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${lab?"#0b1a5c":maj?"#8fa2cf":"#c3cfea"}" stroke-width="${lab?1.8:maj?1.3:1}"/>`;
-    if(lab){const [lx,ly]=elPt(a,R+17);t+=`<text x="${lx}" y="${ly+3.6}" text-anchor="middle" font-size="10" font-weight="700" fill="#5d6886">${a}°</text>`;}}
-  $("elSvg").innerHTML=`
-  <path d="M${ox} ${oy} L${ox+R} ${oy} A${R} ${R} 0 0 0 ${ox} ${oy-R} Z" fill="#f7f9fe"/>
-  <path d="M${ox+R} ${oy} A${R} ${R} 0 0 0 ${ox} ${oy-R}" fill="none" stroke="#a9bbe4" stroke-width="1.6"/>
-  <path d="M${ox+R*.55} ${oy} A${R*.55} ${R*.55} 0 0 0 ${ox} ${oy-R*.55}" fill="none" stroke="#dbe5fb" stroke-width="1" stroke-dasharray="2 3"/>
-  ${t}
-  <line x1="${ox}" y1="${oy}" x2="${ox+R}" y2="${oy}" stroke="#c9d7f7" stroke-width="2"/>
-  <line x1="${ox}" y1="${oy-R}" x2="${ox}" y2="${oy}" stroke="#dbe5fb" stroke-width="1"/>
-  <line x1="6" y1="140" x2="70" y2="140" stroke="#c9d7f7" stroke-width="3" stroke-linecap="round"/>
-  <line x1="${ox}" y1="${oy+4}" x2="${ox}" y2="140" stroke="#8fa2cf" stroke-width="3" stroke-linecap="round"/>
-  <path id="elWdg" class="wdg"/>
-  <path id="elArc" fill="none" stroke="#2fae8a" stroke-width="3" stroke-linecap="round"/>
-  <g id="elTgtG"><line x1="${ox}" y1="${oy}" x2="${ox+R-22}" y2="${oy}" stroke="#1f4fd6" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
-    <g transform="translate(${ox+R-12} ${oy}) rotate(90)">${SAT_GLYPH}</g></g>
-  <g id="elAnt" class="ant">
-    <line x1="${ox}" y1="${oy}" x2="${ox+R-3}" y2="${oy}" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-    <g transform="translate(${ox} ${oy})">
-      <path d="M-1 -16 Q-21 0 -1 16 Q-13 0 -1 -16 Z" fill="currentColor"/>
-      <path d="M-8 10 L10 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-      <rect x="9" y="-2.6" width="7.5" height="5.2" rx="1.4" fill="currentColor"/>
-    </g>
-  </g>
-  <circle cx="${ox}" cy="${oy}" r="3.2" fill="#fff" stroke="#0b1a5c" stroke-width="1.6"/>`;
-
-  const [cx,cy]=AG.C,AR=AG.R;
-  let a2="";
-  for(let a=0;a<360;a+=5){const card=a%90===0,maj=a%30===0,[x1,y1]=azPt(a,AR),[x2,y2]=azPt(a,AR-(card?8:maj?6:3));
-    a2+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${card?"#0b1a5c":maj?"#8fa2cf":"#d3dcf1"}" stroke-width="${card?1.9:maj?1.3:.9}"/>`;}
-  [["Х",0,"#d93636"],["З",90,"#5d6886"],["Ө",180,"#5d6886"],["Б",270,"#5d6886"]].forEach(([l,a,c])=>{const [x,y]=azPt(a,AR+11);
-    a2+=`<text x="${x}" y="${y+4.4}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${c}">${l}</text>`;});
-  $("azSvg").innerHTML=`
-  <circle cx="${cx}" cy="${cy}" r="${AR}" fill="#f7f9fe" stroke="#a9bbe4" stroke-width="1.6"/>
-  <circle cx="${cx}" cy="${cy}" r="${AR*.55}" fill="none" stroke="#dbe5fb" stroke-width="1" stroke-dasharray="2 3"/>
-  <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-AR+9}" stroke="#c3cfea" stroke-width="1.2" stroke-dasharray="3 3"/>
-  ${a2}
-  <path id="azWdg" class="wdg"/>
-  <path id="azArc" fill="none" stroke="#2fae8a" stroke-width="2.6" stroke-linecap="round"/>
-  <g id="azTgtG"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-AR+22}" stroke="#1f4fd6" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
-    <g transform="translate(${cx} ${cy-AR+13})">${SAT_GLYPH}</g></g>
-  <g id="azAnt" class="ant">
-    <path d="M${cx} ${cy-AR+4} L${cx+5} ${cy-9} L${cx} ${cy+3} L${cx-5} ${cy-9} Z" fill="currentColor"/>
-    <path d="M${cx} ${cy+14} L${cx+3.6} ${cy+3} L${cx} ${cy+1} L${cx-3.6} ${cy+3} Z" fill="#b9c8ea"/>
-  </g>
-  <circle cx="${cx}" cy="${cy}" r="4.6" fill="#0b1a5c"/><circle cx="${cx}" cy="${cy}" r="1.7" fill="#fff"/>`;
+  if(!GA.el){GA.el=G3.el($("elDial"),"te");GA.az=G3.az($("azDial"),"ta");}
+  GA.el(null,null);GA.az(null,null);idleUI();
 }
-function elSector(a1,a2,r){const [ox,oy]=EG.O,[x1,y1]=elPt(a1,r),[x2,y2]=elPt(a2,r);return `M${ox} ${oy} L${x1} ${y1} A${r} ${r} 0 0 0 ${x2} ${y2} Z`;}
-function azSector(a1,a2,r){const [cx,cy]=AG.C,[x1,y1]=azPt(a1,r),[x2,y2]=azPt(a2,r);return `M${cx} ${cy} L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z`;}
-function drawGaugeTargets(T){
-  const te=clamp(T.el,0,90),ht=Math.max(S.tolEl,2),ha=Math.max(S.tolAz,2.5);
-  $("elWdg").setAttribute("d",elSector(clamp(te-ht,0,90),clamp(te+ht,0,90),EG.R));
-  $("elTgtG").setAttribute("transform",`rotate(${-te} ${EG.O[0]} ${EG.O[1]})`);
-  $("azWdg").setAttribute("d",azSector(T.az-ha,T.az+ha,AG.R));
-  $("azTgtG").setAttribute("transform",`rotate(${T.az} ${AG.C[0]} ${AG.C[1]})`);
-  const ar=20,[x0,y0]=azPt(0,ar),[x1,y1]=azPt(T.az,ar);
-  $("azArc").setAttribute("d",`M${x0} ${y0} A${ar} ${ar} 0 ${norm360(T.az)>180?1:0} 1 ${x1} ${y1}`);
+function chip(id,cls,ico,txt){
+  const e=$(id),k=cls+"|"+ico+"|"+txt; if(e.dataset.k===k)return; e.dataset.k=k;
+  e.className="gchip"+(cls?" "+cls:"");
+  e.innerHTML=(ico?`<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BICO[ico]}</svg>`:"")+txt;
 }
-function drawGaugeCurrent(curAz,curEl,inAz,inEl){
-  const ce=clamp(curEl,-8,95);
-  $("elAnt").setAttribute("transform",`rotate(${-ce} ${EG.O[0]} ${EG.O[1]})`);$("elAnt").classList.toggle("in",inEl);
-  const ar=30,a=clamp(ce,0,90),[x1,y1]=elPt(a,ar);
-  $("elArc").setAttribute("d",a<0.5?"":`M${EG.O[0]+ar} ${EG.O[1]} A${ar} ${ar} 0 0 0 ${x1} ${y1}`);
-  $("elWdg").classList.toggle("in",inEl);
-  $("azAnt").setAttribute("transform",`rotate(${curAz} ${AG.C[0]} ${AG.C[1]})`);$("azAnt").classList.toggle("in",inAz);
-  $("azWdg").classList.toggle("in",inAz);
+function idleUI(){
+  $("elCur").textContent=$("azCur").textContent="–";
+  chip("elChip","idle","","–");chip("azChip","idle","","–");
+  $("cardEl").className=$("cardAz").className="card gc";$("goSig").classList.remove("on");$("azNote").classList.add("hidden");
 }
-function arcPath(cx,cy,r,a1,a2){ // math angles, ccw
-  const [x1,y1]=polar(cx,cy,r,a1),[x2,y2]=polar(cx,cy,r,a2);
-  return `M${x1} ${y1} A${r} ${r} 0 0 0 ${x2} ${y2}`;
-}
+$("goSig").addEventListener("click",()=>$("cardSig").scrollIntoView({behavior:"smooth",block:"center"}));
 
 /* ---------- signal ---------- */
 function setSig(k,v){S[k]=clamp(Math.round(v),0,100);syncSignalUI();}
@@ -1541,24 +1670,22 @@ function loop(now){
     curEl=Math.asin(clamp(v[2]/h,-1,1))/D+S.offset;
   }
   $("tSat").textContent=`${placeShort()} · ${S.satName}`;
-  if(!T){ setSteps(0,false); setBanner("pin","Байршил тодорхойгүй","Тохиргооноос хот/аймгаа сонгоно уу","",0); return; }
-  $("azTgt").textContent=T.az.toFixed(1)+"°";$("elTgt").textContent=T.el.toFixed(1)+"°";
-  drawGaugeTargets(T);
-
-  if(S.iosCompass&&S.iosCorr==null&&!S.manual&&!S.mac){ setSteps(1,false); setBanner("flat","Утсаа хэвтээ барина уу","Компасыг тогтоож байна, дараа нь антенд байрлуулна","",0); return; }
-  if(curAz==null){ setSteps(1,false); setBanner("wait","Мэдрэгч уншиж байна…","Утсаа антенны ар талд тэгш байрлуулна уу","",0); return; }
+  const banner=v=>$("banner").classList.toggle("hidden",!v);
+  if(!T){ GA.el(null,null);GA.az(null,null);idleUI();banner(true); setBanner("pin","Байршил тодорхойгүй","Тохиргооноос хот/аймгаа сонгоно уу","",0); return; }
+  const iosWait=S.iosCompass&&S.iosCorr==null&&!S.manual&&!S.mac;
+  if(iosWait||curAz==null){
+    GA.el(null,T.el,S.tolEl);GA.az(null,T.az,S.tolAz);idleUI();banner(true);
+    if(iosWait) setBanner("flat","Утсаа хэвтээ барина уу","Компасыг тогтоож байна, дараа нь антенд байрлуулна","",0);
+    else setBanner("wait","Мэдрэгч уншиж байна…","Утсаа антенны ар талд тэгш байрлуулна уу","",0);
+    return;
+  }
 
   const dAz=dAng(T.az,curAz),dEl=T.el-curEl;
-  drawGaugeCurrent(curAz,curEl,Math.abs(dAz)<=S.tolAz,Math.abs(dEl)<=S.tolEl);
+  GA.el(curEl,T.el,S.tolEl);GA.az(curAz,T.az,S.tolAz);
   $("azCur").textContent=curAz.toFixed(1)+"°";
   $("elCur").textContent=curEl.toFixed(1)+"°";
-  const R=10,pos=d=>(50+clamp(d,-R,R)/R*50)+"%";
-  $("azMk").style.left=pos(-dAz);$("elMk").style.left=pos(-dEl);
-  const zw=t=>{const w=clamp(t/R*50,0.5,50);return [`${50-w}%`,`${2*w}%`];};
-  let [l,w]=zw(S.tolAz);$("azZone").style.left=l;$("azZone").style.width=w;
-  [l,w]=zw(S.tolEl);$("elZone").style.left=l;$("elZone").style.width=w;
 
-  /* ---- Ухаалаг түгжээ ----
+  /* ---- Ухаалаг түгжээ (хоёр өнцөг тус тусдаа, зэрэг) ----
      Зөвшөөрөх алдаан дотор HOLD мс тогтвортой байвал «түгжинэ».
      Түгжигдсэний дараа 2× алдаанаас хэтэрвэл л тайлагдана (hysteresis) — гар чичрэхэд үсрэхгүй. */
   const HOLD=800;
@@ -1568,10 +1695,9 @@ function loop(now){
   S.azLock=S.azLock?Math.abs(dAz)<=S.tolAz*2:dwell("az",inAz,now,HOLD);
   if(!S.elLock&&!inEl)S.elT=0; if(!S.azLock&&!inAz)S.azT=0;
   if(S.elLock&&!wasEl)vib(80); if(S.azLock&&!wasAz)vib(80);
-  const step=!S.elLock?1:!S.azLock?2:3;
-  if(step<S.maxStep){S.lostAt=now;S.lostStep=step;}
-  S.maxStep=step;
-  const lost=now-S.lostAt<3500&&S.lostStep===step;
+  if(wasEl&&!S.elLock)S.lostEl=now; if(wasAz&&!S.azLock)S.lostAz=now;
+  const lostEl=!S.elLock&&now-(S.lostEl||-1e9)<3500, lostAz=!S.azLock&&now-(S.lostAz||-1e9)<3500;
+  const angOK=S.elLock&&S.azLock;
 
   // --- дохио (I / Q) ---
   if(S.remote&&now-S.remoteAt>2500){S.remote=false;linkStatus("Ресиверийн утаснаас мэдээлэл ирэхгүй байна","warn");setRemoteUI(false);}
@@ -1589,35 +1715,33 @@ function loop(now){
   $("iThrMk").style.left=S.iThr+"%";$("qThrMk").style.left=S.qThr+"%";
   if(sigOK&&!S.okSig)vib([60,40,60]); S.okSig=sigOK;
 
-  // --- картууд ---
-  const elHold=!S.elLock&&inEl, azHold=!S.azLock&&inAz;
-  $("cardEl").className="card "+(S.elLock?"ok":step===1?"act":"");
-  $("cardAz").className="card "+(S.azLock&&S.elLock?"ok":step===2?"act":step===1?"dim":"");
-  $("cardSig").className="card sig "+(step===3?(sigOK?"ok":"act"):(sigOK?"ok":""));
-  $("stEl").innerHTML=S.elLock?'<span style="color:var(--ok)">✓ Таарсан</span>':elHold?'<span style="color:var(--blue)">Барина уу…</span>':"";
-  $("stAz").innerHTML=S.azLock?'<span style="color:var(--ok)">✓ Таарсан</span>':azHold?'<span style="color:var(--blue)">Барина уу…</span>':"";
+  // --- картууд: том тоо + чип (чиглэл, хэмжээ) ---
+  const nn=v=>Math.abs(v).toFixed(1)+"°";
+  $("cardEl").className="card gc"+(S.elLock?" ok":lostEl?" near":"");
+  $("cardAz").className="card gc"+(S.azLock?" ok":lostAz?" near":"");
+  $("cardSig").className="card sig "+(angOK?(sigOK?"ok":"act"):(sigOK?"ok":""));
+  if(S.elLock)chip("elChip","ok","ok","Таарсан");
+  else if(inEl)chip("elChip","","hold","Барина уу…");
+  else chip("elChip",lostEl?"warn":"",dEl>0?"up":"down",(dEl>0?"Дээш ":"Доош ")+nn(dEl));
+  if(S.azLock)chip("azChip","ok","ok","Таарсан");
+  else if(inAz)chip("azChip","","hold","Барина уу…");
+  else chip("azChip",lostAz?"warn":"",dAz>0?"right":"left",(dAz>0?"Баруун ":"Зүүн ")+nn(dAz));
+  $("azNote").classList.toggle("hidden",!(S.relOnly&&!S.manual&&!S.mac));
+  $("goSig").classList.toggle("on",angOK);
   $("stSig").innerHTML=S.remote?'<span class="live">Шууд</span>':sigOK?'<span style="color:var(--ok)">✓ Хангалттай</span>':hasSig?'<span style="color:#b45309">Сул</span>':'<span style="color:#8a94b0">Оруулаагүй</span>';
-  $("elDelta").innerHTML=S.elLock?'<span style="color:var(--ok)">✓ Зогсоо</span>':elHold?'<span style="color:var(--blue)">Ингээд барина уу</span>':(dEl>0?`▲ Дээш ${Math.abs(dEl).toFixed(1)}°`:`▼ Доош ${Math.abs(dEl).toFixed(1)}°`);
-  $("azDelta").innerHTML=S.azLock?'<span style="color:var(--ok)">✓ Зогсоо</span>':azHold?'<span style="color:var(--blue)">Ингээд барина уу</span>':(dAz>0?`Баруун ${Math.abs(dAz).toFixed(1)}° ⟳`:`⟲ Зүүн ${Math.abs(dAz).toFixed(1)}°`);
 
-  // --- дээд заавар: зөвхөн одоогийн алхам ---
-  const done=step===3&&sigOK;
-  setSteps(step,done);
-  if(step===1){
-    if(elHold) setBanner("hold","Ингээд барина уу…",`Босоо өнцөг таарч байна · ${T.el.toFixed(1)}°`,"",(now-S.elT)/HOLD);
-    else setBanner(dEl>0?"up":"down",dEl>0?`Дээш ${Math.abs(dEl).toFixed(1)}° өргө`:`Доош ${Math.abs(dEl).toFixed(1)}° буулга`,
-      lost?"Босоо өнцөг алдагдлаа — дахин тааруулна уу":`Босоо өнцөг (Elevation) · зорилт ${T.el.toFixed(1)}°`,lost?"warn":"",1-clamp(Math.abs(dEl)/20,0,1));
-  }else if(step===2){
-    if(azHold) setBanner("hold","Ингээд барина уу…",`Хэвтээ өнцөг таарч байна · ${T.az.toFixed(1)}°`,"",(now-S.azT)/HOLD);
-    else setBanner(dAz>0?"right":"left",dAz>0?`Баруун тийш ${Math.abs(dAz).toFixed(1)}° эргүүл`:`Зүүн тийш ${Math.abs(dAz).toFixed(1)}° эргүүл`,
-      lost?"Хэвтээ өнцөг алдагдлаа — дахин тааруулна уу":(S.relOnly&&!S.manual&&!S.mac?"Компас олдсонгүй — чиглэл найдваргүй":`Хэвтээ өнцөг · аажмаар эргүүл · зорилт ${T.az.toFixed(1)}°`),lost?"warn":"",1-clamp(Math.abs(dAz)/30,0,1));
-  }else if(!hasSig) setBanner("tv","Өнцөг таарлаа!","Ресиверийн I, Q-г оруулах эсвэл 2-р утсаа холбоно уу","",0);
-  else if(!okI) setBanner("plug","I бага — холболтоо шалга",`I ${pad3(I)} · кабель, LNB-ийн холболтыг шалгана уу`,"warn",I/Math.max(S.iThr,1));
-  else if(!okQ) setBanner("signal",`Q-г ${pad3(S.qThr)} хүртэл өсгө`,`Q ${pad3(Q)} · антенаа маш бага багаар хөдөлгөөд хүлээ`,"",Q/Math.max(S.qThr,1));
-  else setBanner("ok","Бүрэн тохирлоо!",`I ${pad3(I)} · Q ${pad3(Q)} · боолтоо чангална уу`,"ok",1);
+  // --- дээд самбар: өнцөг тааруулах үед нуугдана (чипүүд заана), дохионы шатанд гарна ---
+  const done=angOK&&sigOK;
+  banner(angOK);
+  if(angOK){
+    if(!hasSig) setBanner("tv","Өнцөг таарлаа!","Ресиверийн I, Q-г оруулах эсвэл 2-р утсаа холбоно уу","",0);
+    else if(!okI) setBanner("plug","I бага — холболтоо шалга",`I ${pad3(I)} · кабель, LNB-ийн холболтыг шалгана уу`,"warn",I/Math.max(S.iThr,1));
+    else if(!okQ) setBanner("signal",`Q-г ${pad3(S.qThr)} хүртэл өсгө`,`Q ${pad3(Q)} · антенаа маш бага багаар хөдөлгөөд хүлээ`,"",Q/Math.max(S.qThr,1));
+    else setBanner("ok","Бүрэн тохирлоо!",`I ${pad3(I)} · Q ${pad3(Q)} · боолтоо чангална уу`,"ok",1);
+  }
 
-  // --- дуут заавар: одоогийн алхмын ойролцоогоор ---
-  const m=step===1?Math.exp(-(dEl*dEl)/(2*5*5)):step===2?Math.exp(-(dAz*dAz)/(2*8*8)):(hasSig?clamp(Q/Math.max(S.qThr,1),0,1):0.5);
+  // --- дуут заавар: хоёр өнцөг зэрэг ойртох тусам хурдсана ---
+  const m=!angOK?Math.exp(-(dEl*dEl)/(2*5*5)-(dAz*dAz)/(2*8*8)):(hasSig?clamp(Q/Math.max(S.qThr,1),0,1):0.5);
   if(audioCtx&&S.sound&&now>nextBeep){
     if(done){beep(1100,0.08);nextBeep=now+180;}
     else{beep(320+m*700,0.06);nextBeep=now+(900-m*720);}
@@ -1629,9 +1753,6 @@ function loop(now){
   if(!done)S.successShown=false;
 }
 function dwell(k,inside,now,H){ if(!inside){S[k+"T"]=0;return false;} if(!S[k+"T"])S[k+"T"]=now; return now-S[k+"T"]>=H; }
-function setSteps(step,done){
-  [1,2,3].forEach(i=>{const e=$("stp"+i);e.className="stp "+((i<step||(done&&i===3))?"done":i===step?"act":"");e.querySelector("i").textContent=(i<step||(done&&i===3))?"✓":i;});
-}
 /* Зааврын самбарын дүрс — emoji биш, шугаман SVG (бүх төхөөрөмж дээр ижил харагдана) */
 const BICO={
   up:'<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>',
