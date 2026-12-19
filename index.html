@@ -278,6 +278,33 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 .gchip svg{flex:0 0 16px}
 .gc .g3d{width:min(100%,300px);margin:2px auto 0}
 .gnote{font-size:12px;font-weight:600;color:#b45309;text-align:center;margin:0 0 4px}
+.onote{font-size:12.5px;color:#8a5a06;background:#fff8e8;border-radius:12px;padding:8px 12px;margin:10px 0 0;line-height:1.45}
+.calib{margin-top:12px}
+.calib .ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.calib .ct b{font-size:15px;color:var(--navy)}
+.calib .ct span{font-size:12.5px;font-weight:700;color:#b45309}.calib .ct span.ok{color:#15803d}
+.calib p{font-size:13px;color:var(--sub);margin:6px 0 0;line-height:1.45}
+.calib .cb{display:flex;gap:8px;margin-top:10px}
+.calib .cb .sbtn{margin-top:0;padding:11px;font-size:14px}
+.calib .cb .gh{flex:0 0 auto;width:auto;padding:11px 16px}
+/* Утас хэвтээ (landscape): эхний дэлгэц = хоёр хэмжүүр яг дүүрэн; толгой, бусад хэсэг доош гүйлгэхэд */
+@media (orientation:landscape) and (max-height:600px){
+  #tool{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #tool .t-in{max-width:none;padding:0 10px 24px;display:flex;flex-direction:column}
+  #tool .gg{order:-2;grid-template-columns:1fr 1fr;gap:10px;margin:0;height:100vh;height:100dvh;padding:8px 0;box-sizing:border-box}
+  #tool .gc{display:flex;flex-direction:column;padding:8px 12px 6px;border-radius:18px;min-height:0}
+  #tool .gk{font-size:10.5px}
+  #tool .gv{font-size:28px}
+  #tool .gchip{font-size:14px;padding:6px 10px;margin-bottom:2px}
+  #tool .gc .g3d{position:relative;flex:1;min-height:0;width:100%;margin:2px 0 0}
+  #tool .gc .g3d svg{position:absolute;inset:0;width:100%;height:100%}
+  #tool .gnote{margin:2px 0 0}
+  #tool .t-top{order:-1;padding:10px 0 4px}
+  #tool .banner{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 40px));padding:10px 14px;box-shadow:0 10px 30px rgba(5,13,58,.35)}
+  #tool .banner.hidden{display:none}
+  #tool .banner .arw{width:40px;height:40px;flex-basis:40px}
+  #tool .banner .big{font-size:16px}
+}
 .gsig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;margin-top:12px;border-radius:16px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:16px;font-weight:700;transition:background .2s,color .2s}
 .gsig.on{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(31,79,214,.25)}
 .sig{margin-top:12px}
@@ -298,7 +325,10 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 .sw.on{background:var(--blue)}.sw.on:after{left:23px}
 .pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,44px);gap:6px;justify-content:center;margin-top:10px}
 .pad button{background:#fff;border:1.5px solid var(--line);border-radius:12px;font-size:18px;color:var(--blue)}
-.pad .lbl{font-size:10px;color:var(--sub);display:grid;place-items:center;text-align:center}
+.pad .lbl{font-size:12px;font-weight:600;color:var(--sub);display:grid;place-items:center;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pad button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .15s,border-color .15s,transform .1s}
+.pad button.hold{background:#eef3fd;border-color:var(--blue);transform:scale(.96)}
+.pad .lbl.fast{color:var(--blue)}
 .tip{font-size:13px;color:var(--sub);line-height:1.55;margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px dashed var(--line2)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:300;box-shadow:0 10px 30px rgba(11,26,92,.35);max-width:90vw;text-align:center}
 
@@ -496,7 +526,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
           <div class="hello">
             <div class="h">Сайн байна уу</div>
             <b>Антен тохируулах шинэ хэрэгсэл</b>
-            <p>Утсаа антенд нааж, ногоон болтол хөдөлгөөд л боллоо.</p>
+            <p>Утсаа LNB-ийн гар дээр дэлгэцээр нь дээш тавиад, ногоон болтол хөдөлгөөд л боллоо.</p>
             <a class="btn out" href="#antenna">Эхлэх <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc">
@@ -562,9 +592,9 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
           <div class="tl-head">Тохируулах дараалал</div>
           <ol class="tl">
             <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Байршлаа тодорхойл</b><p>«Өнцгийн тооцоолуур»-аас GPS-ээр байршлаа тогтоож, антены өнцгийг гаргана.</p><button class="tl-link" id="tlCalc">Өнцгийн тооцоолуур нээх →</button></div></li>
-            <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Утсаа антенд тэгш байрлуул</b><p>Дэлгэц өөр лүүгээ, арын камер хиймэл дагуул руу харсан байна.</p></div></li>
-            <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg></span><div><b>Босоо өнцгөө тааруул</b><p>Хэмжүүр ногоон болтол антенаа дээш доош хөдөлгө.</p></div></li>
-            <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12l-1.8-2.6M4 12l2.8-1.4M20 12l1.8-2.6M20 12l-2.8-1.4"/></svg></span><div><b>Хэвтээ өнцгөө тааруул</b><p>Сумны дагуу баруун, зүүн тийш аажмаар эргүүл.</p></div></li>
+            <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Утсаа LNB-ийн гар дээр тавь</b><p>Утас хэвтээ, дэлгэц дээшээ: зүүн тал нь LNB, баруун тал нь таваг руу харна. Дэлгэцээ шууд харж тааруулна.</p></div></li>
+            <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg></span><div><b>Хоёр өнцгөө зэрэг тааруул</b><p>Хоёр хэмжүүр ногоон болтол антенаа дээш доош, баруун зүүн хөдөлгө.</p></div></li>
+            <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div><b>Анх удаа: тохируулга</b><p>Зөв тохирсон антен дээр «Тохируулах» дарж гарын налууг нэг удаа хадгална.</p></div></li>
             <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-3M10 19v-6M15 19v-9M20 19V6"/></svg></span><div><b>Дохиогоор нарийн тааруул</b><p>Ресиверийн Q үзүүлэлт 40-өөс дээш болтол бага багаар хөдөлгө.</p></div></li>
             <li><span class="tl-ico"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><b>Боолтоо чангал</b><p>«Бүрэн тохирлоо» гэж ногоон гарвал антенаа бэхэлнэ.</p></div></li>
           </ol>
@@ -595,7 +625,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
                 <div class="spin"></div><b>Байршил тодорхойлж байна…</b>
                 <span id="lcBusyTxt">Утсан дээр гарах цонхонд <b>«Allow / Зөвшөөрөх»</b> дарна уу</span>
                 <div class="lc-acc"><div id="lcAccBar" style="width:5%"></div></div>
-                <button class="lc-link hidden" id="lcUseNow">Одоогийнхыг ашиглах</button>
+                <button class="lc-link hidden" id="lcUseNow">Хүлээхгүй, энэ байршлыг ашиглах</button>
               </div>
               <div id="lcErr" class="lc-err hidden">
                 <div class="lc-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#ef4444"/><path d="M9.5 7.5l5 5m0-5l-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -637,8 +667,9 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 
       <section id="tab-faq" class="hidden faq">
         <details open><summary>Яагаад нэг хүн тохируулж чадна вэ?</summary><p>Утас антенны өнцгийг өөрөө хэмжиж, дэлгэц дээр болон дуут дохиогоор заадаг тул ресиверийн дэргэд хүн суух шаардлагагүй.</p></details>
-        <details><summary>Компас буруу заагаад байна</summary><p>Утсаа «8» хэлбэрээр хэдэн удаа хөдөлгөж калибровк хийнэ үү. Төмөр эд зүйл, компьютер, соронзноос холдуулна. Эхлээд утсаа хэвтээ барьж чиглэлээ тогтоогоод дараа нь антенд байрлуулна.</p></details>
-        <details><summary>Офсет антен гэж юу вэ?</summary><p>Ихэнх гэрийн антен офсет төрлийнх бөгөөд тавагны нүүр цацрагийн чиглэлээс ойролцоогоор 20–26° хазайсан байдаг. Тохиргооноос «Офсет өнцөг»-ийг оруулна.</p></details>
+        <details><summary>Компас буруу заагаад байна</summary><p>Утсаа «8» хэлбэрээр хэдэн удаа хөдөлгөж калибровк хийнэ үү. Төмөр эд зүйл, компьютер, соронзноос холдуулна. Эхлээд утсаа дэлгэцээр нь дээш тэгш барьж чиглэлээ тогтоогоод дараа нь LNB-ийн гар дээр тавина. Антены төмөр гар компасыг бага зэрэг хазайлгавал «Тохируулга» засна.</p></details>
+        <details><summary>Утсаа хаана, яаж тавих вэ?</summary><p>LNB барьдаг төмөр гар дээр, LNB-ээс 15–20 см зайд хөндлөн суурь хийж, утсаа дэлгэцээр нь дээш хэвтээ тавина: зүүн тал нь LNB, баруун тал нь таваг руу харна. Дэлгэцийн эргэлтийн түгжээг унтраана. Ингэснээр антенаа хөдөлгөж байхдаа дэлгэцээ шууд харна.</p></details>
+        <details><summary>«Тохируулга» гэж юу вэ?</summary><p>Ихэнх гэрийн антен офсет төрлийнх тул LNB-ийн гар цацрагийн чиглэлтэй яг зэрэгцээ биш, налуу нь антен бүрт бага зэрэг өөр. Зөв тохирсон антен дээр (Q хамгийн их үед) «Одоогийн байрлалаар тохируулах» дарахад програм гарын налуу ба бэхэлгээний чигийн зөрүүг тооцож утсандаа хадгална. Нэг удаа хийхэд хангалттай.</p></details>
         <details><summary>Дохионы чанар хэд байх ёстой вэ?</summary><p>Ихэвчлэн дохионы хүч 90 орчим, чанар 40-өөс дээш болоход зураг гардаг. Босгыг тохиргооноос өөрчилж болно.</p></details>
       </section>
     </div>
@@ -658,8 +689,8 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 <div class="ov hidden" id="permOv"><div class="sheet">
   <h3>Зөвшөөрөл олгох</h3>
   <p class="sub">Антенны өнцгийг хэмжихийн тулд дараах зөвшөөрлүүд хэрэгтэй.</p>
-  <div class="perm"><div class="pi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></div><div class="pt"><b>Хөдөлгөөн ба компас</b><span>Хэвтээ/босоо өнцгийг хэмжинэ</span></div><div class="ps" id="pOri">Хүлээгдэж байна</div></div>
   <div class="perm"><div class="pi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="pt"><b>Байршил (GPS)</b><span>Хиймэл дагуул руу чиглэх өнцгийг тооцно</span></div><div class="ps" id="pLoc">Хүлээгдэж байна</div></div>
+  <div class="perm"><div class="pi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></div><div class="pt"><b>Хөдөлгөөн ба компас</b><span>Хэвтээ/босоо өнцгийг хэмжинэ</span></div><div class="ps" id="pOri">Хүлээгдэж байна</div></div>
   <div class="perm"><div class="pi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg></div><div class="pt"><b>Дэлгэц асаалттай байлгах</b><span>Тохируулж байхад дэлгэц унтрахгүй</span></div><div class="ps" id="pWake">Хүлээгдэж байна</div></div>
   <div class="fld hidden" id="cityFld"><label>Байршил авч чадсангүй — хот/аймгаа сонгоно уу</label><select id="permCity"></select></div>
   <button class="sbtn" id="permGo">Зөвшөөрөх</button>
@@ -678,7 +709,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
 
   <div class="banner" id="banner">
     <div class="arw" id="bArw"></div>
-    <div><div class="big" id="bBig">Мэдрэгч уншиж байна…</div><div class="sm" id="bSm">Утсаа антенны ар талд тэгш байрлуулна уу</div></div>
+    <div><div class="big" id="bBig">Мэдрэгч уншиж байна…</div><div class="sm" id="bSm">Утсаа LNB-ийн гар дээр дэлгэцээр нь дээш тавина уу</div></div>
     <div class="hold"><div id="bHold"></div></div>
   </div>
 
@@ -693,12 +724,19 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
       <p class="gnote hidden" id="azNote">Компас олдсонгүй — хэвтээ чиглэл найдваргүй</p>
     </div>
   </div>
+  <p class="onote hidden" id="oriNote">Утсаа <b>хэвтээ</b> эргүүлээд, дэлгэцээр нь дээш, <b>зүүн талыг нь LNB руу</b> харуулан гар дээр тавина. Дэлгэцийн эргэлтийн түгжээ унтраалттай байх хэрэгтэй.</p>
   <button class="gsig" id="goSig"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-3M10 19v-6M15 19v-9M20 19V6"/></svg>Дохио шалгах</button>
 
+  <div class="card calib" id="cardCal">
+    <div class="ct"><b>Тохируулга</b><span id="calSt">Хийгээгүй</span></div>
+    <p>Утас LNB-ийн гар дээр байх тул гарын налуу, бэхэлгээний чиг антен бүрт бага зэрэг өөр. <b>Зөв тохирсон</b> антен дээр (Q хамгийн их үед) нэг удаа «Тохируулах» дарвал засварыг утсандаа хадгална.</p>
+    <div class="cb"><button class="sbtn" id="calDo">Одоогийн байрлалаар тохируулах</button><button class="sbtn gh" id="calReset">Арилгах</button></div>
+  </div>
+
   <div class="pad hidden" id="pad">
-    <div></div><button data-m="el" data-d="0.5">▲</button><div></div>
-    <button data-m="az" data-d="-0.5">◀</button><div class="lbl">0.5°</div><button data-m="az" data-d="0.5">▶</button>
-    <div></div><button data-m="el" data-d="-0.5">▼</button><div></div>
+    <div></div><button data-m="el" data-d="0.5" aria-label="Дээш (удаан дарвал хурдсана)">▲</button><div></div>
+    <button data-m="az" data-d="-0.5" aria-label="Зүүн (удаан дарвал хурдсана)">◀</button><div class="lbl" id="padLbl">0.5°</div><button data-m="az" data-d="0.5" aria-label="Баруун (удаан дарвал хурдсана)">▶</button>
+    <div></div><button data-m="el" data-d="-0.5" aria-label="Доош (удаан дарвал хурдсана)">▼</button><div></div>
   </div>
   <div class="hidden" id="macBox" style="display:flex;gap:8px;margin-top:10px">
     <button class="sbtn gh" id="macZero" style="margin-top:0;width:auto;flex:1;padding:11px;font-size:14px">↺ Эхлэх чиглэл болгох</button>
@@ -802,8 +840,9 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
   <div class="fld hidden" id="satCustomF"><label>Хиймэл дагуулын уртраг (°E)</label><input type="number" step="0.1" id="iSatLon"></div>
   <div class="two">
     <div class="fld"><label>Соронзон хазайлт (°, зүүн +)</label><input type="number" step="0.1" id="iDecl"></div>
-    <div class="fld"><label>Офсет өнцөг (°)</label><input type="number" step="0.5" id="iOff"></div>
+    <div class="fld"><label>Гарын налуугийн засвар (°)</label><input type="number" step="0.1" id="iOff"></div>
   </div>
+  <div class="fld"><label>Хэвтээ өнцгийн засвар (°)</label><input type="number" step="0.1" id="iAzCal"></div>
   <div class="two">
     <div class="fld"><label>Хэвтээ өнцгийн алдаа (±°)</label><input type="number" step="0.5" id="iTolAz"></div>
     <div class="fld"><label>Босоо өнцгийн алдаа (±°)</label><input type="number" step="0.5" id="iTolEl"></div>
@@ -816,7 +855,7 @@ footer{background:var(--soft);margin-top:20px;padding:54px 0 calc(30px + env(saf
   <div class="tg-row"><div>Дохиог өнцгөөс загварчлах<small>Ресивергүйгээр I, Q-г дуурайна</small></div><button class="sw" id="swSim" aria-label="Демо дохио"></button></div>
   <div class="tg-row"><div>Мэдрэгчгүй демо<small>Сум товчоор антенаа хөдөлгөнө</small></div><button class="sw" id="swMan" aria-label="Мэдрэгчгүй демо"></button></div>
   <div class="tg-row"><div>MacBook мэдрэгч (IMU)<small id="macSt">mac_imu_bridge.py ажиллуулсны дараа асаана</small></div><button class="sw" id="swMac" aria-label="MacBook мэдрэгч"></button></div>
-  <p class="sub" style="font-size:12px;margin-top:10px">Офсет антенд утсаа тавган дээр наасан бол офсет өнцгийг (ихэвчлэн 20–26°) оруулна.</p>
+  <p class="sub" style="font-size:12px;margin-top:10px">Засварын утгыг тохируулах хуудасны «Одоогийн байрлалаар тохируулах» товч автоматаар тооцно. Гараар өөрчилж ч болно.</p>
   <h3 style="font-size:16px;margin-top:18px">MacBook мэдрэгч</h3>
   <div class="two">
     <div class="fld"><label>Эхлэх чиглэл (°)</label><input type="number" step="1" id="iMacStart"></div>
@@ -856,7 +895,7 @@ const store={get(k,d){try{const v=localStorage.getItem("sv_"+k);return v===null?
 const S={
   lat:store.get("lat",null),lon:store.get("lon",null),locSrc:store.get("locSrc",""),
   satLon:store.get("satLon",113.0),satName:store.get("satName","Koreasat 5A"),
-  decl:store.get("decl",0),offset:store.get("offset",0),
+  decl:store.get("decl",0),elCal:store.get("elCal",0),azCal:store.get("azCal",0),calAt:store.get("calAt",0),
   tolAz:store.get("tolAz",2),tolEl:store.get("tolEl",1.5),qThr:store.get("qThr",40),iThr:store.get("iThr",30),elLock:false,azLock:false,elT:0,azT:0,lostEl:0,lostAz:0,
   sound:store.get("sound",true),
   sim:false,manual:false,simAz:150,simEl:20,
@@ -881,10 +920,25 @@ function lookAngles(lat,lon,satLon){
   const skew=Math.atan2(Math.sin((satLon-lon)*D),Math.tan(f))/D;
   return {az,el,skew,range:Math.hypot(dx,dy,dz)};
 }
-// Утасны арын камерын чиглэл (W3C DeviceOrientation: R = Rz(α)·Rx(β)·Ry(γ), вектор = R·(0,0,−1))
-function backVec(a,b,g){
+/* Утас LNB-ийн гар дээр: дэлгэц ДЭЭШЭЭ, утас хэвтээ (landscape).
+   Дэлгэцийн ЗҮҮН тал → LNB (хиймэл дагуул руу), БАРУУН тал → таваг.
+   Тиймээс антены чиглэл = дэлгэцийн зүүн чиглэл (босоо барьсан үед — дэлгэцийн дээд тал).
+   W3C DeviceOrientation: R = Rz(α)·Rx(β)·Ry(γ); төхөөрөмжийн тэнхлэг x — баруун, y — дээд ирмэг. */
+function scrAngle(){
+  let a=typeof window.orientation==="number"?window.orientation:(screen.orientation&&typeof screen.orientation.angle==="number"?screen.orientation.angle:0);
+  return ((Math.round(a/90)*90)%360+360)%360;
+}
+function armDir(){ // антены чиглэл төхөөрөмжийн (x, y) тэнхлэгээр
+  const t=scrAngle()*D;
+  if(t%Math.PI===0) return [Math.sin(t),Math.cos(t)];   // босоо: дэлгэцийн дээд тал
+  return [-Math.cos(t),Math.sin(t)];                    // хэвтээ: дэлгэцийн зүүн тал
+}
+function fwdVec(a,b,g){
   const ca=Math.cos(a*D),sa=Math.sin(a*D),cb=Math.cos(b*D),sb=Math.sin(b*D),cg=Math.cos(g*D),sg=Math.sin(g*D);
-  return [-ca*sg-sa*sb*cg, -sa*sg+ca*sb*cg, -cb*cg]; // [East, North, Up]
+  const X=[ca*cg-sa*sb*sg, sa*cg+ca*sb*sg, -cb*sg];   // R·x̂
+  const Y=[-sa*cb, ca*cb, sb];                        // R·ŷ
+  const [dx,dy]=armDir();
+  return [dx*X[0]+dy*Y[0], dx*X[1]+dy*Y[1], dx*X[2]+dy*Y[2]]; // [East, North, Up]
 }
 const norm360=a=>((a%360)+360)%360;
 const dAng=(t,c)=>((t-c+540)%360)-180;
@@ -928,10 +982,25 @@ let tT;function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.remov
 
 /* ---------- permissions ---------- */
 function setPS(id,txt,cls){const e=$(id);e.textContent=txt;e.className="ps "+(cls||"");}
+/* Байршлыг ХАМГИЙН ТҮРҮҮНД авна: цонх нээгдмэгц GPS асууж эхэлнэ.
+   Хөдөлгөөний зөвшөөрлийг (iOS) «Зөвшөөрөх» товшилтоор тусад нь асууна. */
+let gpsP=null;
+function startGpsForSheet(){
+  if(S.lat!=null&&Date.now()-(S.locAt||0)<30*60e3){
+    setPS("pLoc","✓ "+placeShort()+(S.locAcc?` · ±${Math.round(S.locAcc)} м`:""),"ok");gpsP=Promise.resolve(true);return;
+  }
+  setPS("pLoc","Авч байна…","warn");
+  gpsP=getGPS().then(got=>{
+    if(got){setPS("pLoc","✓ "+placeShort()+" · ±"+Math.round(got.acc)+" м","ok");return true;}
+    if(S.lat!=null){setPS("pLoc","Хадгалсныг ашиглана","warn");return true;}
+    setPS("pLoc","✗ Авч чадсангүй","bad");$("cityFld").classList.remove("hidden");return false;
+  });
+}
 $("startBtn").addEventListener("click",()=>{
   $("permOv").classList.remove("hidden");
-  setPS("pOri","Хүлээгдэж байна");setPS("pLoc",S.lat!=null?"Өмнөх: хадгалсан":"Хүлээгдэж байна",S.lat!=null?"warn":"");setPS("pWake","Хүлээгдэж байна");
+  setPS("pOri","Хүлээгдэж байна");setPS("pWake","Хүлээгдэж байна");
   $("cityFld").classList.add("hidden");$("permGo").textContent="Зөвшөөрөх";$("permGo").dataset.stage="ask";
+  startGpsForSheet();
 });
 $("permCancel").addEventListener("click",()=>$("permOv").classList.add("hidden"));
 $("permCity").addEventListener("change",e=>{if(e.target.value!==""){const c=CITIES[+e.target.value];setLoc(c[1],c[2],c[0]);setPS("pLoc","✓ "+c[0],"ok");}});
@@ -953,16 +1022,10 @@ $("permGo").addEventListener("click",async()=>{
   try{ if(audioCtx&&audioCtx.state==="suspended")await audioCtx.resume(); }catch(e){}
   // 3) Wake lock
   try{ if("wakeLock" in navigator){wakeLock=await navigator.wakeLock.request("screen");setPS("pWake","✓ Идэвхтэй","ok");} else setPS("pWake","Дэмжихгүй","warn"); }catch(e){setPS("pWake","Боломжгүй","warn");}
-  // 4) Location
-  if(S.lat!=null&&Date.now()-(S.locAt||0)<30*60e3){
-    setPS("pLoc","✓ "+placeShort()+(S.locAcc?` · ±${Math.round(S.locAcc)} м`:""),"ok");
-    btn.textContent="Эхлүүлэх →";btn.dataset.stage="go";return;
-  }
-  setPS("pLoc","Авч байна…","warn");
-  const got=await getGPS();
-  if(got) setPS("pLoc","✓ "+placeShort()+" · ±"+Math.round(got.acc)+" м","ok");
-  else if(S.lat!=null) setPS("pLoc","Хадгалсныг ашиглана","warn");
-  else{ setPS("pLoc","✗ Авч чадсангүй","bad"); $("cityFld").classList.remove("hidden"); }
+  // 4) Байршил — цонх нээгдэхэд аль хэдийн асууж эхэлсэн; дуусаагүй бол хүлээнэ
+  if(!gpsP)startGpsForSheet();
+  btn.textContent="Байршил авч байна…";
+  await gpsP;
   btn.textContent="Эхлүүлэх →";btn.dataset.stage="go";
 });
 
@@ -1042,28 +1105,36 @@ function resolvePlace(){
   },500);
 }
 
-/* --- GPS: watchPosition-оор хэдэн секунд нарийвчлалыг сайжруулна --- */
+/* --- GPS ---
+   Хиймэл дагуул руу чиглэх өнцөгт байршлын ±1 км алдаа ердөө ≈0.01° нөлөөлнө.
+   Иймээс эхний хариуг (±3 км хүртэл) ШУУД ашиглаад, цаана нь хэдэн секунд
+   чимээгүй сайжруулна — хэрэглэгч «сайжирч байна»-г хүлээхгүй. */
 let watchId=null;
 function locate(maxMs){
-  maxMs=maxMs||14000;
+  maxMs=maxMs||12000;
   return new Promise(res=>{
     hideCoordForm();
     if(!("geolocation" in navigator)){LUI.state="err";LUI.err="nogeo";renderLoc();return res(null);}
     if(window.isSecureContext===false){LUI.state="err";LUI.err="insecure";renderLoc();return res(null);}
     if(watchId!=null)navigator.geolocation.clearWatch(watchId);
     LUI.state="busy";LUI.best=null;LUI.acc=null;LUI.denied=false;renderLoc();
-    let fin=false;const t0=Date.now();
-    const done=why=>{ if(fin)return;fin=true;clearTimeout(tm);if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;}
-      LUI.finish=null;
-      if(LUI.best){setLoc(LUI.best.lat,LUI.best.lon,"GPS",LUI.best.acc);toast(`Байршил тогтлоо · ±${Math.round(LUI.best.acc)} м`);res(LUI.best);}
+    let fin=false,got=false;const t0=Date.now();
+    const accept=(f,silent)=>{setLoc(f.lat,f.lon,"GPS",f.acc);if(!silent)toast(`Байршил тогтлоо · ±${Math.round(f.acc)} м`);};
+    const stop=()=>{clearTimeout(tm);if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;}LUI.finish=null;};
+    const done=why=>{ if(fin)return;fin=true;stop();
+      if(got)return;
+      if(LUI.best){got=true;accept(LUI.best);res(LUI.best);}
       else{LUI.state="err";LUI.err=why;renderLoc();res(null);} };
     LUI.finish=()=>done();
     const tm=setTimeout(()=>done("timeout"),maxMs);
     watchId=navigator.geolocation.watchPosition(p=>{
-      const f={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
-      if(!LUI.best||f.acc<=LUI.best.acc)LUI.best=f;LUI.acc=LUI.best.acc;renderLoc();
-      const el=Date.now()-t0;
-      if(LUI.best.acc<=12||(el>4000&&LUI.best.acc<=30)||(el>8000&&LUI.best.acc<=100))done();
+      const f={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy},prev=LUI.best;
+      if(!prev||f.acc<=prev.acc)LUI.best=f;LUI.acc=LUI.best.acc;
+      if(!got){
+        if(LUI.best.acc<=3000||Date.now()-t0>4000){got=true;accept(LUI.best);res(LUI.best);}
+        else renderLoc();
+      }else if(prev&&LUI.best!==prev&&LUI.best.acc<prev.acc*0.6) accept(LUI.best,true); // чимээгүй сайжруулалт
+      if(got&&LUI.best.acc<=15)done();
     },e=>{ if(e.code===1){LUI.denied=true;done("denied");} },{enableHighAccuracy:true,maximumAge:0,timeout:maxMs});
   });
 }
@@ -1453,7 +1524,7 @@ function renderLoc(){
   $("lcEmpty").classList.toggle("hidden",st!=="empty");$("lcBusy").classList.toggle("hidden",st!=="busy");
   $("lcErr").classList.toggle("hidden",st!=="err");$("lcFound").classList.toggle("hidden",st!=="ok");
   if(st==="busy"){
-    const a=LUI.acc;$("lcBusyTxt").innerHTML=a==null?"Утсан дээр гарах цонхонд <b>«Allow / Зөвшөөрөх»</b> дарна уу":`Нарийвчлал <b>±${Math.round(a)} м</b> — сайжирч байна…`;
+    const a=LUI.acc;$("lcBusyTxt").innerHTML=a==null?"Утсан дээр гарах цонхонд <b>«Allow / Зөвшөөрөх»</b> дарна уу":`Ойролцоо байршил ±${Math.round(a)} м — тодруулж байна…`;
     $("lcAccBar").style.width=(a==null?5:clamp(100-Math.log10(Math.max(a,1))*33,8,100))+"%";
     $("lcUseNow").classList.toggle("hidden",!LUI.best);
   }
@@ -1501,6 +1572,10 @@ function attachSensors(){
   if(sensorsOn)return;sensorsOn=true;
   window.addEventListener("deviceorientationabsolute",e=>{S.hasAbs=true;onOri(e,true);},true);
   window.addEventListener("deviceorientation",e=>onOri(e,false),true);
+  // Дэлгэц эргэхэд антены чиглэл (дэлгэцийн зүүн тал) өөрчлөгдөнө — шүүлтүүрийг шинээр эхлүүлнэ
+  const reset=()=>{S.vec=null;};
+  window.addEventListener("orientationchange",reset);
+  try{screen.orientation&&screen.orientation.addEventListener("change",reset);}catch(e){}
 }
 function onOri(e,isAbs){
   if(S.manual||S.mac)return;
@@ -1510,20 +1585,17 @@ function onOri(e,isAbs){
     // Иймээс утас хэвтээ үед alpha-гийн засварыг (correction) сурч аваад, хазайсан үед түүнийг ашиглана.
     S.iosCompass=true;S.iosAcc=e.webkitCompassAccuracy;
     const b=e.beta||0,g=e.gamma||0;
-    if(Math.abs(b)<60&&Math.abs(g)<35){
+    if(Math.abs(b)<40&&Math.abs(g)<30){ // утас тэгш үед л компасын засварыг сурна
       const c=norm360((360-e.webkitCompassHeading)-e.alpha);
       S.iosCorr=S.iosCorr==null?c:norm360(S.iosCorr+0.08*dAng(c,S.iosCorr));
     }
-    if(S.iosCorr!=null) v=backVec(e.alpha+S.iosCorr,b,g);
-    else{
-      const el=Math.asin(clamp(-Math.cos(b*D)*Math.cos(g*D),-1,1)),hh=e.webkitCompassHeading*D;
-      v=[Math.cos(el)*Math.sin(hh),Math.cos(el)*Math.cos(hh),Math.sin(el)];
-    }
+    if(S.iosCorr!=null) v=fwdVec(e.alpha+S.iosCorr,b,g);
+    else v=fwdVec(360-e.webkitCompassHeading,b,g);
   }else{
     if(e.alpha==null)return;
     if(!isAbs&&S.hasAbs)return;          // Android: absolute event-ийг давуу
     if(!isAbs&&!e.absolute)S.relOnly=true; else S.relOnly=false;
-    v=backVec(e.alpha,e.beta||0,e.gamma||0);
+    v=fwdVec(e.alpha,e.beta||0,e.gamma||0);
   }
   // вектор-түвшний бага давтамжийн шүүлтүүр (0/360 үсрэлтгүй)
   const k=0.18;
@@ -1565,6 +1637,28 @@ function idleUI(){
 }
 $("goSig").addEventListener("click",()=>$("cardSig").scrollIntoView({behavior:"smooth",block:"center"}));
 
+/* ---------- Тохируулга: зөв тохирсон антен дээр гарын налуу, чигийн засварыг хадгална ---------- */
+function calUI(){
+  const on=S.calAt>0||S.elCal!==0||S.azCal!==0;
+  const e=$("calSt");
+  if(on){const d=S.calAt?new Date(S.calAt):null;
+    e.textContent=`Хийсэн${d?" · "+(d.getMonth()+1)+"/"+d.getDate():""} · босоо ${S.elCal>=0?"+":""}${S.elCal.toFixed(1)}°, хэвтээ ${S.azCal>=0?"+":""}${S.azCal.toFixed(1)}°`;e.className="ok";}
+  else{e.textContent="Хийгээгүй — ойролцоо утга";e.className="";}
+}
+$("calDo").addEventListener("click",()=>{
+  const T=tgt();
+  if(!T){toast("Эхлээд байршлаа тодорхойлно уу");return;}
+  if(S.manual||S.mac||!S.vec){toast("Утасны мэдрэгч хэрэгтэй (демо горимд тохируулахгүй)",3200);return;}
+  const v=S.vec,h=Math.hypot(v[0],v[1],v[2])||1;
+  const rawAz=norm360(Math.atan2(v[0],v[1])/D+S.decl),rawEl=Math.asin(clamp(v[2]/h,-1,1))/D;
+  S.azCal=dAng(T.az,rawAz);S.elCal=T.el-rawEl;S.calAt=Date.now();
+  ["azCal","elCal","calAt"].forEach(k=>store.set(k,S[k]));
+  S.elLock=S.azLock=false;calUI();vib([60,40,60]);
+  toast(`Тохируулга хадгаллаа · босоо ${S.elCal>=0?"+":""}${S.elCal.toFixed(1)}°, хэвтээ ${S.azCal>=0?"+":""}${S.azCal.toFixed(1)}°`,3600);
+});
+$("calReset").addEventListener("click",()=>{S.azCal=S.elCal=0;S.calAt=0;["azCal","elCal","calAt"].forEach(k=>store.set(k,S[k]));calUI();toast("Тохируулгыг арилгалаа");});
+calUI();
+
 /* ---------- signal ---------- */
 function setSig(k,v){S[k]=clamp(Math.round(v),0,100);syncSignalUI();}
 const pad3=v=>String(Math.round(v)).padStart(3,"0");
@@ -1582,7 +1676,7 @@ $("swSim").addEventListener("click",()=>setSim(!S.sim));
 function setManual(on){
   if(on&&S.mac)setMac(false);
   S.manual=on;$("swMan").classList.toggle("on",on);$("pad").classList.toggle("hidden",!on);
-  if(on){ if(S.vec){S.simAz=norm360(Math.atan2(S.vec[0],S.vec[1])/D+S.decl);S.simEl=Math.asin(clamp(S.vec[2],-1,1))/D+S.offset;}
+  if(on){ if(S.vec){S.simAz=norm360(Math.atan2(S.vec[0],S.vec[1])/D+S.decl+S.azCal);S.simEl=Math.asin(clamp(S.vec[2],-1,1))/D+S.elCal;}
           else if(tgt()){const t=tgt();S.simAz=norm360(t.az-25);S.simEl=t.el-12;}
           if(!S.sim)setSim(true); }
 }
@@ -1628,7 +1722,35 @@ function macAngles(){
   }
   return {az,el};
 }
-document.querySelectorAll("#pad button").forEach(b=>b.addEventListener("click",()=>nudge(b.dataset.m,+b.dataset.d)));
+/* Демо горимын сумнууд: товшвол 0.5°, удаан дарвал аажмаар хурдсана (≈3°/с → 30°/с) */
+const PAD={b:null};
+function padStop(){
+  if(!PAD.b)return;
+  clearTimeout(PAD.tm);cancelAnimationFrame(PAD.raf);
+  PAD.b.classList.remove("hold");PAD.b=null;
+  const l=$("padLbl");l.textContent="0.5°";l.classList.remove("fast");
+}
+function padTick(now){
+  if(!PAD.b)return;
+  const dt=Math.min(.1,(now-PAD.last)/1000),t=(now-PAD.t0)/1000;PAD.last=now;
+  const v=Math.min(30,3+12*t+8*t*t); // °/с — дарах тусам хурдсана
+  nudge(PAD.m,PAD.sgn*v*dt);
+  const l=$("padLbl");l.textContent=Math.round(v)+"°/с";l.classList.add("fast");
+  PAD.raf=requestAnimationFrame(padTick);
+}
+document.querySelectorAll("#pad button").forEach(b=>{
+  b.addEventListener("pointerdown",e=>{
+    if(e.button>0)return; e.preventDefault(); padStop();
+    try{b.setPointerCapture(e.pointerId);}catch(_){}
+    PAD.b=b;PAD.m=b.dataset.m;PAD.sgn=Math.sign(+b.dataset.d);
+    nudge(PAD.m,+b.dataset.d);b.classList.add("hold");
+    PAD.tm=setTimeout(()=>{PAD.t0=PAD.last=performance.now();PAD.raf=requestAnimationFrame(padTick);},350);
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,padStop));
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("click",e=>{if(e.detail===0)nudge(b.dataset.m,+b.dataset.d);}); // гарын Enter/Space
+});
+window.addEventListener("blur",padStop);
 function nudge(m,d){ if(m==="az")S.simAz=norm360(S.simAz+d); else S.simEl=clamp(S.simEl+d,-10,90); }
 document.addEventListener("keydown",e=>{
   if(!S.running||!S.manual)return;
@@ -1666,17 +1788,21 @@ function loop(now){
   else if(S.mac){const m=macAngles(); if(m){curAz=m.az;curEl=m.el;}}
   else if(S.vec){
     const v=S.vec,h=Math.hypot(v[0],v[1],v[2])||1;
-    curAz=norm360(Math.atan2(v[0],v[1])/D+S.decl);
-    curEl=Math.asin(clamp(v[2]/h,-1,1))/D+S.offset;
+    curAz=norm360(Math.atan2(v[0],v[1])/D+S.decl+S.azCal);   // гарын чиглэл + засвар
+    curEl=Math.asin(clamp(v[2]/h,-1,1))/D+S.elCal;            // гарын налуу + засвар
   }
   $("tSat").textContent=`${placeShort()} · ${S.satName}`;
   const banner=v=>$("banner").classList.toggle("hidden",!v);
-  if(!T){ GA.el(null,null);GA.az(null,null);idleUI();banner(true); setBanner("pin","Байршил тодорхойгүй","Тохиргооноос хот/аймгаа сонгоно уу","",0); return; }
+  $("oriNote").classList.toggle("hidden",S.manual||S.mac||!S.vec||scrAngle()%180!==0);
+  if(!T){ GA.el(null,null);GA.az(null,null);idleUI();banner(true);
+    if(LUI.state==="busy") setBanner("wait","Байршил тогтоож байна…","Утсан дээр гарах цонхонд «Allow / Зөвшөөрөх» дарна уу","",0);
+    else setBanner("pin","Байршил тодорхойгүй","Тохиргооноос хот/аймгаа сонгоно уу","",0);
+    return; }
   const iosWait=S.iosCompass&&S.iosCorr==null&&!S.manual&&!S.mac;
   if(iosWait||curAz==null){
     GA.el(null,T.el,S.tolEl);GA.az(null,T.az,S.tolAz);idleUI();banner(true);
-    if(iosWait) setBanner("flat","Утсаа хэвтээ барина уу","Компасыг тогтоож байна, дараа нь антенд байрлуулна","",0);
-    else setBanner("wait","Мэдрэгч уншиж байна…","Утсаа антенны ар талд тэгш байрлуулна уу","",0);
+    if(iosWait) setBanner("flat","Утсаа дэлгэцээр нь дээш тэгш барина уу","Компасыг тогтоож байна, дараа нь LNB-ийн гар дээр тавина","",0);
+    else setBanner("wait","Мэдрэгч уншиж байна…","Утсаа LNB-ийн гар дээр дэлгэцээр нь дээш тавина уу","",0);
     return;
   }
 
@@ -1780,7 +1906,7 @@ function openSet(){
   $("iLat").value=S.lat!=null?S.lat.toFixed(4):"";$("iLon").value=S.lon!=null?S.lon.toFixed(4):"";
   const known=[...satSel.options].some(o=>o.value===String(S.satLon.toFixed(1)));
   satSel.value=known?S.satLon.toFixed(1):"custom";$("satCustomF").classList.toggle("hidden",known);$("iSatLon").value=S.satLon;
-  $("iDecl").value=S.decl;$("iOff").value=S.offset;$("iTolAz").value=S.tolAz;$("iTolEl").value=S.tolEl;$("iQThr").value=S.qThr;$("iIThr").value=S.iThr;
+  $("iDecl").value=S.decl;$("iOff").value=+S.elCal.toFixed(2);$("iAzCal").value=+S.azCal.toFixed(2);$("iTolAz").value=S.tolAz;$("iTolEl").value=S.tolEl;$("iQThr").value=S.qThr;$("iIThr").value=S.iThr;
   $("iMacStart").value=S.macStart;$("iMacEl").value=S.macEl;$("iMacFlip").checked=S.macFlip;
   $("setCity").value="";$("setOv").classList.remove("hidden");
 }
@@ -1795,10 +1921,10 @@ $("setSave").addEventListener("click",()=>{
   if(satSel.value==="custom"){const v=parseFloat($("iSatLon").value);if(!isNaN(v)){S.satLon=v;S.satName="Хиймэл дагуул";}}
   else{S.satLon=parseFloat(satSel.value);S.satName=satSel.options[satSel.selectedIndex].text.split(" — ")[0];}
   const num=(id,d)=>{const v=parseFloat($(id).value);return isNaN(v)?d:v;};
-  S.decl=num("iDecl",0);S.offset=num("iOff",0);S.tolAz=Math.max(0.2,num("iTolAz",2));S.tolEl=Math.max(0.2,num("iTolEl",1.5));S.qThr=clamp(num("iQThr",40),1,100);S.iThr=clamp(num("iIThr",30),0,100);
+  S.decl=num("iDecl",0);S.elCal=num("iOff",0);S.azCal=num("iAzCal",0);S.tolAz=Math.max(0.2,num("iTolAz",2));S.tolEl=Math.max(0.2,num("iTolEl",1.5));S.qThr=clamp(num("iQThr",40),1,100);S.iThr=clamp(num("iIThr",30),0,100);
   S.macStart=norm360(num("iMacStart",180));S.macEl=$("iMacEl").value;S.macFlip=$("iMacFlip").checked;
-  ["satLon","satName","decl","offset","tolAz","tolEl","qThr","iThr","macStart","macEl","macFlip"].forEach(k=>store.set(k,S[k]));
-  $("setOv").classList.add("hidden");toast("Хадгаллаа");renderLoc();drawDir();
+  ["satLon","satName","decl","elCal","azCal","tolAz","tolEl","qThr","iThr","macStart","macEl","macFlip"].forEach(k=>store.set(k,S[k]));
+  $("setOv").classList.add("hidden");toast("Хадгаллаа");renderLoc();drawDir();calUI();
 });
 [$("setOv"),$("permOv")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.add("hidden");}));
 
